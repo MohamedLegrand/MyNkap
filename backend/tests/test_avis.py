@@ -183,6 +183,24 @@ def test_lister_avis_admin_avec_filtre_statut(client, db_session):
     assert body["items"][0]["commentaire"] == "A"
 
 
+def test_avis_publics_limite_aux_trois_plus_recents(client, db_session):
+    """La landing page ne montre que les 3 avis validés les plus récents,
+    même si davantage ont été publiés."""
+    _, admin_headers = _create_admin(db_session, niveau_acces=2)
+
+    for i in range(4):
+        headers = _register_and_login(client, f"avis.limite.{i}@example.com")
+        id_avis = client.post(
+            "/api/v1/avis",
+            json={"note": 5, "commentaire": f"Avis numero {i}."},
+            headers=headers,
+        ).json()["id_avis"]
+        client.patch(f"/api/v1/admin/avis/{id_avis}", json={"statut": "PUBLIE"}, headers=admin_headers)
+
+    publics = client.get("/api/v1/avis/publics").json()
+    assert len(publics) == 3
+
+
 def _vieillir_le_compte(db_session, id_client, jours=15):
     """Recule artificiellement date_creation pour simuler un client ancien
     — doit_demander_avis exige 14 jours d'ancienneté minimum."""

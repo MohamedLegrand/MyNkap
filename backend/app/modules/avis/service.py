@@ -34,12 +34,13 @@ def obtenir_mon_avis(db: Session, id_client: int) -> Optional[Avis]:
     return db.query(Avis).filter(Avis.id_client == id_client).first()
 
 
-def lister_avis_publics(db: Session, limite: int = 12) -> List[AvisPublicOut]:
+def lister_avis_publics(db: Session, limite: int = 3) -> List[AvisPublicOut]:
     """
     Avis publiés, les plus récents en premier — consultable sans
     authentification (voir router : GET /avis/publics, même tier que
     GET /plans). L'auteur est réduit à "Prénom N." : jamais l'email ni le
-    nom complet d'un client sur une page publique.
+    nom complet d'un client sur une page publique. Limité aux 3 avis validés
+    les plus récents (triés par date de modération) pour la landing page.
     """
     resultats = (
         db.query(Avis, Client.first_name, Client.last_name, Profile.avatar)

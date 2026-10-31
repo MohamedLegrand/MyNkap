@@ -419,7 +419,7 @@ const AiChatDemo = () => {
 // n'est publié : jamais d'état vide visible publiquement sur une landing
 // page, plutôt que de laisser paraître un contenu manquant.
 const AvisPublicsSection = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [avis, setAvis] = useState<AvisPublic[]>([]);
 
   useEffect(() => {
@@ -452,6 +452,9 @@ const AvisPublicsSection = () => {
               <div className="flex items-center gap-2.5 pt-1">
                 <Avatar src={a.avatar} nom={a.auteur} className="h-8 w-8" />
                 <p className="text-xs font-semibold text-muted-foreground">{a.auteur}</p>
+                <span className="ml-auto text-[11px] text-muted-foreground/70 whitespace-nowrap">
+                  {new Date(a.date_creation).toLocaleDateString(i18n.language, { day: 'numeric', month: 'long', year: 'numeric' })}
+                </span>
               </div>
             </div>
           ))}
