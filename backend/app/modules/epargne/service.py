@@ -91,6 +91,12 @@ def _mois_restants(date_echeance: date, aujourdhui: Optional[date] = None) -> in
     return max(mois, 1)
 
 
+# Plafond de points de projection (50 ans) : borne anti-DoS. Une échéance
+# absurde (ex. an 9999) produirait sinon des dizaines de milliers de points et
+# une réponse de plusieurs Mo (CWE-400).
+NB_MOIS_SIMULATION_MAX = 600
+
+
 def simuler_objectif(
     montant_cible: Decimal,
     date_echeance: Optional[date],
@@ -125,19 +131,26 @@ def simuler_objectif(
     nombre_mois = _mois_restants(date_echeance, aujourdhui)
     montant_mensuel_requis = (montant_restant / nombre_mois).quantize(Decimal("0.01"))
 
-    # Courbe d'accumulation : un point par mois à partir du mois prochain. Le
-    # dernier point est forcé à la cible exacte — l'arrondi au centime de
-    # l'effort mensuel, cumulé, tomberait sinon à quelques centimes près et
-    # la courbe n'atteindrait pas visuellement l'objectif.
+    # Borne anti-DoS : jamais plus de NB_MOIS_SIMULATION_MAX points, pour
+    # qu'une échéance absurde ne fasse pas exploser la boucle et la taille de
+    # la réponse. L'API rejette déjà >50 ans (voir SimulationObjectifRequest) ;
+    # ce plafond protège en plus tout appelant direct du service.
+    nb_points = min(nombre_mois, NB_MOIS_SIMULATION_MAX)
+
+    # Courbe d'accumulation : un point par mois à partir du mois prochain.
     reference = aujourdhui.replace(day=1)
     projection = []
-    for i in range(1, nombre_mois + 1):
+    for i in range(1, nb_points + 1):
         cumule = min(montant_initial + montant_mensuel_requis * i, montant_cible)
         total_mois = reference.month + i
         annee = reference.year + (total_mois - 1) // 12
         mois = (total_mois - 1) % 12 + 1
         projection.append({"mois": f"{annee:04d}-{mois:02d}", "montant_cumule": cumule.quantize(Decimal("0.01"))})
-    projection[-1]["montant_cumule"] = montant_cible
+    # Dernier point forcé à la cible exacte (l'arrondi cumulé tomberait sinon à
+    # quelques centimes près) — seulement si la projection couvre tout
+    # l'horizon, pas si elle a été tronquée par le plafond.
+    if nb_points == nombre_mois:
+        projection[-1]["montant_cumule"] = montant_cible
 
     return {
         "montant_cible": montant_cible,

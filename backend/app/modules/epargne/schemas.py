@@ -1,7 +1,7 @@
 from datetime import date, datetime
 from decimal import Decimal
 from typing import List, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class SimulationObjectifRequest(BaseModel):
@@ -10,6 +10,16 @@ class SimulationObjectifRequest(BaseModel):
     # Montant déjà disponible au départ (facultatif) : réduit l'effort
     # mensuel restant à fournir.
     montant_initial: Decimal = Field(default=Decimal("0"), ge=0, max_digits=14, decimal_places=2)
+
+    @field_validator("date_echeance")
+    @classmethod
+    def _echeance_dans_une_limite_raisonnable(cls, valeur: Optional[date]) -> Optional[date]:
+        # Une échéance à plus de 50 ans n'a aucun sens pour un objectif
+        # d'épargne, et une date aberrante (ex. an 9999) ferait exploser la
+        # projection (DoS, CWE-400). On borne donc l'horizon côté entrée.
+        if valeur is not None and valeur.year - date.today().year > 50:
+            raise ValueError("L'échéance ne peut pas dépasser 50 ans.")
+        return valeur
 
 
 class PointProjectionEpargne(BaseModel):

@@ -6,7 +6,7 @@ POST /epargne/simuler. La simulation ne crée ni objectif ni compte.
 from datetime import date
 from decimal import Decimal
 
-from app.modules.epargne.service import simuler_objectif
+from app.modules.epargne.service import NB_MOIS_SIMULATION_MAX, simuler_objectif
 from app.modules.plans import service as plans_service
 from tests.conftest import TestingSessionLocal, se_connecter
 
@@ -92,3 +92,30 @@ def test_endpoint_simuler_ne_cree_rien(client):
 
     # Aucun objectif ni compte épargne ne doit avoir été créé par la simulation.
     assert client.get("/api/v1/epargne", headers=headers).json() == []
+
+
+# --- Sécurité : anti-DoS sur l'échéance (CWE-400) ---
+
+def test_simulation_echeance_aberrante_rejetee_par_l_api(client):
+    """Une échéance absurde (an 9999) est refusée en 422 — sinon elle
+    générerait des dizaines de milliers de points (DoS)."""
+    headers = _register_and_login(client, "epargne.simu.dos@example.com")
+    reponse = client.post(
+        "/api/v1/epargne/simuler",
+        json={"montant_cible": 1000, "date_echeance": "9999-12-31"},
+        headers=headers,
+    )
+    assert reponse.status_code == 422
+
+
+def test_simulation_projection_plafonnee_cote_service():
+    """Appel direct du service avec un horizon démesuré : la projection reste
+    bornée à NB_MOIS_SIMULATION_MAX (défense en profondeur)."""
+    from datetime import date as _date
+
+    resultat = simuler_objectif(
+        montant_cible=Decimal("1000"),
+        date_echeance=_date(9999, 12, 31),
+        aujourdhui=REF,
+    )
+    assert len(resultat["projection"]) == NB_MOIS_SIMULATION_MAX
