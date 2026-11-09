@@ -128,7 +128,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         {/* Brand Header */}
         <div className="p-5 border-b border-border flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <img src="/logo.jpg" alt="MyNkap Logo" className="h-14 w-14 rounded-xl object-cover shadow-xs border border-border" />
+            <img src="/logo-mynkap.svg" alt="MyNkap Logo" className="h-14 w-20 rounded-xl object-contain bg-white p-1 shadow-xs border border-border" />
             <div>
               <span className="text-xl font-black tracking-tight text-primary">
                 MyNkap
@@ -242,7 +242,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       {/* 2. Drawer Mobile Menu */}
       <div className="md:hidden sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-border px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
-          <img src="/logo.jpg" alt="MyNkap Logo" className="h-12 w-12 rounded-xl object-cover border border-border" />
+          <img src="/logo-mynkap.svg" alt="MyNkap Logo" className="h-12 w-[70px] rounded-xl object-contain bg-white p-1 border border-border" />
           <span className="text-xl font-black text-primary">
             MyNkap
           </span>
@@ -270,7 +270,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         <div className="md:hidden fixed inset-0 z-50 bg-background/95 backdrop-blur-xl flex flex-col p-6 space-y-4">
           <div className="flex justify-between items-center pb-4 border-b border-border">
             <div className="flex items-center gap-3">
-              <img src="/logo.jpg" alt="MyNkap Logo" className="h-14 w-14 rounded-xl" />
+              <img src="/logo-mynkap.svg" alt="MyNkap Logo" className="h-14 w-20 rounded-xl object-contain bg-white p-1" />
               <span className="text-xl font-black text-primary">MyNkap</span>
             </div>
             <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-xl bg-muted">

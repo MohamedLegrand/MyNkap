@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 
 const SITE_URL = 'https://my-nkap.com';
-const LOGO_URL = `${SITE_URL}/logo.jpg`;
+const LOGO_URL = `${SITE_URL}/logo-mynkap.png`;
 
 // Données structurées JSON-LD (schema.org), rendues une seule fois sur la
 // landing page — suffisant aux yeux de Google, pas besoin de les dupliquer

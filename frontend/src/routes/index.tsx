@@ -77,7 +77,7 @@ const SiteHeader = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo & Brand */}
         <Link to="/" className="flex items-center gap-3">
-          <img src="/logo.jpg" alt="MyNkap Logo" className="h-14 w-14 rounded-xl object-cover shadow-xs border border-border" />
+          <img src="/logo-mynkap.svg" alt="MyNkap Logo" className="h-14 w-20 rounded-xl object-contain bg-white p-1 shadow-xs border border-border" />
           <span className="text-2xl font-black tracking-tight text-primary">
             MyNkap
           </span>
@@ -167,7 +167,7 @@ const SiteFooter = () => {
         {/* Colonne 1: Marque & Description */}
         <div className="md:col-span-4 space-y-4">
           <div className="flex items-center gap-3">
-            <img src="/logo.jpg" alt="MyNkap" className="h-12 w-12 rounded-xl object-cover border border-border shadow-xs" />
+            <img src="/logo-mynkap.svg" alt="MyNkap" className="h-12 w-[70px] rounded-xl object-contain bg-white p-1 border border-border shadow-xs" />
             <span className="text-xl font-black text-foreground">MyNkap</span>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
@@ -1249,7 +1249,7 @@ const AuthLayout = ({
       <div className={`w-full ${maxWidthClassName}`}>
         <div className="bg-card p-8 rounded-2xl shadow-lg border border-border">
           <Link to="/" className="flex flex-col items-center gap-3 mb-6">
-            <img src="/logo.jpg" alt="MyNkap" className="h-16 w-16 rounded-2xl object-cover shadow-md border border-border" />
+            <img src="/logo-mynkap.svg" alt="MyNkap" className="h-16 w-24 rounded-2xl object-contain bg-white p-1.5 shadow-md border border-border" />
             <span className="text-xl font-black tracking-tight text-primary">
               MyNkap
             </span>

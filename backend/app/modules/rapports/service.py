@@ -21,7 +21,7 @@ from app.modules.transactions.models import Transaction
 
 TEMPLATES_DIR = os.path.join(os.path.dirname(__file__), "templates")
 LOGO_PATH = os.path.abspath(
-    os.path.join(os.path.dirname(__file__), "..", "..", "static", "logo.jpg")
+    os.path.join(os.path.dirname(__file__), "..", "..", "static", "logo.png")
 ).replace("\\", "/")
 
 # autoescape : les gabarits reçoivent des champs saisis librement par le

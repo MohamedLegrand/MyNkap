@@ -17,9 +17,9 @@ interface SeoProps {
 }
 
 const SITE_URL = 'https://my-nkap.com';
-// Logo utilisé comme image de partage par défaut (Open Graph/Twitter Card) :
-// pas encore de bannière dédiée 1200x630, à remplacer si une est créée.
-const OG_IMAGE = `${SITE_URL}/logo.jpg`;
+// Image de partage par défaut (Open Graph/Twitter Card) : nouveau logo
+// officiel centré sur fond clair, au format 1200x630.
+const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 // Titre + description + Open Graph/Twitter Card par page (SEO) — remplace le
 // <title>/<meta description> statiques et identiques sur toutes les routes

@@ -68,9 +68,9 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
         }`}
       >
         <img
-          src="/logo.jpg"
+          src="/logo-mynkap.svg"
           alt="MyNkap"
-          className="h-24 w-24 rounded-2xl object-cover shadow-xl border border-border"
+          className="h-24 w-36 rounded-2xl object-contain bg-white p-2 shadow-xl border border-border"
         />
       </div>
       <h1 className="mt-6 text-3xl sm:text-4xl font-black tracking-tight text-primary min-h-11">
