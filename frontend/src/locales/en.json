@@ -309,7 +309,9 @@
       "analyse": "Analysis & Predictions",
       "automations": "Recurrences",
       "reports": "PDF Reports",
-      "settings": "Settings"
+      "settings": "Settings",
+      "more": "More",
+      "mobile_label": "Main navigation"
     },
     "nav_hints": {
       "overview": "An overview of your wealth: total balance, income, expenses and latest transactions, at a glance.",
@@ -340,6 +342,12 @@
       "password_updated": "Password changed successfully.",
       "password_mismatch": "The two passwords do not match.",
       "subscription_title": "Subscription"
+    },
+    "nav_short": {
+      "overview": "Home",
+      "accounts": "Accounts",
+      "transactions": "Activity",
+      "budgets": "Budgets"
     }
   },
   "otp": {
@@ -1302,5 +1310,13 @@
         "none": "No reviews yet."
       }
     }
+  },
+  "pwa": {
+    "title": "Install MyNkap",
+    "subtitle": "Reach your finances in one tap, just like a native app.",
+    "install": "Install",
+    "share": "Share",
+    "ios_hint_before": "Tap",
+    "ios_hint_after": "then “Add to Home Screen”."
   }
 }

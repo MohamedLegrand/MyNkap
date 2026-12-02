@@ -7,7 +7,17 @@
     <!-- maximum-scale=1 + user-scalable=no : empêche le pinch-to-zoom et le
          double-tap-to-zoom sur iOS Safari, qui cassaient la mise en page
          responsive (l'utilisateur pouvait zoomer/dézoomer librement). -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <!-- viewport-fit=cover : donne accès à env(safe-area-inset-*) pour que la
+         barre d'onglets mobile ne passe pas sous l'indicateur d'accueil
+         (iPhone) quand l'app est installée (PWA). -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <!-- PWA : manifeste, couleur de la barre système, mode app sur iOS. -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#254E2A" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MyNkap" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <!-- Titre par défaut uniquement : la description est gérée exclusivement
          par react-helmet-async (voir src/components/Seo.tsx), une par page.
          Une balise meta description statique ici en plus de celle injectée

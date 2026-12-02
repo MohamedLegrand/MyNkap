@@ -203,3 +203,12 @@
     }
   }
 }
+/* Ressenti « application » sur mobile (PWA) : pas de rebond qui fait
+   glisser toute la page, pas de surbrillance grise au toucher. */
+@media (max-width: 767px) {
+  html,
+  body {
+    overscroll-behavior-y: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}

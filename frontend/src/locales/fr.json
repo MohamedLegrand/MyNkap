@@ -308,7 +308,9 @@
       "analyse": "Analyse & prédictions",
       "automations": "Récurrences",
       "reports": "Rapports PDF",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "more": "Plus",
+      "mobile_label": "Navigation principale"
     },
     "nav_hints": {
       "overview": "Vue d'ensemble de votre patrimoine : solde total, revenus, dépenses et dernières transactions, en un coup d'œil.",
@@ -339,6 +341,12 @@
       "password_updated": "Mot de passe modifié avec succès.",
       "password_mismatch": "Les deux mots de passe ne correspondent pas.",
       "subscription_title": "Abonnement"
+    },
+    "nav_short": {
+      "overview": "Accueil",
+      "accounts": "Comptes",
+      "transactions": "Opérations",
+      "budgets": "Budgets"
     }
   },
   "otp": {
@@ -1301,5 +1309,13 @@
         "none": "Aucun avis pour le moment."
       }
     }
+  },
+  "pwa": {
+    "title": "Installer MyNkap",
+    "subtitle": "Accédez à vos finances en un geste, comme une vraie application.",
+    "install": "Installer",
+    "share": "Partager",
+    "ios_hint_before": "Touchez",
+    "ios_hint_after": "puis « Sur l'écran d'accueil »."
   }
 }

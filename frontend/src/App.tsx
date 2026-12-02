@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { AppRoutes } from './routes';
 import { SplashScreen } from './components/SplashScreen';
+import { InstallAppBanner } from './components/InstallAppBanner';
 import './index.css';
 
 // Distingue une vraie nouvelle visite (URL saisie, lien externe, nouvel
@@ -28,6 +29,7 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen bg-background text-foreground">
       {!splashTermine && <SplashScreen onComplete={() => setSplashTermine(true)} />}
+      <InstallAppBanner />
       <AppRoutes />
     </div>
   );

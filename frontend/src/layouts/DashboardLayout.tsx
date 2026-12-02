@@ -120,6 +120,12 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   const navItemsVisibles = navItems;
   const estVerrouille = (item: (typeof navItems)[number]) => !!item.gate && !plan?.[item.gate];
 
+  // Barre d'onglets du bas (mobile / PWA) : les 4 écrans les plus utilisés,
+  // le reste est accessible via « Plus » qui ouvre le menu complet.
+  const ONGLETS_BAS = ['overview', 'accounts', 'transactions', 'budgets'];
+  const ongletsBas = navItems.filter((item) => ONGLETS_BAS.includes(item.id));
+  const plusActif = !ONGLETS_BAS.includes(activeTab);
+
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col md:flex-row font-sans transition-colors duration-200">
       <NoIndex />
@@ -250,6 +256,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
         <div className="flex items-center gap-2">
           <LanguageSwitcher />
+          <NotificationsBell basePath="/notifications" />
           <button
             onClick={toggleTheme}
             aria-label={t('common.toggle_theme')}
@@ -257,17 +264,11 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           >
             {theme === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4 text-secondary" />}
           </button>
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-xl bg-muted text-foreground border border-border"
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
         </div>
       </div>
 
       {mobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 z-50 bg-background/95 backdrop-blur-xl flex flex-col p-6 space-y-4">
+        <div className="md:hidden fixed inset-0 z-50 bg-background/95 backdrop-blur-xl flex flex-col p-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] space-y-4">
           <div className="flex justify-between items-center pb-4 border-b border-border">
             <div className="flex items-center gap-3">
               <img src="/logo-mynkap.svg" alt="MyNkap Logo" className="h-14 w-20 rounded-xl object-contain bg-white p-1" />
@@ -278,7 +279,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             </button>
           </div>
 
-          <nav className="space-y-2 flex-1">
+          <nav className="space-y-2 flex-1 min-h-0 overflow-y-auto">
             {navItemsVisibles.map((item) => {
               const Icon = item.icon;
               const verrouille = estVerrouille(item);
@@ -349,10 +350,50 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         </header>
 
         {/* Content Body */}
-        <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6">
+        <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-6 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-8">
           {children}
         </div>
       </main>
+
+      {/* 4. Barre d'onglets du bas (mobile / PWA), style application native */}
+      <nav
+        aria-label={t('dashboard.nav.mobile_label')}
+        className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-card/95 backdrop-blur-md border-t border-border pb-[env(safe-area-inset-bottom)]"
+      >
+        <div className="grid grid-cols-5 h-16">
+          {ongletsBas.map((item) => {
+            const Icon = item.icon;
+            const actif = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                onClick={() => onTabChange?.(item.id)}
+                aria-current={actif ? 'page' : undefined}
+                className={`flex flex-col items-center justify-center gap-1 min-w-0 px-1 active:scale-95 transition-transform ${
+                  actif ? 'text-primary dark:text-secondary' : 'text-muted-foreground'
+                }`}
+              >
+                <span className={`flex items-center justify-center h-7 w-12 rounded-full ${actif ? 'bg-primary/10 dark:bg-secondary/20' : ''}`}>
+                  <Icon className="h-5 w-5" />
+                </span>
+                <span className={`text-[10px] leading-none truncate max-w-full ${actif ? 'font-bold' : 'font-medium'}`}>{t(`dashboard.nav_short.${item.id}`)}</span>
+              </button>
+            );
+          })}
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label={t('common.open_menu')}
+            className={`flex flex-col items-center justify-center gap-1 min-w-0 px-1 active:scale-95 transition-transform ${
+              plusActif ? 'text-primary dark:text-secondary' : 'text-muted-foreground'
+            }`}
+          >
+            <span className={`flex items-center justify-center h-7 w-12 rounded-full ${plusActif ? 'bg-primary/10 dark:bg-secondary/20' : ''}`}>
+              <Menu className="h-5 w-5" />
+            </span>
+            <span className={`text-[10px] leading-none ${plusActif ? 'font-bold' : 'font-medium'}`}>{t('dashboard.nav.more')}</span>
+          </button>
+        </div>
+      </nav>
 
       {/* Bulle flottante JARVIS : accessible en permanence sur tous les onglets,
           sauf ceux où le widget complet est déjà affiché en ligne (page dédiée

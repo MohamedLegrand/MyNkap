@@ -10,7 +10,7 @@ export const JarvisFloatingBubble: React.FC = () => {
   return (
     <>
       {isOpen && (
-        <div className="fixed bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[75vh] overflow-y-auto animate-in slide-in-from-bottom-4 fade-in duration-200">
+        <div className="fixed bottom-[calc(9.5rem+env(safe-area-inset-bottom))] md:bottom-24 right-4 sm:right-6 z-50 w-[calc(100vw-2rem)] sm:w-96 max-h-[60vh] md:max-h-[75vh] overflow-y-auto animate-in slide-in-from-bottom-4 fade-in duration-200">
           <div className="relative">
             <button
               onClick={() => setIsOpen(false)}
@@ -27,7 +27,7 @@ export const JarvisFloatingBubble: React.FC = () => {
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         title={t('dashboard.nav.jarvis')}
-        className="fixed bottom-6 right-4 sm:right-6 z-50 h-14 w-14 rounded-full bg-secondary text-secondary-foreground shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
+        className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-6 right-4 sm:right-6 z-50 h-14 w-14 rounded-full bg-secondary text-secondary-foreground shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
       >
         {isOpen ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
       </button>
