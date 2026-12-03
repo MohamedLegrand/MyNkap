@@ -1,5 +1,6 @@
 import secrets
 import string
+from app.core.telephone import telephone_valide
 from datetime import datetime, timedelta
 from app.core.time import maintenant_utc
 from decimal import Decimal
@@ -124,6 +125,7 @@ def lister_clients_admin(
                 date_creation=client.date_creation,
                 solde_compte_principal=solde,
                 plan_abonnement=plan,
+                telephone_a_verifier=not telephone_valide(client.phone),
             )
         )
 

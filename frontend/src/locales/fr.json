@@ -148,7 +148,9 @@
     "reset_success": "Mot de passe modifié avec succès. Redirection vers la connexion...",
     "new_password": "Nouveau mot de passe",
     "resetting": "Modification en cours...",
-    "reset_password_button": "Réinitialiser le mot de passe"
+    "reset_password_button": "Réinitialiser le mot de passe",
+    "phone_country": "Pays",
+    "phone_length": "Un numéro {{pays}} (+{{indicatif}}) compte {{attendu}} chiffres."
   },
   "overview": {
     "greeting": "Bonjour {{nom}}",
@@ -1216,7 +1218,9 @@
         "details": "Détails",
         "reset_password_btn": "Réinitialiser le mot de passe",
         "none": "Aucun client.",
-        "confirm_deactivate": "Désactiver ce compte ? Le client ne pourra plus se connecter (ses données sont conservées) et vous pourrez le réactiver à tout moment."
+        "confirm_deactivate": "Désactiver ce compte ? Le client ne pourra plus se connecter (ses données sont conservées) et vous pourrez le réactiver à tout moment.",
+        "phone_to_check": "à vérifier",
+        "phone_to_check_help": "Numéro enregistré avant le contrôle du format : à confirmer avec le client."
       },
       "admins": {
         "title": "Équipe administrateur (Module 2)",

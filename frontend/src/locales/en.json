@@ -149,7 +149,9 @@
     "reset_success": "Password changed successfully. Redirecting to login...",
     "new_password": "New password",
     "resetting": "Updating...",
-    "reset_password_button": "Reset password"
+    "reset_password_button": "Reset password",
+    "phone_country": "Country",
+    "phone_length": "A {{pays}} number (+{{indicatif}}) has {{attendu}} digits."
   },
   "overview": {
     "greeting": "Hello {{nom}}",
@@ -1217,7 +1219,9 @@
         "details": "Details",
         "reset_password_btn": "Reset Password",
         "none": "No clients.",
-        "confirm_deactivate": "Deactivate this account? The client will no longer be able to sign in (their data is kept) and you can reactivate it at any time."
+        "confirm_deactivate": "Deactivate this account? The client will no longer be able to sign in (their data is kept) and you can reactivate it at any time.",
+        "phone_to_check": "to check",
+        "phone_to_check_help": "Number saved before format checks: confirm it with the client."
       },
       "admins": {
         "title": "Admin Team (Module 2)",

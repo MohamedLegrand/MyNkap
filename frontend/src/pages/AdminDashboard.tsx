@@ -536,7 +536,14 @@ export const AdminDashboard: React.FC = () => {
                       <strong className="block text-foreground">{c.first_name} {c.last_name}</strong>
                       <span className="text-[11px] text-muted-foreground">{c.email}</span>
                     </td>
-                    <td className="p-4">{c.phone}</td>
+                    <td className="p-4">
+                      {c.phone}
+                      {c.telephone_a_verifier && (
+                        <span className="ml-1.5 inline-flex font-bold px-1.5 py-0.5 rounded-full text-[9px] bg-amber-500/10 text-amber-600" title={t('admin.dashboard.clients.phone_to_check_help')}>
+                          {t('admin.dashboard.clients.phone_to_check')}
+                        </span>
+                      )}
+                    </td>
                     <td className="p-4">{formatXAF(c.solde_compte_principal)}</td>
                     <td className="p-4">
                       <span className="bg-primary/10 text-primary font-bold px-2 py-0.5 rounded text-[10px]">

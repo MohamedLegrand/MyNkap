@@ -4,6 +4,7 @@ import { Camera, Trash2, Loader2, KeyRound, Palette, Crown, Moon, Sun, UserCircl
 import { api } from '../services/api';
 import { useAuthStore } from '../store';
 import { Avatar } from './Avatar';
+import { TelephoneInput } from './TelephoneInput';
 import { useDarkMode } from '../hooks/useDarkMode';
 import type { Plan, Abonnement } from '../types';
 
@@ -327,7 +328,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
         </div>
         <div className="space-y-1.5">
           <label className={LABEL}>{t('modals.profile.phone_label')}</label>
-          <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} required className={INPUT} />
+          <TelephoneInput id="settings_phone" required value={phone} onChange={setPhone} />
         </div>
         {infoError && <p className="text-sm text-destructive">{infoError}</p>}
         {infoSuccess && <p className="text-sm text-forest-600 dark:text-forest-400 font-semibold">{t('modals.profile.updated')}</p>}

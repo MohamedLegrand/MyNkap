@@ -22,6 +22,9 @@ class AdminClientListItem(BaseModel):
     date_creation: datetime
     solde_compte_principal: Decimal = Decimal("0.00")
     plan_abonnement: str = "GRATUIT"
+    # Numéro enregistré avant le contrôle du format et impossible à corriger
+    # automatiquement : à vérifier avec le client (voir app.core.telephone).
+    telephone_a_verifier: bool = False
 
     class Config:
         from_attributes = True

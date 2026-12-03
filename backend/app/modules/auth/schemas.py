@@ -2,6 +2,8 @@ from datetime import datetime
 from typing import Optional
 from pydantic import BaseModel, EmailStr, Field, field_validator
 
+from app.core.telephone import normaliser_telephone
+
 
 def _normaliser_email(valeur: str) -> str:
     """
@@ -67,15 +69,27 @@ class ClientInfoUpdate(BaseModel):
     last_name: Optional[str] = Field(default=None, min_length=1, max_length=100)
     phone: Optional[str] = Field(default=None, min_length=1, max_length=30)
 
+    @field_validator("phone")
+    @classmethod
+    def _telephone_au_format_international(cls, valeur: Optional[str]) -> Optional[str]:
+        return None if valeur is None else normaliser_telephone(valeur)
+
 # --- Schémas pour l'inscription ---
 class UserRegister(BaseModel):
     email: EmailStr
     mot_de_passe: str = Field(..., min_length=8)
     first_name: str
     last_name: str
-    phone: str
+    phone: str = Field(..., max_length=30)
 
     _normaliser = field_validator("email")(_normaliser_email)
+
+    @field_validator("phone")
+    @classmethod
+    def _telephone_au_format_international(cls, valeur: str) -> str:
+        # Pays choisi avant la saisie (sélecteur web/mobile) : un seul format
+        # en base, « +237655500393 » — voir app.core.telephone.
+        return normaliser_telephone(valeur)
 
 # --- Schémas pour la connexion ---
 class UserLogin(BaseModel):

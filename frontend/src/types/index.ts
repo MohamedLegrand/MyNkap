@@ -310,6 +310,7 @@ export interface AdminClientListItem {
   date_creation: string;
   solde_compte_principal: number;
   plan_abonnement: string;
+  telephone_a_verifier?: boolean;
 }
 
 export interface AdminListItem {

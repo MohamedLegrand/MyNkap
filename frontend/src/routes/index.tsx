@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useNavigate, useSearchParams, u
 import {
   Sun, Moon, Check,
   MessageSquare, TrendingUp, Shield, Database, Lock, Menu, X, Users, Globe,
-  HelpCircle, Mail, Loader2, User, Phone, Wallet, Star,
+  HelpCircle, Mail, Loader2, User, Wallet, Star,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -17,6 +17,7 @@ import { Seo } from '../components/Seo';
 import { StructuredData } from '../components/StructuredData';
 import { useDarkMode } from '../hooks/useDarkMode';
 import { PasswordInput } from '../components/PasswordInput';
+import { TelephoneInput } from '../components/TelephoneInput';
 import { Avatar } from '../components/Avatar';
 import { FlyerPage } from '../pages/FlyerPage';
 
@@ -1682,16 +1683,7 @@ const RegisterPage = () => {
 
         <div className="space-y-1.5">
           <label htmlFor="phone" className="text-sm font-medium">{t('auth.phone')}</label>
-          <IconInput
-            icon={Phone}
-            id="phone"
-            type="tel"
-            required
-            autoComplete="tel"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-            placeholder="+237 6XX XXX XXX"
-          />
+          <TelephoneInput id="phone" required value={phone} onChange={setPhone} />
         </div>
 
         {/* Empilés (jamais côte à côte) : un mot de passe long a besoin de

@@ -97,6 +97,10 @@ export const api = {
         // on expose `detail`/`status` sur l'erreur pour un traitement fin.
         if (typeof detail === 'string') {
           message = detail;
+        } else if (Array.isArray(detail) && typeof detail[0]?.msg === 'string') {
+          // Erreur de validation (422) : premier message, sans le préfixe
+          // technique de Pydantic (« Value error, … »).
+          message = detail[0].msg.replace(/^Value error, /, '');
         } else if (detail && typeof detail === 'object' && 'message' in detail) {
           message = String((detail as { message: unknown }).message);
         }
