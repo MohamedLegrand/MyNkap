@@ -81,8 +81,12 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
 
   const supprimer = async (e: React.MouseEvent, id: number) => {
     e.stopPropagation();
-    setNotifications((prev) => prev.filter((n) => n.id_notification !== id));
+    const restantes = notifications.filter((n) => n.id_notification !== id);
+    setNotifications(restantes);
     if (expandedId === id) setExpandedId(null);
+    // Plus rien à afficher : on referme la fenêtre plutôt que de laisser
+    // un panneau vide « Aucune notification ».
+    if (restantes.length === 0) onClose();
     try {
       await api.request(`${basePath}/${id}`, { method: 'DELETE' });
       onChange();
@@ -98,6 +102,7 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
     }
     setNotifications([]);
     setConfirmationSuppressionTout(false);
+    onClose();
     try {
       await api.request(basePath, { method: 'DELETE' });
       onChange();
