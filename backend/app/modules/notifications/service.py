@@ -9,8 +9,19 @@ class NotificationIntrouvableError(Exception):
 
 
 def creer_notification_client(
-    db: Session, id_client: int, type_: str, titre: str, message: str, lien: Optional[str] = None
+    db: Session,
+    id_client: int,
+    type_: str,
+    titre: str,
+    message: str,
+    lien: Optional[str] = None,
+    push: bool = True,
 ) -> Notification:
+    """
+    Notification dans l'application (cloche web, écran Notifications
+    mobile) ET, par défaut, en push sur les téléphones du client (sans
+    effet tant que Firebase n'est pas configuré, voir push.service).
+    """
     notification = Notification(
         id_utilisateur=id_client,
         destinataire_type="CLIENT",
@@ -22,6 +33,9 @@ def creer_notification_client(
     db.add(notification)
     db.commit()
     db.refresh(notification)
+    if push:
+        from app.modules.push.service import envoyer_push
+        envoyer_push(db, id_client, titre, message, lien, type_)
     return notification
 
 

@@ -107,3 +107,36 @@ def generer_rapport_tache(id_rapport: int) -> None:
         generer_rapport(db, id_rapport)
     finally:
         db.close()
+
+
+@celery_app.task(name="app.worker.tasks.envoyer_relances_inactivite")
+def envoyer_relances_inactivite_tache() -> int:
+    """
+    Tâche planifiée quotidiennement (voir celery_app.beat_schedule) :
+    relance par e-mail les clients au compte actif qui n'utilisent pas
+    MyNkap, avec le questionnaire « pourquoi ? » — toute la logique vit
+    dans relances.service (testable sans Celery/Redis).
+    """
+    from app.modules.relances.service import envoyer_relances_inactivite
+
+    db = SessionLocal()
+    try:
+        return envoyer_relances_inactivite(db)
+    finally:
+        db.close()
+
+
+@celery_app.task(name="app.worker.tasks.envoyer_astuces_hebdomadaires")
+def envoyer_astuces_hebdomadaires_tache() -> int:
+    """
+    Tâche planifiée chaque mardi (voir celery_app.beat_schedule) : une
+    astuce « Le saviez-vous ? » par client, en notification + push — voir
+    astuces.service.
+    """
+    from app.modules.astuces.service import envoyer_astuces_hebdomadaires
+
+    db = SessionLocal()
+    try:
+        return envoyer_astuces_hebdomadaires(db)
+    finally:
+        db.close()

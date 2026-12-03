@@ -50,6 +50,9 @@ httpx==0.28.1
 
 # Génération de rapports PDF (module Rapports)
 xhtml2pdf==0.2.17
+# Compte à rebours animé des e-mails (GIF) — déjà tiré par xhtml2pdf,
+# épinglé ici car utilisé directement (voir app/modules/emails).
+pillow==13.0.0
 jinja2==3.1.6
 
 # Tests et Validation (httpx : voir section paiement carte ci-dessus)

@@ -18,6 +18,7 @@ import {
   Zap,
   Lock,
   Star,
+  MailQuestion,
 } from 'lucide-react';
 import { useAuthStore } from '../store';
 import { api } from '../services/api';
@@ -64,6 +65,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
     { id: 'subscriptions', label: t('admin.layout.nav.subscriptions'), icon: CreditCard, badge: 'M5' },
     { id: 'fraud', label: t('admin.layout.nav.fraud'), icon: AlertOctagon, badge: 'M6', alert: true },
     { id: 'avis', label: t('admin.layout.nav.avis'), icon: Star, badge: 'M8' },
+    { id: 'retours', label: t('admin.layout.nav.retours'), icon: MailQuestion, badge: 'M9' },
   ];
 
   return (

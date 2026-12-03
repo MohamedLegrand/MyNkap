@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /dashboard
 Disallow: /admin
+Disallow: /retour
 
 Sitemap: https://my-nkap.com/sitemap.xml

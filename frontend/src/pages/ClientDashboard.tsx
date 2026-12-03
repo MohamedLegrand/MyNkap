@@ -117,7 +117,19 @@ export const ClientDashboard: React.FC = () => {
     next.delete('annule');
     setSearchParams(next, { replace: true });
   };
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState(() => searchParams.get('tab') ?? 'overview');
+
+  // Ouverture d'un onglet depuis un lien (notification « Ouvrir ») : on
+  // applique ?tab= puis on le retire de l'URL.
+  const ongletDemande = searchParams.get('tab');
+  useEffect(() => {
+    if (!ongletDemande) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setActiveTab(ongletDemande);
+    const next = new URLSearchParams(searchParams);
+    next.delete('tab');
+    setSearchParams(next, { replace: true });
+  }, [ongletDemande, searchParams, setSearchParams]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isUpgradeModalOpen, setIsUpgradeModalOpen] = useState(false);
   const [essaiConfirme, setEssaiConfirme] = useState(false);

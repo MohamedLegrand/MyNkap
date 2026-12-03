@@ -340,7 +340,9 @@
       "change_password_button": "Modifier le mot de passe",
       "password_updated": "Mot de passe modifié avec succès.",
       "password_mismatch": "Les deux mots de passe ne correspondent pas.",
-      "subscription_title": "Abonnement"
+      "subscription_title": "Abonnement",
+      "tips_label": "Astuces « Le saviez-vous ? »",
+      "tips_help": "Une astuce par semaine pour découvrir les fonctionnalités de MyNkap."
     },
     "nav_short": {
       "overview": "Accueil",
@@ -775,7 +777,8 @@
     "mark_all_read": "Tout marquer lu",
     "confirm_delete_all": "Confirmer la suppression ?",
     "delete_all": "Tout supprimer",
-    "delete_one": "Supprimer cette notification"
+    "delete_one": "Supprimer cette notification",
+    "open": "Ouvrir"
   },
   "modals": {
     "compte": {
@@ -1064,7 +1067,8 @@
         "config": "Configuration système",
         "subscriptions": "Abonnements & paiements",
         "fraud": "Surveillance anti-fraude",
-        "avis": "Avis clients"
+        "avis": "Avis clients",
+        "retours": "Retours des inactifs"
       },
       "dark_mode": "Mode sombre",
       "light_mode": "Mode clair",
@@ -1186,7 +1190,8 @@
         "create_admin_failed": "Création de l'administrateur impossible.",
         "audit_detail_failed": "Détail d'audit indisponible.",
         "load_config_param_failed": "Impossible de charger ce paramètre.",
-        "modify_config_failed": "Modification impossible."
+        "modify_config_failed": "Modification impossible.",
+        "retours": "Impossible de charger les retours des inactifs."
       },
       "kpis": {
         "title": "Tableau de bord KPI globaux (supervision 360°)",
@@ -1307,6 +1312,31 @@
         "publish": "Publier",
         "reject": "Rejeter",
         "none": "Aucun avis pour le moment."
+      },
+      "retours": {
+        "title": "Retours des inactifs (Module 9)",
+        "subtitle": "Pourquoi les inscrits n'utilisent pas MyNkap — réponses au questionnaire envoyé par e-mail à J+3 et J+10",
+        "stat_sent": "Relances envoyées",
+        "stat_clients": "Clients relancés",
+        "stat_answers": "Réponses",
+        "stat_back": "Revenus après relance",
+        "stat_unsub": "Désinscrits",
+        "th_reasons": "Raisons",
+        "th_comment": "Commentaire",
+        "th_reminder": "Relance",
+        "th_date": "Réponse le",
+        "back": "Revenu",
+        "none": "Aucune réponse pour le moment.",
+        "by_profile": "Par profil",
+        "sent_short": "envoyées",
+        "answers_short": "réponses",
+        "th_profile": "Profil",
+        "canal_email": "e-mail",
+        "canal_push": "push",
+        "canal_app": "appli",
+        "canal_web": "web",
+        "canal_mobile": "mobile",
+        "answered_on": "Répondu sur"
       }
     }
   },
@@ -1317,5 +1347,66 @@
     "share": "Partager",
     "ios_hint_before": "Touchez",
     "ios_hint_after": "puis « Sur l'écran d'accueil »."
+  },
+  "retour": {
+    "seo_title": "Votre avis sur MyNkap | MyNkap",
+    "seo_description": "Dites-nous pourquoi vous n'utilisez pas encore MyNkap.",
+    "title": "Votre avis compte",
+    "subtitle_generic": "Pourquoi n'utilisez-vous pas MyNkap ?",
+    "raisons": {
+      "PAS_SU_COMMENCER": "Je ne savais pas par où commencer",
+      "PAS_LE_TEMPS": "Je n'ai pas encore eu le temps",
+      "CONFIANCE": "J'hésite à y mettre mes informations financières",
+      "JUSTE_CURIEUX": "Je voulais juste découvrir l'application",
+      "PAS_CE_QUE_J_ATTENDAIS": "Ce n'est pas ce que j'attendais",
+      "PROBLEME_TECHNIQUE": "L'application ne fonctionne pas bien chez moi",
+      "TROP_DE_SAISIE": "Noter chaque dépense me prend trop de temps",
+      "OUBLI": "J'oublie de noter mes dépenses",
+      "PAS_UTILE": "Je ne vois pas ce que ça m'apporte",
+      "FONCTIONS_PAS_CLAIRES": "Certaines fonctions ne sont pas claires pour moi",
+      "AUTRE_SOLUTION": "J'utilise autre chose (cahier, Excel, autre application)",
+      "PAUSE": "C'est juste une pause, je vais revenir",
+      "BESOIN_COUVERT": "J'ai atteint mon objectif, je n'en ai plus besoin",
+      "FONCTIONNALITE_MANQUANTE": "Il manque une fonctionnalité dont j'ai besoin",
+      "FONCTIONS_PAYANTES": "Les fonctions qui m'intéressent sont payantes",
+      "ABONNEMENT_TROP_CHER": "Mon abonnement est trop cher pour l'usage que j'en ai",
+      "AUTRE": "Autre raison"
+    },
+    "choose_one": "Cochez au moins une raison.",
+    "submit": "Envoyer ma réponse",
+    "sending": "Envoi…",
+    "thanks_title": "Merci pour votre réponse !",
+    "thanks_text": "Elle nous aide directement à améliorer MyNkap.",
+    "already": "Vous avez déjà répondu à ce questionnaire. Merci !",
+    "open_app": "Ouvrir MyNkap",
+    "invalid": "Ce lien n'est plus valide.",
+    "loading": "Chargement…",
+    "stop_title": "Ne plus recevoir ces e-mails",
+    "stop_text": "Vous ne recevrez plus de messages de relance de MyNkap.",
+    "stop_confirm": "Confirmer",
+    "stop_done": "C'est noté : vous ne recevrez plus ces e-mails.",
+    "stop_link": "Ne plus recevoir ces e-mails",
+    "profils": {
+      "JAMAIS_COMMENCE": {
+        "subtitle": "{{prenom}}, vous avez créé votre compte le {{date}} mais n'avez encore enregistré aucune opération. Qu'est-ce qui vous a freiné ?",
+        "comment_label": "Qu'est-ce qui vous aiderait à démarrer ? (facultatif)",
+        "comment_placeholder": "Un guide, un exemple, une fonction précise…",
+        "label": "Jamais commencé"
+      },
+      "ARRETE_TOT": {
+        "subtitle_one": "{{prenom}}, vous aviez enregistré {{count}} opération puis vous vous êtes arrêté(e). Qu'est-ce qui n'a pas marché ?",
+        "subtitle_other": "{{prenom}}, vous aviez enregistré {{count}} opérations puis vous vous êtes arrêté(e). Qu'est-ce qui n'a pas marché ?",
+        "comment_label": "Qu'est-ce qui vous aurait fait continuer ? (facultatif)",
+        "comment_placeholder": "Ce qui vous a gêné, ce qu'il faudrait simplifier…",
+        "label": "Arrêté tôt"
+      },
+      "ARRETE_APRES_USAGE": {
+        "subtitle_one": "{{prenom}}, vous avez suivi vos finances sur MyNkap ({{count}} opération) et nous ne vous avons pas revu depuis le {{date}}. Qu'est-ce qui vous a fait arrêter ?",
+        "subtitle_other": "{{prenom}}, vous avez suivi vos finances sur MyNkap ({{count}} opérations) et nous ne vous avons pas revu depuis le {{date}}. Qu'est-ce qui vous a fait arrêter ?",
+        "comment_label": "Qu'est-ce qui vous ferait revenir ? (facultatif)",
+        "comment_placeholder": "Une fonctionnalité, un changement, une amélioration…",
+        "label": "Arrêté après usage"
+      }
+    }
   }
 }

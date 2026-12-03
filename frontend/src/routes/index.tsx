@@ -1480,6 +1480,7 @@ export const AppRoutes: React.FC = () => {
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/forgot-password" element={<ForgotPasswordPage />} />
         <Route path="/reset-password" element={<ResetPasswordPage />} />
+        <Route path="/retour" element={<RetourInactivitePage />} />
         <Route
           path="/dashboard"
           element={
@@ -1921,4 +1922,228 @@ const ResetPasswordPage = () => {
   );
 };
 
+// Profil d'usage calculé par le backend (relances.service.determiner_profil) :
+// les questions, la phrase d'accroche et le champ libre en dépendent.
+type ProfilInactivite = 'JAMAIS_COMMENCE' | 'ARRETE_TOT' | 'ARRETE_APRES_USAGE';
 
+interface QuestionnaireInfos {
+  prenom: string;
+  profil: ProfilInactivite;
+  raisons: string[];
+  nb_operations: number;
+  date_inscription: string;
+  derniere_activite: string | null;
+  deja_repondu: boolean;
+  relances_desactivees: boolean;
+}
+
+/**
+ * Questionnaire « pourquoi n'utilisez-vous pas MyNkap ? », ouvert depuis
+ * l'e-mail de relance d'inactivité — sans connexion : le jeton du lien
+ * identifie la relance. `?stop=1` (lien de désinscription de l'e-mail)
+ * affiche un bouton de confirmation plutôt que de désinscrire à
+ * l'ouverture : certains clients mail ouvrent les liens tout seuls pour
+ * les analyser.
+ */
+const RetourInactivitePage = () => {
+  const { t, i18n } = useTranslation();
+  const [searchParams] = useSearchParams();
+  const token = searchParams.get('token') ?? '';
+  const modeStop = searchParams.get('stop') === '1';
+
+  const [infos, setInfos] = useState<QuestionnaireInfos | null>(null);
+  const [lienInvalide, setLienInvalide] = useState(!token);
+  const [raisons, setRaisons] = useState<string[]>([]);
+  const [commentaire, setCommentaire] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [termine, setTermine] = useState(false);
+
+  useEffect(() => {
+    if (!token) return;
+    api
+      .request<QuestionnaireInfos>('/retours-inactivite/questionnaire', {
+        method: 'POST',
+        body: JSON.stringify({ token }),
+      })
+      .then(setInfos)
+      .catch(() => setLienInvalide(true));
+  }, [token]);
+
+  const basculerRaison = (code: string) => {
+    setRaisons((prev) => (prev.includes(code) ? prev.filter((r) => r !== code) : [...prev, code]));
+  };
+
+  const envoyer = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (raisons.length === 0) {
+      setError(t('retour.choose_one'));
+      return;
+    }
+    setError(null);
+    setIsSubmitting(true);
+    try {
+      await api.request('/retours-inactivite/reponse', {
+        method: 'POST',
+        body: JSON.stringify({ token, raisons, commentaire: commentaire.trim() || null, canal: 'web' }),
+      });
+      setTermine(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('auth.generic_error'));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const seDesinscrire = async () => {
+    setError(null);
+    setIsSubmitting(true);
+    try {
+      await api.request('/retours-inactivite/desinscription', {
+        method: 'POST',
+        body: JSON.stringify({ token }),
+      });
+      setTermine(true);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('auth.generic_error'));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const lienAppli = (
+    <Link
+      to="/login"
+      className="block w-full text-center bg-primary hover:bg-primary/90 text-primary-foreground font-semibold py-3 rounded-xl transition-all shadow-md"
+    >
+      {t('retour.open_app')}
+    </Link>
+  );
+
+  const contenu = () => {
+    if (lienInvalide) {
+      return <p className="text-sm text-destructive text-center">{t('retour.invalid')}</p>;
+    }
+    if (!infos) {
+      return (
+        <p className="flex items-center justify-center gap-2 text-sm text-muted-foreground">
+          <Loader2 className="h-4 w-4 animate-spin" />
+          {t('retour.loading')}
+        </p>
+      );
+    }
+
+    if (modeStop) {
+      if (termine || infos.relances_desactivees) {
+        return <p className="text-sm text-muted-foreground text-center">{t('retour.stop_done')}</p>;
+      }
+      return (
+        <div className="space-y-4 text-center">
+          <p className="text-sm text-muted-foreground">{t('retour.stop_text')}</p>
+          {error && <p className="text-sm text-destructive">{error}</p>}
+          <button
+            type="button"
+            onClick={seDesinscrire}
+            disabled={isSubmitting}
+            className="w-full bg-primary hover:bg-primary/90 disabled:opacity-60 text-primary-foreground font-semibold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+          >
+            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+            {t('retour.stop_confirm')}
+          </button>
+        </div>
+      );
+    }
+
+    if (termine || infos.deja_repondu) {
+      return (
+        <div className="text-center space-y-4">
+          <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center">
+            <Check className="h-6 w-6" />
+          </div>
+          {termine ? (
+            <>
+              <p className="font-semibold">{t('retour.thanks_title')}</p>
+              <p className="text-sm text-muted-foreground">{t('retour.thanks_text')}</p>
+            </>
+          ) : (
+            <p className="text-sm text-muted-foreground">{t('retour.already')}</p>
+          )}
+          {lienAppli}
+        </div>
+      );
+    }
+
+    return (
+      <form onSubmit={envoyer} className="space-y-4">
+        <fieldset className="space-y-2">
+          {infos.raisons.map((code) => (
+            <label
+              key={code}
+              className={`flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
+                raisons.includes(code) ? 'border-primary bg-primary/5' : 'border-border hover:bg-muted/40'
+              }`}
+            >
+              <input
+                type="checkbox"
+                className="mt-0.5 h-4 w-4 accent-primary"
+                checked={raisons.includes(code)}
+                onChange={() => basculerRaison(code)}
+              />
+              <span className="text-sm">{t(`retour.raisons.${code}`)}</span>
+            </label>
+          ))}
+        </fieldset>
+
+        <div className="space-y-1.5">
+          <label htmlFor="commentaire_retour" className="text-sm font-medium">{t(`retour.profils.${infos.profil}.comment_label`)}</label>
+          <textarea
+            id="commentaire_retour"
+            rows={3}
+            maxLength={1000}
+            value={commentaire}
+            onChange={(e) => setCommentaire(e.target.value)}
+            placeholder={t(`retour.profils.${infos.profil}.comment_placeholder`)}
+            className="w-full rounded-xl border border-border bg-background p-3 text-sm focus:outline-none focus:ring-2 focus:ring-primary/40"
+          />
+        </div>
+
+        {error && <p className="text-sm text-destructive text-center">{error}</p>}
+
+        <button
+          type="submit"
+          disabled={isSubmitting}
+          className="w-full bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground font-semibold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2"
+        >
+          {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+          {isSubmitting ? t('retour.sending') : t('retour.submit')}
+        </button>
+      </form>
+    );
+  };
+
+  const formaterDate = (iso: string | null) =>
+    iso ? new Date(iso).toLocaleDateString(i18n.language === 'en' ? 'en-GB' : 'fr-FR') : '';
+
+  const sousTitre = () => {
+    if (modeStop) return '';
+    if (!infos) return t('retour.subtitle_generic');
+    return t(`retour.profils.${infos.profil}.subtitle`, {
+      prenom: infos.prenom,
+      count: infos.nb_operations,
+      date: formaterDate(infos.profil === 'JAMAIS_COMMENCE' ? infos.date_inscription : infos.derniere_activite),
+    });
+  };
+
+  return (
+    <>
+      <Seo title={t('retour.seo_title')} description={t('retour.seo_description')} path="/retour" />
+      <AuthLayout
+        title={modeStop ? t('retour.stop_title') : t('retour.title')}
+        subtitle={sousTitre()}
+        maxWidthClassName="max-w-lg"
+      >
+        {contenu()}
+      </AuthLayout>
+    </>
+  );
+};

@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X, Trash2, CheckCheck, Loader2, Bell } from 'lucide-react';
+import { X, Trash2, CheckCheck, Loader2, Bell, ArrowRight } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 import { api } from '../services/api';
 import { formatDateRelative } from '../utils/formatters';
 import type { AppNotification } from '../types';
+import { cheminWebPourLien } from '../utils/liensNotifications';
 
 interface NotificationsPanelProps {
   isOpen: boolean;
@@ -22,6 +24,7 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
   isOpen, onClose, basePath, notificationCiblee, onChange,
 }) => {
   const { t } = useTranslation();
+  const navigate = useNavigate();
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [expandedId, setExpandedId] = useState<number | null>(null);
@@ -174,6 +177,20 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
                         <p className="text-xs text-muted-foreground leading-relaxed animate-in fade-in duration-150">
                           {notification.message}
                         </p>
+                      )}
+                      {estDepliee && notification.lien && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onClose();
+                            navigate(cheminWebPourLien(notification.lien!));
+                          }}
+                          className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
+                        >
+                          {t('notifications.open')}
+                          <ArrowRight className="h-3 w-3" />
+                        </button>
                       )}
                     </div>
                     <button

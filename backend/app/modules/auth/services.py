@@ -12,6 +12,8 @@ from google.oauth2 import id_token as google_id_token
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
+from app.core.emails import email_code_verification, email_reinitialisation
+from app.modules.emails.compte_a_rebours import url_compte_a_rebours
 from app.core.security import HACHAGE_FACTICE, get_password_hash, verify_password, create_access_token
 from app.modules.audit.service import enregistrer_action
 from app.modules.auth.models import Utilisateur, Client, PendingInscription, Profile, RefreshToken
@@ -300,12 +302,12 @@ def emettre_session(db: Session, utilisateur: Utilisateur) -> dict:
 DUREE_VALIDITE_OTP_INSCRIPTION = timedelta(minutes=45)
 
 
-def _construire_email_otp(code: str) -> str:
-    return (
-        f"<p>Bonjour,</p>"
-        f"<p>Voici votre code de vérification MyNkap, valable 45 minutes :</p>"
-        f'<p style="font-size:28px;font-weight:bold;letter-spacing:6px;color:#254E2A;">{code}</p>'
-        f"<p>Si vous n'êtes pas à l'origine de cette inscription, ignorez cet e-mail.</p>"
+def _construire_email_otp(code: str, prenom: Optional[str] = None, expiration: Optional[datetime] = None) -> str:
+    return email_code_verification(
+        code,
+        prenom,
+        int(DUREE_VALIDITE_OTP_INSCRIPTION.total_seconds() // 60),
+        url_compte_a_rebours(expiration) if expiration else None,
     )
 
 
@@ -334,7 +336,7 @@ def demarrer_inscription(db: Session, client_in: UserRegister) -> PendingInscrip
     pending.otp_expiration = expiration
     db.commit()
 
-    _envoyer_email_brevo(pending.email, "Votre code de vérification MyNkap", _construire_email_otp(code))
+    _envoyer_email_brevo(pending.email, "Votre code de vérification MyNkap", _construire_email_otp(code, pending.first_name, expiration))
     return pending
 
 
@@ -408,7 +410,11 @@ def generer_et_envoyer_otp(db: Session, utilisateur: Utilisateur) -> None:
     utilisateur.otp_expiration = maintenant_utc() + DUREE_VALIDITE_OTP_INSCRIPTION
     db.commit()
 
-    _envoyer_email_brevo(utilisateur.email, "Votre code de vérification MyNkap", _construire_email_otp(code))
+    _envoyer_email_brevo(
+        utilisateur.email,
+        "Votre code de vérification MyNkap",
+        _construire_email_otp(code, getattr(utilisateur, "first_name", None), utilisateur.otp_expiration),
+    )
 
 
 def verifier_otp(db: Session, email: str, code: str) -> Optional[Utilisateur]:
@@ -657,19 +663,23 @@ def supprimer_fichier_avatar(avatar_url: Optional[str]) -> None:
 
 # --- Services de récupération de mot de passe ---
 
-def _envoyer_email_brevo(destinataire: str, sujet: str, contenu_html: str) -> None:
+def _envoyer_email_brevo(destinataire: str, sujet: str, contenu_html: str) -> bool:
     """
     Envoie un e-mail transactionnel via l'API REST Brevo. Sans clé configurée
     (clone du dépôt, tests), se contente d'un affichage console — jamais
     d'appel réseau non désiré. Fonction privée séparée pour rester
     monkeypatchable dans les tests, comme _appeler_hrpay_cash_in dans
     plans.service.
+
+    Retourne False si Brevo a refusé l'envoi (les appelants historiques
+    l'ignorent ; les relances d'inactivité s'en servent pour ne pas
+    compter comme envoyé un e-mail jamais parti).
     """
     if not settings.BREVO_API_KEY:
         print(f"\n[E-MAIL SIMULATION] Destinataire : {destinataire}")
         print(f"[E-MAIL SIMULATION] Sujet : {sujet}")
         print(f"[E-MAIL SIMULATION] Contenu : {contenu_html}\n")
-        return
+        return True
 
     try:
         reponse = httpx.post(
@@ -688,12 +698,14 @@ def _envoyer_email_brevo(destinataire: str, sujet: str, contenu_html: str) -> No
             timeout=10.0,
         )
         reponse.raise_for_status()
+        return True
     except httpx.HTTPError as exc:
         # Ne jamais faire échouer le flux de mot de passe oublié à cause d'un
         # incident du fournisseur d'e-mail : le jeton reste valide en base et
         # la réponse de l'API reste générique dans tous les cas (pas de fuite
         # d'information sur l'existence du compte).
         print(f"[BREVO] Échec de l'envoi à {destinataire} : {exc}")
+        return False
 
 
 def generer_forgot_password_token(db: Session, email: str) -> Optional[str]:
@@ -713,15 +725,7 @@ def generer_forgot_password_token(db: Session, email: str) -> Optional[str]:
     db.commit()
 
     lien_reinitialisation = f"{settings.FRONTEND_URL}/reset-password?token={reset_token}"
-    contenu_html = (
-        f"<p>Bonjour {client.first_name},</p>"
-        f"<p>Vous avez demandé la réinitialisation de votre mot de passe MyNkap. "
-        f"Ce lien est valable 15 minutes :</p>"
-        f'<p><a href="{lien_reinitialisation}" '
-        f'style="background-color:#254E2A;color:#ffffff;padding:10px 20px;'
-        f'border-radius:6px;text-decoration:none;">Réinitialiser mon mot de passe</a></p>'
-        f"<p>Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail.</p>"
-    )
+    contenu_html = email_reinitialisation(lien_reinitialisation, client.first_name, 15)
     _envoyer_email_brevo(client.email, "Réinitialisation de votre mot de passe MyNkap", contenu_html)
 
     return reset_token

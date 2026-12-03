@@ -85,6 +85,16 @@ class Settings(BaseSettings):
     # Base du frontend, utilisée pour construire les liens envoyés par e-mail
     # (ex: /reset-password?token=...).
     FRONTEND_URL: str = "http://localhost:5175"
+    # Logo affiché dans les e-mails : toujours une URL publique (une
+    # messagerie ne peut pas charger une image servie sur localhost).
+    EMAIL_LOGO_URL: str = "https://my-nkap.com/logo-mynkap.png"
+
+    # Notifications push (Firebase Cloud Messaging) — optionnelles : sans
+    # elles, seules les notifications dans l'application sont créées.
+    # FCM_SERVICE_ACCOUNT_FILE : chemin du fichier JSON du compte de service
+    # Firebase (jamais commité).
+    FCM_PROJECT_ID: str | None = None
+    FCM_SERVICE_ACCOUNT_FILE: str | None = None
 
     # OAuth Google (Se connecter avec Google) — optionnelles, même raison
     # que les autres clés fournisseur ci-dessus. GOOGLE_CLIENT_SECRET n'est

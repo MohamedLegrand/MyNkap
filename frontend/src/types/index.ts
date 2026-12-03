@@ -490,6 +490,42 @@ export interface AdminAvisItem {
   date_moderation: string | null;
 }
 
+export interface RetourInactiviteItem {
+  id_relance: number;
+  id_client: number;
+  nom_client: string;
+  email_client: string;
+  numero: number;
+  profil: string;
+  canaux: string[];
+  canal_reponse: string | null;
+  raisons: string[];
+  commentaire: string | null;
+  date_envoi: string;
+  date_reponse: string;
+  revenu: boolean;
+}
+
+export interface RetoursInactiviteResponse {
+  stats: {
+    relances_envoyees: number;
+    clients_relances: number;
+    reponses: number;
+    clients_revenus: number;
+    desinscriptions: number;
+    par_profil: {
+      profil: string;
+      relances_envoyees: number;
+      reponses: number;
+      par_raison: { raison: string; nombre: number }[];
+    }[];
+  };
+  total: number;
+  page: number;
+  page_size: number;
+  items: RetourInactiviteItem[];
+}
+
 export interface AdminFraudeOverview {
   total_transactions_suspectes: number;
   nombre_clients_concernes: number;

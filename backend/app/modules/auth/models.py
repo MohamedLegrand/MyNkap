@@ -1,6 +1,6 @@
 from datetime import datetime
 from app.core.time import maintenant_utc
-from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey
+from sqlalchemy import Column, Integer, String, Boolean, DateTime, ForeignKey, false as sa_false
 from sqlalchemy.orm import relationship
 from app.core.database import Base
 
@@ -76,6 +76,18 @@ class Client(Utilisateur):
     # date de relance.
     prochaine_invitation_avis = Column(DateTime, nullable=True)
 
+    # Dernière requête authentifiée du client (mise à jour au plus une fois
+    # par heure, voir auth.dependencies.get_current_active_client) — sert à
+    # repérer les comptes actifs mais inutilisés pour les relancer par
+    # e-mail (voir relances.service). NULL = aucune activité depuis
+    # l'inscription : on se rabat alors sur date_creation.
+    derniere_activite = Column(DateTime, nullable=True, index=True)
+    # Le client a cliqué « ne plus recevoir ces e-mails » : plus aucune
+    # relance d'inactivité, définitivement.
+    relances_desactivees = Column(Boolean, default=False, server_default=sa_false(), nullable=False)
+    # Le client a coupé les astuces « Le saviez-vous ? » (voir astuces.service).
+    astuces_desactivees = Column(Boolean, default=False, server_default=sa_false(), nullable=False)
+
     # Relation 1-à-1 avec le profil utilisateur
     profile = relationship("Profile", back_populates="client", uselist=False, cascade="all, delete-orphan")
 
@@ -102,6 +114,8 @@ class Client(Utilisateur):
     analyses_financieres = relationship("AnalyseFinanciere", back_populates="client", cascade="all, delete-orphan")
     predictions = relationship("Prediction", back_populates="client", cascade="all, delete-orphan")
     tontines = relationship("Tontine", back_populates="client", cascade="all, delete-orphan")
+    relances_inactivite = relationship("RelanceInactivite", back_populates="client", cascade="all, delete-orphan")
+    appareils_push = relationship("AppareilPush", back_populates="client", cascade="all, delete-orphan")
 
     __mapper_args__ = {
         "polymorphic_identity": "client",

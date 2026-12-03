@@ -341,7 +341,9 @@
       "change_password_button": "Change password",
       "password_updated": "Password changed successfully.",
       "password_mismatch": "The two passwords do not match.",
-      "subscription_title": "Subscription"
+      "subscription_title": "Subscription",
+      "tips_label": "“Did you know?” tips",
+      "tips_help": "One tip a week to discover MyNkap's features."
     },
     "nav_short": {
       "overview": "Home",
@@ -776,7 +778,8 @@
     "mark_all_read": "Mark all as read",
     "confirm_delete_all": "Confirm deletion?",
     "delete_all": "Delete all",
-    "delete_one": "Delete this notification"
+    "delete_one": "Delete this notification",
+    "open": "Open"
   },
   "modals": {
     "compte": {
@@ -1065,7 +1068,8 @@
         "config": "System Configuration",
         "subscriptions": "Subscriptions & Payments",
         "fraud": "Anti-Fraud Monitoring",
-        "avis": "Customer Reviews"
+        "avis": "Customer Reviews",
+        "retours": "Inactive users feedback"
       },
       "dark_mode": "Dark Mode",
       "light_mode": "Light Mode",
@@ -1187,7 +1191,8 @@
         "create_admin_failed": "Could not create the administrator.",
         "audit_detail_failed": "Audit detail unavailable.",
         "load_config_param_failed": "Unable to load this setting.",
-        "modify_config_failed": "Update failed."
+        "modify_config_failed": "Update failed.",
+        "retours": "Unable to load inactive users feedback."
       },
       "kpis": {
         "title": "Global KPI Dashboard (360° Oversight)",
@@ -1308,6 +1313,31 @@
         "publish": "Publish",
         "reject": "Reject",
         "none": "No reviews yet."
+      },
+      "retours": {
+        "title": "Inactive users feedback (Module 9)",
+        "subtitle": "Why sign-ups don't use MyNkap — answers to the survey emailed at D+3 and D+10",
+        "stat_sent": "Reminders sent",
+        "stat_clients": "Clients reminded",
+        "stat_answers": "Answers",
+        "stat_back": "Came back after reminder",
+        "stat_unsub": "Unsubscribed",
+        "th_reasons": "Reasons",
+        "th_comment": "Comment",
+        "th_reminder": "Reminder",
+        "th_date": "Answered on",
+        "back": "Came back",
+        "none": "No answers yet.",
+        "by_profile": "By profile",
+        "sent_short": "sent",
+        "answers_short": "answers",
+        "th_profile": "Profile",
+        "canal_email": "email",
+        "canal_push": "push",
+        "canal_app": "in-app",
+        "canal_web": "web",
+        "canal_mobile": "mobile",
+        "answered_on": "Answered on"
       }
     }
   },
@@ -1318,5 +1348,66 @@
     "share": "Share",
     "ios_hint_before": "Tap",
     "ios_hint_after": "then “Add to Home Screen”."
+  },
+  "retour": {
+    "seo_title": "Your feedback on MyNkap | MyNkap",
+    "seo_description": "Tell us why you aren't using MyNkap yet.",
+    "title": "Your feedback matters",
+    "subtitle_generic": "Why aren't you using MyNkap?",
+    "raisons": {
+      "PAS_SU_COMMENCER": "I didn't know where to start",
+      "PAS_LE_TEMPS": "I haven't had the time yet",
+      "CONFIANCE": "I'm hesitant to enter my financial information",
+      "JUSTE_CURIEUX": "I just wanted to discover the app",
+      "PAS_CE_QUE_J_ATTENDAIS": "It's not what I expected",
+      "PROBLEME_TECHNIQUE": "The app doesn't work well for me",
+      "TROP_DE_SAISIE": "Recording every expense takes me too long",
+      "OUBLI": "I forget to record my expenses",
+      "PAS_UTILE": "I don't see what it brings me",
+      "FONCTIONS_PAS_CLAIRES": "Some features aren't clear to me",
+      "AUTRE_SOLUTION": "I use something else (notebook, Excel, another app)",
+      "PAUSE": "It's just a break, I'll be back",
+      "BESOIN_COUVERT": "I reached my goal, I don't need it anymore",
+      "FONCTIONNALITE_MANQUANTE": "A feature I need is missing",
+      "FONCTIONS_PAYANTES": "The features I want are paid",
+      "ABONNEMENT_TROP_CHER": "My subscription is too expensive for how I use it",
+      "AUTRE": "Another reason"
+    },
+    "choose_one": "Please tick at least one reason.",
+    "submit": "Send my answer",
+    "sending": "Sending…",
+    "thanks_title": "Thank you for your answer!",
+    "thanks_text": "It directly helps us improve MyNkap.",
+    "already": "You have already answered this survey. Thank you!",
+    "open_app": "Open MyNkap",
+    "invalid": "This link is no longer valid.",
+    "loading": "Loading…",
+    "stop_title": "Stop receiving these emails",
+    "stop_text": "You will no longer receive reminder emails from MyNkap.",
+    "stop_confirm": "Confirm",
+    "stop_done": "Done: you will no longer receive these emails.",
+    "stop_link": "Stop receiving these emails",
+    "profils": {
+      "JAMAIS_COMMENCE": {
+        "subtitle": "{{prenom}}, you created your account on {{date}} but haven't recorded any transaction yet. What held you back?",
+        "comment_label": "What would help you get started? (optional)",
+        "comment_placeholder": "A guide, an example, a specific feature…",
+        "label": "Never started"
+      },
+      "ARRETE_TOT": {
+        "subtitle_one": "{{prenom}}, you recorded {{count}} transaction and then stopped. What didn't work for you?",
+        "subtitle_other": "{{prenom}}, you recorded {{count}} transactions and then stopped. What didn't work for you?",
+        "comment_label": "What would have kept you going? (optional)",
+        "comment_placeholder": "What bothered you, what should be simpler…",
+        "label": "Stopped early"
+      },
+      "ARRETE_APRES_USAGE": {
+        "subtitle_one": "{{prenom}}, you tracked your finances on MyNkap ({{count}} transaction) and we haven't seen you since {{date}}. What made you stop?",
+        "subtitle_other": "{{prenom}}, you tracked your finances on MyNkap ({{count}} transactions) and we haven't seen you since {{date}}. What made you stop?",
+        "comment_label": "What would bring you back? (optional)",
+        "comment_placeholder": "A feature, a change, an improvement…",
+        "label": "Stopped after using it"
+      }
+    }
   }
 }

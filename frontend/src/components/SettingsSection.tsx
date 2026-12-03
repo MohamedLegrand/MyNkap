@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Camera, Trash2, Loader2, KeyRound, Palette, Crown, Moon, Sun, UserCircle2, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Camera, Trash2, Loader2, KeyRound, Palette, Crown, Moon, Sun, UserCircle2, Sparkles, CheckCircle2, Lightbulb } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuthStore } from '../store';
 import { Avatar } from './Avatar';
@@ -78,6 +78,26 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
   const [isPasswordSaving, setIsPasswordSaving] = useState(false);
   const [passwordSuccess, setPasswordSuccess] = useState(false);
   const [passwordError, setPasswordError] = useState<string | null>(null);
+
+  // Astuces « Le saviez-vous ? » (voir backend astuces) : appliqué tout de
+  // suite au clic, sans passer par le bouton Enregistrer des préférences.
+  const [astucesActives, setAstucesActives] = useState<boolean | null>(null);
+  useEffect(() => {
+    api
+      .request<{ actives: boolean }>('/astuces/preference')
+      .then((r) => setAstucesActives(r.actives))
+      .catch(() => setAstucesActives(null));
+  }, []);
+  const basculerAstuces = async () => {
+    if (astucesActives === null) return;
+    const valeur = !astucesActives;
+    setAstucesActives(valeur);
+    try {
+      await api.request('/astuces/preference', { method: 'PUT', body: JSON.stringify({ actives: valeur }) });
+    } catch {
+      setAstucesActives(!valeur);
+    }
+  };
 
   useEffect(() => {
     // Chargement au montage — pas une synchronisation d'état dérivé.
@@ -351,6 +371,27 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
             <span className="text-xs font-bold text-primary">{t('dashboard.settings.theme_toggle')}</span>
           </button>
         </div>
+        {astucesActives !== null && (
+          <div className="flex items-center justify-between gap-4 px-3.5 py-3 rounded-xl border border-border bg-background">
+            <div>
+              <p className="text-sm font-semibold flex items-center gap-2">
+                <Lightbulb className="h-4 w-4 text-secondary" />
+                {t('dashboard.settings.tips_label')}
+              </p>
+              <p className="text-xs text-muted-foreground">{t('dashboard.settings.tips_help')}</p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={astucesActives}
+              aria-label={t('dashboard.settings.tips_label')}
+              onClick={basculerAstuces}
+              className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${astucesActives ? 'bg-primary' : 'bg-muted-foreground/30'}`}
+            >
+              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${astucesActives ? 'left-[22px]' : 'left-0.5'}`} />
+            </button>
+          </div>
+        )}
         {prefsError && <p className="text-sm text-destructive">{prefsError}</p>}
         {prefsSuccess && <p className="text-sm text-forest-600 dark:text-forest-400 font-semibold">{t('modals.profile.updated')}</p>}
         <button type="submit" disabled={isPrefsSaving} className={BTN_PRIMARY}>

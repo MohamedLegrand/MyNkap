@@ -52,5 +52,17 @@ celery_app.conf.beat_schedule = {
         # quotidienne suffit (et l'anti-spam évite de re-notifier chaque jour).
         "schedule": crontab(hour=0, minute=15),
     },
+    "envoyer-relances-inactivite": {
+        "task": "app.worker.tasks.envoyer_relances_inactivite",
+        # 9h UTC = 10h à Douala/Yaoundé : un e-mail lu en journée, pas
+        # enterré sous ceux de la nuit.
+        "schedule": crontab(hour=9, minute=0),
+    },
+    "envoyer-astuces-hebdomadaires": {
+        "task": "app.worker.tasks.envoyer_astuces_hebdomadaires",
+        # Mardi 9h30 UTC (10h30 à Douala), une demi-heure après les
+        # relances du jour : un client relancé n'a pas d'astuce en plus.
+        "schedule": crontab(day_of_week=2, hour=9, minute=30),
+    },
 }
 celery_app.conf.timezone = "UTC"

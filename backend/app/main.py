@@ -27,6 +27,10 @@ from app.modules.notifications.router import router as notifications_router
 from app.modules.tontines.router import router as tontines_router
 from app.modules.avis.router import router as avis_router
 from app.modules.recharges.router import router as recharges_router
+from app.modules.relances.router import router as relances_router
+from app.modules.emails.router import router as emails_router
+from app.modules.push.router import router as push_router
+from app.modules.astuces.router import router as astuces_router
 
 logger = logging.getLogger(__name__)
 
@@ -109,6 +113,10 @@ app.include_router(notifications_router, prefix=settings.API_V1_STR)
 app.include_router(tontines_router, prefix=settings.API_V1_STR)
 app.include_router(avis_router, prefix=settings.API_V1_STR)
 app.include_router(recharges_router, prefix=settings.API_V1_STR)
+app.include_router(relances_router, prefix=settings.API_V1_STR)
+app.include_router(emails_router, prefix=settings.API_V1_STR)
+app.include_router(push_router, prefix=settings.API_V1_STR)
+app.include_router(astuces_router, prefix=settings.API_V1_STR)
 
 
 @app.get("/")

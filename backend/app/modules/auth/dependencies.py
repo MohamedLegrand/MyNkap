@@ -53,16 +53,21 @@ def get_current_user(
     return user
 
 def get_current_active_client(
-    current_user: Utilisateur = Depends(get_current_user)
+    current_user: Utilisateur = Depends(get_current_user),
+    db: Session = Depends(get_db),
 ) -> Client:
     """
-    S'assure que l'utilisateur connecté est un Client.
+    S'assure que l'utilisateur connecté est un Client, et note son activité
+    (au plus une écriture par heure) — c'est ce qui permet de repérer les
+    comptes inutilisés à relancer (voir relances.service).
     """
     if current_user.type != "client":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Accès refusé : cet utilisateur n'est pas un client"
         )
+    from app.modules.relances.service import enregistrer_activite
+    enregistrer_activite(db, current_user)
     return current_user
 
 def get_current_active_admin(

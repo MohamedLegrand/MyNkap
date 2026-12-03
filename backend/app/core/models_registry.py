@@ -22,3 +22,6 @@ from app.modules.notifications import models as _notifications_models  # noqa: F
 from app.modules.tontines import models as _tontines_models  # noqa: F401
 from app.modules.avis import models as _avis_models  # noqa: F401
 from app.modules.recharges import models as _recharges_models  # noqa: F401
+from app.modules.relances import models as _relances_models  # noqa: F401
+from app.modules.push import models as _push_models  # noqa: F401
+from app.modules.astuces import models as _astuces_models  # noqa: F401

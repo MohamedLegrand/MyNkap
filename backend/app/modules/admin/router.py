@@ -46,6 +46,8 @@ from app.modules.auth.dependencies import get_current_active_admin
 from app.modules.auth.models import Administrateur, Client
 from app.modules.auth.schemas import AdminOut, ClientOut
 from app.modules.plans.schemas import PlanOut
+from app.modules.relances import service as relances_service
+from app.modules.relances.schemas import RetoursInactiviteResponse
 
 router = APIRouter(prefix="/admin", tags=["Administration"])
 
@@ -559,6 +561,27 @@ def get_wallet_solde(
     niveau 2 minimum.
     """
     return service.obtenir_solde_wallet_admin(current_admin)
+
+
+# --- Retours des clients inactifs (relances par e-mail) ---
+
+@router.get(
+    "/retours-inactivite",
+    response_model=RetoursInactiviteResponse,
+    summary="Pourquoi les inscrits n'utilisent pas MyNkap (Admin)"
+)
+def list_retours_inactivite(
+    page: int = Query(1, ge=1, description="Numéro de page"),
+    page_size: int = Query(20, ge=1, le=100, description="Taille de page"),
+    current_admin: Administrateur = Depends(get_current_active_admin),
+    db: Session = Depends(get_db),
+):
+    """
+    Statistiques des relances d'inactivité (envoyées, réponses, clients
+    revenus, désinscriptions, raisons les plus citées) et réponses au
+    questionnaire, les plus récentes en premier. Réservé aux administrateurs.
+    """
+    return relances_service.lister_retours_admin(db, page=page, page_size=page_size)
 
 
 # --- Endpoints Modération des Avis Clients ---

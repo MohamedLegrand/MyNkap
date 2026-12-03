@@ -49,6 +49,7 @@ import type {
   AdminRechargeItem,
   AdminFraudeOverview,
   AdminAvisItem,
+  RetoursInactiviteResponse,
   Plan,
 } from '../types';
 
@@ -102,6 +103,7 @@ export const AdminDashboard: React.FC = () => {
   const [fraudTransactions, setFraudTransactions] = useState<AdminTransactionSuspecteItem[]>([]);
   const [fraudOverview, setFraudOverview] = useState<AdminFraudeOverview | null>(null);
   const [avisList, setAvisList] = useState<AdminAvisItem[]>([]);
+  const [retours, setRetours] = useState<RetoursInactiviteResponse | null>(null);
   const [avisSelectionne, setAvisSelectionne] = useState<AdminAvisItem | null>(null);
 
   const fetchAdminKPIs = useCallback(async () => {
@@ -257,6 +259,14 @@ export const AdminDashboard: React.FC = () => {
     }
   }, [t]);
 
+  const fetchRetours = useCallback(async () => {
+    try {
+      setRetours(await api.request<RetoursInactiviteResponse>('/admin/retours-inactivite?page_size=100'));
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('admin.dashboard.errors.retours'));
+    }
+  }, [t]);
+
   const handleModererAvis = async (idAvis: number, statut: 'PUBLIE' | 'REJETE') => {
     try {
       const avis = await api.request<AdminAvisItem>(`/admin/avis/${idAvis}`, {
@@ -279,6 +289,7 @@ export const AdminDashboard: React.FC = () => {
       subscriptions: fetchSubscriptions,
       fraud: fetchFraudTransactions,
       avis: fetchAvis,
+      retours: fetchRetours,
     };
     const fetcher = fetchersParOnglet[activeTab];
     if (!fetcher) return;
@@ -289,7 +300,7 @@ export const AdminDashboard: React.FC = () => {
     setError(null);
     setIsLoading(true);
     fetcher().finally(() => setIsLoading(false));
-  }, [activeTab, fetchAdminKPIs, fetchClients, fetchAdmins, fetchAuditLogs, fetchConfigs, fetchSubscriptions, fetchFraudTransactions, fetchAvis]);
+  }, [activeTab, fetchAdminKPIs, fetchClients, fetchAdmins, fetchAuditLogs, fetchConfigs, fetchSubscriptions, fetchFraudTransactions, fetchAvis, fetchRetours]);
 
   // Actions Clients (Module 1)
   const handleChangeClientStatus = async (id: number, statut: 'ACTIF' | 'SUSPENDU' | 'DESACTIVE') => {
@@ -1209,6 +1220,115 @@ export const AdminDashboard: React.FC = () => {
             </table>
             </div>
             {avisList.length === 0 && <p className="p-6 text-center text-xs text-muted-foreground">{t('admin.dashboard.avis.none')}</p>}
+          </div>
+        </div>
+      )}
+
+      {/* MODULE 9 : RETOURS DES INACTIFS */}
+      {!isLoading && activeTab === 'retours' && retours && (
+        <div className="space-y-6 animate-in fade-in duration-200">
+          <div className="pb-2 border-b border-border">
+            <h2 className="text-xl font-black tracking-tight">{t('admin.dashboard.retours.title')}</h2>
+            <p className="text-xs text-muted-foreground">{t('admin.dashboard.retours.subtitle')}</p>
+          </div>
+
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            {[
+              { label: t('admin.dashboard.retours.stat_sent'), valeur: retours.stats.relances_envoyees },
+              { label: t('admin.dashboard.retours.stat_clients'), valeur: retours.stats.clients_relances },
+              { label: t('admin.dashboard.retours.stat_answers'), valeur: retours.stats.reponses },
+              { label: t('admin.dashboard.retours.stat_back'), valeur: retours.stats.clients_revenus },
+              { label: t('admin.dashboard.retours.stat_unsub'), valeur: retours.stats.desinscriptions },
+            ].map((stat) => (
+              <div key={stat.label} className="bg-card rounded-2xl border border-border p-4 shadow-xs">
+                <p className="text-[11px] font-bold uppercase text-muted-foreground">{stat.label}</p>
+                <p className="text-2xl font-black mt-1">{stat.valeur}</p>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <h3 className="text-sm font-bold mb-3">{t('admin.dashboard.retours.by_profile')}</h3>
+            <div className="grid gap-4 lg:grid-cols-3">
+              {retours.stats.par_profil.map((p) => {
+                const max = Math.max(1, ...p.par_raison.map((x) => x.nombre));
+                return (
+                  <div key={p.profil} className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-3">
+                    <div>
+                      <p className="text-sm font-bold">{t(`retour.profils.${p.profil}.label`)}</p>
+                      <p className="text-[11px] text-muted-foreground">
+                        {p.relances_envoyees} {t('admin.dashboard.retours.sent_short')} · {p.reponses} {t('admin.dashboard.retours.answers_short')}
+                      </p>
+                    </div>
+                    {p.par_raison.map((r) => (
+                      <div key={r.raison} className="space-y-1">
+                        <div className="flex justify-between gap-2 text-xs">
+                          <span>{t(`retour.raisons.${r.raison}`)}</span>
+                          <strong>{r.nombre}</strong>
+                        </div>
+                        <div className="h-2 rounded-full bg-muted overflow-hidden">
+                          <div className="h-full bg-primary rounded-full" style={{ width: `${(r.nombre / max) * 100}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
+            <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+                <tr>
+                  <th className="p-4">{t('admin.dashboard.common.th_client')}</th>
+                  <th className="p-4">{t('admin.dashboard.retours.th_profile')}</th>
+                  <th className="p-4">{t('admin.dashboard.retours.th_reasons')}</th>
+                  <th className="p-4">{t('admin.dashboard.retours.th_comment')}</th>
+                  <th className="p-4">{t('admin.dashboard.retours.th_reminder')}</th>
+                  <th className="p-4">{t('admin.dashboard.retours.th_date')}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border font-medium">
+                {retours.items.map((r) => (
+                  <tr key={r.id_relance} className="hover:bg-muted/30 align-top">
+                    <td className="p-4">
+                      <strong className="block text-foreground">{r.nom_client}</strong>
+                      <span className="text-[11px] text-muted-foreground">{r.email_client}</span>
+                      {r.revenu && (
+                        <span className="mt-1 inline-flex font-bold px-2 py-0.5 rounded-full text-[10px] bg-forest-500/10 text-forest-600">
+                          {t('admin.dashboard.retours.back')}
+                        </span>
+                      )}
+                    </td>
+                    <td className="p-4 whitespace-nowrap">{t(`retour.profils.${r.profil}.label`)}</td>
+                    <td className="p-4">
+                      <ul className="space-y-1">
+                        {r.raisons.map((code) => (
+                          <li key={code}>• {t(`retour.raisons.${code}`)}</li>
+                        ))}
+                      </ul>
+                    </td>
+                    <td className="p-4 max-w-xs text-muted-foreground whitespace-pre-line">{r.commentaire ?? '—'}</td>
+                    <td className="p-4">
+                      <span className="block">J+{r.numero === 1 ? 3 : 10}</span>
+                      <span className="block text-[10px] text-muted-foreground">
+                        {r.canaux.map((c) => t(`admin.dashboard.retours.canal_${c}`)).join(' · ')}
+                      </span>
+                      {r.canal_reponse && (
+                        <span className="block text-[10px] font-bold text-primary">
+                          {t('admin.dashboard.retours.answered_on')} {t(`admin.dashboard.retours.canal_${r.canal_reponse}`)}
+                        </span>
+                      )}
+                    </td>
+                    <td className="p-4 text-muted-foreground">{new Date(r.date_reponse).toLocaleDateString()}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            </div>
+            {retours.items.length === 0 && <p className="p-6 text-center text-xs text-muted-foreground">{t('admin.dashboard.retours.none')}</p>}
           </div>
         </div>
       )}
