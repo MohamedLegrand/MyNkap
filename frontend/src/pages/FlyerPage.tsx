@@ -17,7 +17,7 @@ export const FlyerPage: React.FC = () => {
             <span>Accueil</span>
           </Link>
           <div>
-            <h1 className="text-lg font-bold text-emerald-400">Flyer Officiel MyNkap</h1>
+            <h1 className="text-lg font-semibold text-emerald-400">Flyer Officiel MyNkap</h1>
             <p className="text-xs text-slate-400">Structure "Avant / Après" (Format A5 / A4 / Web)</p>
           </div>
         </div>
@@ -42,7 +42,7 @@ export const FlyerPage: React.FC = () => {
                 window.print();
               }
             }}
-            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 transition"
+            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-2 transition"
           >
             <Printer className="w-4 h-4" />
             <span>Imprimer / Télécharger PDF</span>

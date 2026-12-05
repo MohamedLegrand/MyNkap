@@ -87,7 +87,7 @@ const IconeCompte = ({ acc }: { acc: CompteFinancier }) => {
     return <img src={logo} alt={acc.nom} className="h-9 w-9 rounded-lg object-cover shrink-0" />;
   }
   return (
-    <div className="p-2 rounded-xl text-xs font-bold bg-primary/10 text-primary shrink-0">
+    <div className="p-2 rounded-xl text-xs font-semibold bg-primary/10 text-primary shrink-0">
       {ICONS_PAR_TYPE_COMPTE[acc.type] ?? <Wallet className="h-4 w-4" />}
     </div>
   );
@@ -490,7 +490,7 @@ export const ClientDashboard: React.FC = () => {
               <Crown className="h-5 w-5" />
             </div>
             <p className="text-sm text-foreground">
-              <strong className="font-bold">{t('overview.trial_banner_bold')}</strong> {t('overview.trial_banner_part1')}{' '}
+              <strong className="font-semibold">{t('overview.trial_banner_bold')}</strong> {t('overview.trial_banner_part1')}{' '}
               <strong className="text-primary">
                 {t('dashboard.days_count', { count: joursRestantsEssai(abonnement.date_fin) })}
               </strong>
@@ -509,7 +509,7 @@ export const ClientDashboard: React.FC = () => {
                 }
                 setIsUpgradeModalOpen(true);
               }}
-              className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-5 rounded-xl shadow-md transition whitespace-nowrap"
+              className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-xs py-2.5 px-5 rounded-xl shadow-md transition whitespace-nowrap"
             >
               {t('overview.enjoy_premium')}
             </button>
@@ -536,7 +536,7 @@ export const ClientDashboard: React.FC = () => {
           </div>
           <button
             onClick={() => setIsAvisModalOpen(true)}
-            className="bg-card hover:bg-accent border border-border text-foreground font-bold text-xs py-2.5 px-5 rounded-xl shadow-xs transition whitespace-nowrap shrink-0"
+            className="bg-card hover:bg-accent border border-border text-foreground font-semibold text-xs py-2.5 px-5 rounded-xl shadow-xs transition whitespace-nowrap shrink-0"
           >
             {t('overview.avis_cta')}
           </button>
@@ -546,7 +546,7 @@ export const ClientDashboard: React.FC = () => {
       {loadError && (
         <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm flex items-center justify-between">
           <span>{loadError}</span>
-          <button onClick={chargerDonnees} className="font-bold underline">{t('common.retry')}</button>
+          <button onClick={chargerDonnees} className="font-semibold underline">{t('common.retry')}</button>
         </div>
       )}
 
@@ -559,81 +559,45 @@ export const ClientDashboard: React.FC = () => {
           {/* 2. Cartes Métriques "Hero" — réservées à la Vue d'ensemble,
               voir la bannière de bienvenue ci-dessus pour la même règle. */}
           {activeTab === 'overview' && (
-          <div className={`grid grid-cols-1 sm:grid-cols-2 gap-5 ${
-            nombreCartesHero === 5 ? 'lg:grid-cols-5' : nombreCartesHero === 4 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'
-          }`}>
-            <div className="bg-card p-5 rounded-2xl border border-border shadow-xs hover:shadow-md transition-shadow relative overflow-hidden">
-              <div className="flex justify-between items-start mb-3">
-                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('overview.total_balance')}</span>
-                <div className="p-2 rounded-xl bg-muted text-muted-foreground">
-                  <Wallet className="h-5 w-5" />
-                </div>
-              </div>
-              <p className="text-2xl sm:text-3xl font-black tracking-tight text-foreground tabular-nums">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {/* Le solde est le chiffre qui compte : une carte plus grande ; les
+                autres chiffres du mois restent compacts autour. */}
+            <div className={`sm:col-span-2 bg-card p-6 rounded-2xl border border-border flex flex-col justify-between gap-6 ${nombreCartesHero > 3 ? 'lg:row-span-2' : ''}`}>
+              <span className="flex items-center gap-2 text-sm text-muted-foreground">
+                <Wallet className="h-4 w-4" />
+                {t('overview.total_balance')}
+              </span>
+              <p className="text-4xl sm:text-5xl font-semibold tracking-tight text-foreground tabular-nums">
                 {comptePrincipal ? Number(comptePrincipal.solde_total).toLocaleString('fr-FR') : '—'}{' '}
-                <span className="text-xs font-bold text-muted-foreground">XAF</span>
+                <span className="text-base font-medium text-muted-foreground">XAF</span>
               </p>
             </div>
 
-            <div className="bg-card p-5 rounded-2xl border border-border shadow-xs hover:shadow-md transition-shadow">
-              <div className="flex justify-between items-start mb-3">
-                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('overview.income_history')}</span>
-                <div className="p-2 rounded-xl bg-forest-500/10 text-forest-600 dark:text-forest-400">
-                  <TrendingUp className="h-5 w-5" />
+            {[
+              { cle: 'income', libelle: t('overview.income_history'), icone: TrendingUp, valeur: revenusDuMois, couleur: 'text-forest-600 dark:text-forest-400', detail: null, visible: true },
+              { cle: 'expenses', libelle: t('overview.expenses_history'), icone: TrendingDown, valeur: depensesDuMois, couleur: 'text-destructive', detail: null, visible: true },
+              { cle: 'savings', libelle: t('overview.savings_reserves'), icone: PiggyBank, valeur: totalEpargne, couleur: 'text-foreground', detail: t('overview.goals_count', { count: objectifsEpargne.length }), visible: afficherCarteEpargne },
+              { cle: 'debts', libelle: t('overview.debts_ongoing'), icone: HandCoins, valeur: totalDettesDues, couleur: 'text-foreground', detail: t('overview.active_debts_count', { count: dettesActives.length }), visible: afficherCarteDettes },
+            ]
+              .filter((carte) => carte.visible)
+              .map((carte, index, cartes) => (
+                <div
+                  key={carte.cle}
+                  className={`bg-card p-5 rounded-2xl border border-border space-y-2 ${
+                    // 4 cartes : la dernière prend toute la largeur à droite du solde.
+                    cartes.length === 3 && index === 2 ? 'lg:col-span-2' : ''
+                  }`}
+                >
+                  <span className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <carte.icone className="h-4 w-4" />
+                    {carte.libelle}
+                  </span>
+                  <p className={`text-2xl font-semibold tracking-tight tabular-nums ${carte.couleur}`}>
+                    {carte.valeur.toLocaleString('fr-FR')} <span className="text-xs font-medium text-muted-foreground">XAF</span>
+                  </p>
+                  {carte.detail && <p className="text-xs text-muted-foreground">{carte.detail}</p>}
                 </div>
-              </div>
-              <p className="text-2xl sm:text-3xl font-black tracking-tight text-forest-600 dark:text-forest-400 tabular-nums">
-                {revenusDuMois.toLocaleString('fr-FR')} <span className="text-xs font-bold text-muted-foreground">XAF</span>
-              </p>
-            </div>
-
-            <div className="bg-card p-5 rounded-2xl border border-border shadow-xs hover:shadow-md transition-shadow">
-              <div className="flex justify-between items-start mb-3">
-                <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('overview.expenses_history')}</span>
-                <div className="p-2 rounded-xl bg-destructive/10 text-destructive">
-                  <TrendingDown className="h-5 w-5" />
-                </div>
-              </div>
-              <p className="text-2xl sm:text-3xl font-black tracking-tight text-destructive tabular-nums">
-                {depensesDuMois.toLocaleString('fr-FR')} <span className="text-xs font-bold text-muted-foreground">XAF</span>
-              </p>
-            </div>
-
-            {afficherCarteEpargne && (
-              <div className="bg-card p-5 rounded-2xl border border-border shadow-xs hover:shadow-md transition-shadow">
-                <div className="flex justify-between items-start mb-3">
-                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('overview.savings_reserves')}</span>
-                  <div className="p-2 rounded-xl bg-orange-500/10 text-orange-600 dark:text-orange-400">
-                    <PiggyBank className="h-5 w-5" />
-                  </div>
-                </div>
-                <p className="text-2xl sm:text-3xl font-black tracking-tight text-orange-600 dark:text-orange-400 tabular-nums">
-                  {totalEpargne.toLocaleString('fr-FR')} <span className="text-xs font-bold text-muted-foreground">XAF</span>
-                </p>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-orange-600 dark:text-orange-400">
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  <span>{t('overview.goals_count', { count: objectifsEpargne.length })}</span>
-                </div>
-              </div>
-            )}
-
-            {afficherCarteDettes && (
-              <div className="bg-card p-5 rounded-2xl border border-border shadow-xs hover:shadow-md transition-shadow">
-                <div className="flex justify-between items-start mb-3">
-                  <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('overview.debts_ongoing')}</span>
-                  <div className="p-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400">
-                    <HandCoins className="h-5 w-5" />
-                  </div>
-                </div>
-                <p className="text-2xl sm:text-3xl font-black tracking-tight text-blue-600 dark:text-blue-400 tabular-nums">
-                  {totalDettesDues.toLocaleString('fr-FR')} <span className="text-xs font-bold text-muted-foreground">XAF</span>
-                </p>
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400">
-                  <HandCoins className="h-3.5 w-3.5" />
-                  <span>{t('overview.active_debts_count', { count: dettesActives.length })}</span>
-                </div>
-              </div>
-            )}
+              ))}
           </div>
           )}
 
@@ -767,7 +731,7 @@ export const ClientDashboard: React.FC = () => {
               {/* Bloc Mes Comptes Financiers */}
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+                  <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
                     <Wallet className="h-5 w-5 text-primary" />
                     <span>{t('overview.my_accounts')}</span>
                   </h3>
@@ -778,7 +742,7 @@ export const ClientDashboard: React.FC = () => {
                     <p className="text-sm text-muted-foreground">{t('overview.no_accounts_yet')}</p>
                     <button
                       onClick={() => setIsCompteModalOpen(true)}
-                      className="text-xs font-bold text-primary hover:underline"
+                      className="text-xs font-semibold text-primary hover:underline"
                     >
                       {t('accounts.create')}
                     </button>
@@ -794,7 +758,7 @@ export const ClientDashboard: React.FC = () => {
                           <div className="flex items-center gap-2.5">
                             <IconeCompte acc={acc} />
                             <div>
-                              <h4 className="text-sm font-bold text-foreground leading-tight">{acc.nom}</h4>
+                              <h4 className="text-sm font-semibold text-foreground leading-tight">{acc.nom}</h4>
                               <span className="text-[11px] text-muted-foreground leading-tight">{acc.type}</span>
                             </div>
                           </div>
@@ -807,7 +771,7 @@ export const ClientDashboard: React.FC = () => {
                         )}
                         <div className="pt-1 flex items-baseline justify-between border-t border-border/40">
                           <span className="text-xs font-medium text-muted-foreground">{t('accounts.balance')}</span>
-                          <span className="text-lg font-black text-foreground tabular-nums">
+                          <span className="text-lg font-semibold text-foreground tabular-nums">
                             {formatMontant(Number(acc.solde))}
                           </span>
                         </div>
@@ -821,7 +785,7 @@ export const ClientDashboard: React.FC = () => {
               <div className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-4">
                 <div className="flex items-center justify-between border-b border-border pb-4">
                   <div>
-                    <h3 className="text-base font-bold text-foreground">{t('overview.recent_transactions')}</h3>
+                    <h3 className="text-base font-semibold text-foreground">{t('overview.recent_transactions')}</h3>
                     <p className="text-xs text-muted-foreground">{t('overview.recent_transactions_desc')}</p>
                   </div>
                 </div>
@@ -840,7 +804,7 @@ export const ClientDashboard: React.FC = () => {
                           </div>
 
                           <div>
-                            <h4 className="text-sm font-bold text-foreground leading-tight">
+                            <h4 className="text-sm font-semibold text-foreground leading-tight">
                               {tx.description || nomCategorie(tx.id_categorie)}
                             </h4>
                             <div className="flex items-center gap-2 text-xs text-muted-foreground mt-0.5">
@@ -851,7 +815,7 @@ export const ClientDashboard: React.FC = () => {
                           </div>
                         </div>
 
-                        <span className={`block text-sm font-black tabular-nums ${credit ? 'text-forest-600 dark:text-forest-400' : 'text-foreground'}`}>
+                        <span className={`block text-sm font-semibold tabular-nums ${credit ? 'text-forest-600 dark:text-forest-400' : 'text-foreground'}`}>
                           {credit ? '+ ' : '- '}{Number(tx.montant).toLocaleString('fr-FR')} XAF
                         </span>
                       </div>
@@ -871,7 +835,7 @@ export const ClientDashboard: React.FC = () => {
               {/* Suivi des Budgets par Catégorie */}
               <div className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
                     <PieChart className="h-4 w-4 text-primary" />
                     <span>{t('budgets.caps_title')}</span>
                   </h3>
@@ -898,13 +862,13 @@ export const ClientDashboard: React.FC = () => {
                           </div>
 
                           {b.est_depasse && (
-                            <p className="text-[11px] font-bold text-destructive flex items-center gap-1 pt-0.5">
+                            <p className="text-[11px] font-semibold text-destructive flex items-center gap-1 pt-0.5">
                               <AlertTriangle className="h-3 w-3" />
                               <span>{t('budgets.exceeded', { percent })}</span>
                             </p>
                           )}
                           {!b.est_depasse && percent >= 80 && (
-                            <p className="text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1 pt-0.5">
+                            <p className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1 pt-0.5">
                               <AlertTriangle className="h-3 w-3" />
                               <span>{t('budgets.threshold_warning')}</span>
                             </p>
@@ -920,7 +884,7 @@ export const ClientDashboard: React.FC = () => {
               {abonnement?.plan.acces_epargne && (
               <div className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+                  <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
                     <PiggyBank className="h-4 w-4 text-forest-600" />
                     <span>{t('savings.goals_title')}</span>
                   </h3>
@@ -933,8 +897,8 @@ export const ClientDashboard: React.FC = () => {
                     {objectifsEpargne.map((g) => (
                       <div key={g.id_objectif} className="p-3.5 rounded-xl border border-border bg-muted/20 space-y-2">
                         <div className="flex justify-between items-center text-xs">
-                          <span className="font-bold text-foreground">{g.nom}</span>
-                          <span className="font-black text-forest-600 dark:text-forest-400">{Math.round(g.pourcentage_atteint)}%</span>
+                          <span className="font-semibold text-foreground">{g.nom}</span>
+                          <span className="font-semibold text-forest-600 dark:text-forest-400">{Math.round(g.pourcentage_atteint)}%</span>
                         </div>
                         <div className="w-full bg-muted h-2 rounded-full overflow-hidden">
                           <div className="bg-forest-500 h-full rounded-full transition" style={{ width: `${Math.min(g.pourcentage_atteint, 100)}%` }} />
@@ -1089,7 +1053,7 @@ export const ClientDashboard: React.FC = () => {
         <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-card w-full max-w-sm rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
             <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-              <h3 className="text-lg font-bold tracking-tight">{t('transfers.detail_title')}</h3>
+              <h3 className="text-lg font-semibold tracking-tight">{t('transfers.detail_title')}</h3>
               <button onClick={() => setTransfertDetailId(null)} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors">
                 <X className="h-5 w-5" />
               </button>
@@ -1202,7 +1166,7 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between flex-wrap gap-3">
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
           <Wallet className="h-5 w-5 text-primary" />
           <span>{t('overview.my_accounts')}</span>
         </h3>
@@ -1213,7 +1177,7 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
           {comptesActifs.length >= 2 && (
             <button
               onClick={onOpenTransfertModal}
-              className="bg-muted hover:bg-accent text-foreground font-bold text-xs py-2.5 px-4 rounded-xl border border-border transition flex items-center gap-2"
+              className="bg-muted hover:bg-accent text-foreground font-semibold text-xs py-2.5 px-4 rounded-xl border border-border transition flex items-center gap-2"
             >
               <ArrowRightLeft className="h-4 w-4" />
               <span>{t('accounts.transfer_between')}</span>
@@ -1221,7 +1185,7 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
           )}
           <button
             onClick={onOpenCompteModal}
-            className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
+            className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
           >
             <Plus className="h-4 w-4" />
             <span>{t('accounts.create')}</span>
@@ -1246,7 +1210,7 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
                 <div className="flex items-center gap-2.5 min-w-0">
                   <IconeCompte acc={acc} />
                   <div className="min-w-0">
-                    <h4 className="text-sm font-bold text-foreground leading-tight truncate">{acc.nom}</h4>
+                    <h4 className="text-sm font-semibold text-foreground leading-tight truncate">{acc.nom}</h4>
                     <span className="text-[11px] text-muted-foreground leading-tight">
                       {acc.type}{!acc.est_actif && ` • ${t('common.disabled')}`}
                     </span>
@@ -1273,12 +1237,12 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
               )}
               <div className="pt-1 flex items-baseline justify-between border-t border-border/40">
                 <span className="text-xs font-medium text-muted-foreground">{t('accounts.balance')}</span>
-                <span className="text-lg font-black text-foreground tabular-nums">{formatMontant(Number(acc.solde))}</span>
+                <span className="text-lg font-semibold text-foreground tabular-nums">{formatMontant(Number(acc.solde))}</span>
               </div>
               {acc.type === 'ABONNEMENT' && acc.est_actif && (
                 <button
                   onClick={() => onOpenRechargeModal(acc)}
-                  className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-colors"
+                  className="w-full flex items-center justify-center gap-1.5 py-2 rounded-xl bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors"
                 >
                   <Wallet className="h-3.5 w-3.5" />
                   <span>{t('accounts.recharge')}</span>
@@ -1287,7 +1251,7 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
               {acc.type === 'ABONNEMENT' && acc.est_actif && abonnement?.cycle_facturation && (
                 <button
                   onClick={onToggleRenouvellementAuto}
-                  className={`w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-bold transition-colors ${
+                  className={`w-full flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold transition-colors ${
                     abonnement.renouvellement_auto
                       ? 'bg-forest-500/10 text-forest-600 dark:text-forest-400 hover:bg-forest-500/20'
                       : 'bg-muted text-muted-foreground hover:bg-accent'
@@ -1304,7 +1268,7 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
 
       {transferts.length > 0 && (
         <div className="space-y-3">
-          <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
             <ArrowRightLeft className="h-4 w-4 text-primary" />
             <span>{t('transfers.history')}</span>
           </h3>
@@ -1316,12 +1280,12 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
                 className="w-full py-3 px-4 flex items-center justify-between hover:bg-muted/30 transition-colors text-left"
               >
                 <div className="min-w-0">
-                  <p className="text-sm font-bold text-foreground truncate">
+                  <p className="text-sm font-semibold text-foreground truncate">
                     {nomCompte(tr.id_compte_source)} <ArrowRightLeft className="h-3 w-3 inline mx-1 text-muted-foreground" /> {nomCompte(tr.id_compte_destination)}
                   </p>
                   <span className="text-xs text-muted-foreground">{new Date(tr.date).toLocaleDateString('fr-FR')}</span>
                 </div>
-                <span className="text-sm font-black text-foreground tabular-nums shrink-0">{formatMontant(Number(tr.montant))}</span>
+                <span className="text-sm font-semibold text-foreground tabular-nums shrink-0">{formatMontant(Number(tr.montant))}</span>
               </button>
             ))}
           </div>
@@ -1367,7 +1331,7 @@ const BudgetsSection: React.FC<BudgetsSectionProps> = ({
         <p className="text-xs text-muted-foreground max-w-sm mx-auto">
           {t('budgets.create_account_first_desc')}
         </p>
-        <button onClick={onGoToAccounts} className="text-xs font-bold text-primary hover:underline">
+        <button onClick={onGoToAccounts} className="text-xs font-semibold text-primary hover:underline">
           {t('budgets.go_to_accounts')}
         </button>
       </div>
@@ -1379,13 +1343,13 @@ const BudgetsSection: React.FC<BudgetsSectionProps> = ({
       {/* Catégories */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+          <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
             <Tag className="h-5 w-5 text-primary" />
             <span>{t('categories.my_categories')}</span>
           </h3>
           <button
             onClick={onOpenCategorieModal}
-            className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
+            className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
           >
             <Plus className="h-4 w-4" />
             <span>{t('categories.create')}</span>
@@ -1430,13 +1394,13 @@ const BudgetsSection: React.FC<BudgetsSectionProps> = ({
       {/* Budgets */}
       <div className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+          <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
             <PieChart className="h-4 w-4 text-primary" />
             <span>{t('budgets.caps_title')}</span>
           </h3>
           <button
             onClick={onOpenBudgetModal}
-            className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2 px-3.5 rounded-xl shadow-md transition flex items-center gap-2"
+            className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-xs py-2 px-3.5 rounded-xl shadow-md transition flex items-center gap-2"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{t('budgets.define')}</span>
@@ -1478,13 +1442,13 @@ const BudgetsSection: React.FC<BudgetsSectionProps> = ({
                     <div className={`h-full rounded-full transition duration-300 ${color}`} style={{ width: `${Math.min(percent, 100)}%` }} />
                   </div>
                   {b.est_actif && b.est_depasse && (
-                    <p className="text-[11px] font-bold text-destructive flex items-center gap-1 pt-0.5">
+                    <p className="text-[11px] font-semibold text-destructive flex items-center gap-1 pt-0.5">
                       <AlertTriangle className="h-3 w-3" />
                       <span>{t('budgets.exceeded', { percent })}</span>
                     </p>
                   )}
                   {b.est_actif && !b.est_depasse && percent >= 80 && (
-                    <p className="text-[11px] font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1 pt-0.5">
+                    <p className="text-[11px] font-semibold text-amber-600 dark:text-amber-400 flex items-center gap-1 pt-0.5">
                       <AlertTriangle className="h-3 w-3" />
                       <span>{t('budgets.threshold_warning')}</span>
                     </p>
@@ -1551,7 +1515,7 @@ const TransactionsSection: React.FC<TransactionsSectionProps> = ({ transactions,
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
           <ArrowUpRight className="h-5 w-5 text-primary" />
           <span>{t('dashboard.nav.transactions')}</span>
         </h3>
@@ -1611,11 +1575,11 @@ const TransactionsSection: React.FC<TransactionsSectionProps> = ({ transactions,
                     )}
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h4 className="text-sm font-bold text-foreground leading-tight truncate">
+                        <h4 className="text-sm font-semibold text-foreground leading-tight truncate">
                           {tx.description || nomCategorie(tx.id_categorie)}
                         </h4>
                         {tx.est_suspecte && (
-                          <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
+                          <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-600 dark:text-amber-400 shrink-0">
                             {t('transactions.suspicious')}
                           </span>
                         )}
@@ -1629,7 +1593,7 @@ const TransactionsSection: React.FC<TransactionsSectionProps> = ({ transactions,
                   </div>
 
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className={`block text-sm font-black tabular-nums ${credit ? 'text-forest-600 dark:text-forest-400' : 'text-foreground'}`}>
+                    <span className={`block text-sm font-semibold tabular-nums ${credit ? 'text-forest-600 dark:text-forest-400' : 'text-foreground'}`}>
                       {credit ? '+ ' : '- '}{Number(tx.montant).toLocaleString('fr-FR')} XAF
                     </span>
                     {peutAnnuler && (
@@ -1679,7 +1643,7 @@ const DettesSection: React.FC<DettesSectionProps> = ({ dettes, onOpenDetteModal,
             <div key={d.id_dette} className="p-4 rounded-xl border border-border bg-muted/20 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <h4 className="text-sm font-bold text-foreground truncate">{d.nom}</h4>
+                  <h4 className="text-sm font-semibold text-foreground truncate">{d.nom}</h4>
                   <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                     {d.personne_impliquee && (
                       <>
@@ -1690,7 +1654,7 @@ const DettesSection: React.FC<DettesSectionProps> = ({ dettes, onOpenDetteModal,
                     <span className="shrink-0">{new Date(d.date_creation).toLocaleDateString('fr-FR')}</span>
                   </div>
                 </div>
-                <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full shrink-0 ${
+                <span className={`text-[11px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
                   d.statut === 'SOLDE' ? 'bg-forest-500/10 text-forest-600' : d.statut === 'PERTE' ? 'bg-destructive/10 text-destructive' : 'bg-primary/10 text-primary'
                 }`}>
                   {d.statut}
@@ -1715,7 +1679,7 @@ const DettesSection: React.FC<DettesSectionProps> = ({ dettes, onOpenDetteModal,
                 <div className="flex gap-2">
                   <button
                     onClick={() => onOperation(d)}
-                    className="flex-1 mt-1 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-colors"
+                    className="flex-1 mt-1 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors"
                   >
                     {estDette ? t('debts.repay') : t('debts.collect')}
                   </button>
@@ -1726,7 +1690,7 @@ const DettesSection: React.FC<DettesSectionProps> = ({ dettes, onOpenDetteModal,
                     <button
                       onClick={() => onMarquerPerte(d)}
                       title={t('debts.write_off_title')}
-                      className="mt-1 py-2 px-3 rounded-lg bg-destructive/10 hover:bg-destructive/20 text-destructive text-xs font-bold transition-colors"
+                      className="mt-1 py-2 px-3 rounded-lg bg-destructive/10 hover:bg-destructive/20 text-destructive text-xs font-semibold transition-colors"
                     >
                       {t('debts.write_off')}
                     </button>
@@ -1742,7 +1706,7 @@ const DettesSection: React.FC<DettesSectionProps> = ({ dettes, onOpenDetteModal,
                 <button
                   onClick={() => onSupprimer(d)}
                   title={t('debts.delete_title')}
-                  className="w-full mt-1 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-muted-foreground hover:text-destructive text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+                  className="w-full mt-1 py-2 rounded-lg bg-muted hover:bg-destructive/10 text-muted-foreground hover:text-destructive text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
                 >
                   <Trash2 className="h-3.5 w-3.5" />
                   <span>{t('common.delete')}</span>
@@ -1758,13 +1722,13 @@ const DettesSection: React.FC<DettesSectionProps> = ({ dettes, onOpenDetteModal,
   return (
     <div className="space-y-8">
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
           <HandCoins className="h-5 w-5 text-primary" />
           <span>{t('dashboard.nav.debts')}</span>
         </h3>
         <button
           onClick={onOpenDetteModal}
-          className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
+          className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
         >
           <Plus className="h-4 w-4" />
           <span>{t('debts.declare')}</span>
@@ -1773,11 +1737,11 @@ const DettesSection: React.FC<DettesSectionProps> = ({ dettes, onOpenDetteModal,
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-3">
-          <h4 className="text-sm font-bold text-foreground">{t('debts.my_debts')}</h4>
+          <h4 className="text-sm font-semibold text-foreground">{t('debts.my_debts')}</h4>
           {renderListe(dettesDues, true)}
         </div>
         <div className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-3">
-          <h4 className="text-sm font-bold text-foreground">{t('debts.my_claims')}</h4>
+          <h4 className="text-sm font-semibold text-foreground">{t('debts.my_claims')}</h4>
           {renderListe(creances, false)}
         </div>
       </div>
@@ -1798,13 +1762,13 @@ const EpargneSection: React.FC<EpargneSectionProps> = ({ objectifs, onOpenObject
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
           <PiggyBank className="h-5 w-5 text-forest-600" />
           <span>{t('dashboard.nav.savings')}</span>
         </h3>
         <button
           onClick={onOpenObjectifModal}
-          className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
+          className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
         >
           <Plus className="h-4 w-4" />
           <span>{t('savings.create')}</span>
@@ -1822,8 +1786,8 @@ const EpargneSection: React.FC<EpargneSectionProps> = ({ objectifs, onOpenObject
             return (
               <div key={o.id_objectif} className="p-4 rounded-2xl border bg-card shadow-xs space-y-3">
                 <div className="flex items-center justify-between">
-                  <h4 className="text-sm font-bold text-foreground">{o.nom}</h4>
-                  <span className="font-black text-forest-600 dark:text-forest-400 text-sm">{Math.round(o.pourcentage_atteint)}%</span>
+                  <h4 className="text-sm font-semibold text-foreground">{o.nom}</h4>
+                  <span className="font-semibold text-forest-600 dark:text-forest-400 text-sm">{Math.round(o.pourcentage_atteint)}%</span>
                 </div>
                 <div className="w-full bg-muted h-2.5 rounded-full overflow-hidden">
                   <div className="bg-forest-500 h-full rounded-full transition" style={{ width: `${Math.min(o.pourcentage_atteint, 100)}%` }} />
@@ -1841,21 +1805,21 @@ const EpargneSection: React.FC<EpargneSectionProps> = ({ objectifs, onOpenObject
                   <div className="flex gap-2 pt-1">
                     <button
                       onClick={() => onAlimenter(o)}
-                      className="flex-1 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-bold transition-colors"
+                      className="flex-1 py-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary text-xs font-semibold transition-colors"
                     >
                       {t('savings.contribute')}
                     </button>
                     <button
                       onClick={() => onRetirer(o)}
                       disabled={o.montant_actuel <= 0}
-                      className="flex-1 py-2 rounded-lg bg-muted hover:bg-accent text-foreground text-xs font-bold transition-colors disabled:opacity-40"
+                      className="flex-1 py-2 rounded-lg bg-muted hover:bg-accent text-foreground text-xs font-semibold transition-colors disabled:opacity-40"
                     >
                       {t('savings.withdraw')}
                     </button>
                     <button
                       onClick={() => onAbandonner(o)}
                       title={t('savings.abandon_title')}
-                      className="py-2 px-3 rounded-lg bg-destructive/10 hover:bg-destructive/20 text-destructive text-xs font-bold transition-colors"
+                      className="py-2 px-3 rounded-lg bg-destructive/10 hover:bg-destructive/20 text-destructive text-xs font-semibold transition-colors"
                     >
                       {t('savings.abandon')}
                     </button>
@@ -1941,7 +1905,7 @@ const RapportsSection: React.FC<RapportsSectionProps> = ({ rapports, plan, onGen
   return (
     <div className="space-y-8">
       <div>
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2 mb-4">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2 mb-4">
           <FileText className="h-5 w-5 text-primary" />
           <span>{t('reports.generate_title')}</span>
         </h3>
@@ -1987,7 +1951,7 @@ const RapportsSection: React.FC<RapportsSectionProps> = ({ rapports, plan, onGen
           <button
             onClick={handleGenerer}
             disabled={isSubmitting}
-            className="w-full sm:w-auto bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-sm py-2.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full sm:w-auto bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-sm py-2.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>{t('reports.generate_button')}</span>
@@ -1996,7 +1960,7 @@ const RapportsSection: React.FC<RapportsSectionProps> = ({ rapports, plan, onGen
       </div>
 
       <div>
-        <h3 className="text-base font-bold text-foreground mb-4">{t('reports.generated_title')}</h3>
+        <h3 className="text-base font-semibold text-foreground mb-4">{t('reports.generated_title')}</h3>
         <div className="bg-card rounded-2xl border border-border shadow-xs">
           {rapportsAffiches.length === 0 ? (
             <p className="text-sm text-muted-foreground text-center py-10">{t('reports.none_yet')}</p>
@@ -2005,7 +1969,7 @@ const RapportsSection: React.FC<RapportsSectionProps> = ({ rapports, plan, onGen
               {rapportsAffiches.map((r) => (
                 <div key={r.id_rapport} className="py-3.5 px-4 flex items-center justify-between">
                   <div>
-                    <h4 className="text-sm font-bold text-foreground">
+                    <h4 className="text-sm font-semibold text-foreground">
                       {t(TYPES_RAPPORT.find((tr) => tr.valeur === r.type)?.labelKey ?? '') || r.type}
                     </h4>
                     <span className="text-xs text-muted-foreground">
@@ -2016,19 +1980,19 @@ const RapportsSection: React.FC<RapportsSectionProps> = ({ rapports, plan, onGen
                   {r.statut === 'GENERE' ? (
                     <button
                       onClick={() => telecharger(r)}
-                      className="p-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary transition-colors flex items-center gap-1.5 text-xs font-bold"
+                      className="p-2 rounded-lg bg-primary/10 hover:bg-primary/20 text-primary transition-colors flex items-center gap-1.5 text-xs font-semibold"
                     >
                       <Download className="h-3.5 w-3.5" />
                       <span>{t('reports.download')}</span>
                     </button>
                   ) : r.statut === 'ECHEC' ? (
-                    <span className="text-xs font-bold text-destructive">{t('reports.failed')}</span>
+                    <span className="text-xs font-semibold text-destructive">{t('reports.failed')}</span>
                   ) : (
                     <button
                       onClick={() => actualiserStatut(r.id_rapport)}
                       disabled={idEnActualisation === r.id_rapport}
                       title={t('reports.refresh_status')}
-                      className="text-xs font-bold text-muted-foreground hover:text-foreground flex items-center gap-1.5 disabled:opacity-50"
+                      className="text-xs font-semibold text-muted-foreground hover:text-foreground flex items-center gap-1.5 disabled:opacity-50"
                     >
                       {idEnActualisation === r.id_rapport ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Clock className="h-3.5 w-3.5" />}
                       <span>{t('reports.in_progress')}</span>

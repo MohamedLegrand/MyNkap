@@ -136,14 +136,14 @@ export const AutomatisationsSection: React.FC<AutomatisationsSectionProps> = ({
         ) : (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+              <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
                 <Repeat className="h-5 w-5 text-primary" />
                 <span>{t('automations.recurring_title')}</span>
               </h3>
               <button
                 onClick={() => setIsRecurrenceModalOpen(true)}
                 disabled={comptesActifs.length === 0}
-                className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2 disabled:opacity-50"
+                className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2 disabled:opacity-50"
               >
                 <Plus className="h-4 w-4" />
                 <span>{t('modals.transaction_recurrente.submit')}</span>
@@ -164,20 +164,20 @@ export const AutomatisationsSection: React.FC<AutomatisationsSectionProps> = ({
                   <div key={r.id_transaction_recurrente} className={`p-4 flex items-center justify-between gap-3 ${!r.est_active ? 'opacity-60' : ''}`}>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
-                        <h4 className="text-sm font-bold text-foreground truncate">
+                        <h4 className="text-sm font-semibold text-foreground truncate">
                           {r.description || nomCategorie(r.id_categorie)}
                         </h4>
-                        <span className={`text-[10px] font-bold uppercase px-1.5 py-0.5 rounded shrink-0 ${r.type === 'DEPENSE' ? 'bg-destructive/10 text-destructive' : 'bg-forest-500/10 text-forest-600'}`}>
+                        <span className={`text-[11px] font-semibold px-1.5 py-0.5 rounded shrink-0 ${r.type === 'DEPENSE' ? 'bg-destructive/10 text-destructive' : 'bg-forest-500/10 text-forest-600'}`}>
                           {r.type}
                         </span>
-                        {!r.est_active && <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-muted text-muted-foreground shrink-0">{t('common.disabled_fem')}</span>}
+                        {!r.est_active && <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-muted text-muted-foreground shrink-0">{t('common.disabled_fem')}</span>}
                       </div>
                       <p className="text-xs text-muted-foreground mt-0.5">
                         {nomCompte(r.id_compte)} • {t(FREQUENCE_LABEL_KEY[r.frequence])} • {t('automations.next_on', { date: new Date(r.prochaine_execution).toLocaleDateString('fr-FR') })}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className="text-sm font-black text-foreground tabular-nums">{Number(r.montant).toLocaleString('fr-FR')} XAF</span>
+                      <span className="text-sm font-semibold text-foreground tabular-nums">{Number(r.montant).toLocaleString('fr-FR')} XAF</span>
                       <MenuActions
                         ariaLabel={t('automations.recurring_actions_aria')}
                         items={[

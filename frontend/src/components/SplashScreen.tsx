@@ -73,7 +73,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
           className="h-24 w-36 rounded-2xl object-contain bg-white p-2 shadow-xl border border-border"
         />
       </div>
-      <h1 className="mt-6 text-3xl sm:text-4xl font-black tracking-tight text-primary min-h-11">
+      <h1 className="mt-6 text-3xl sm:text-4xl font-semibold tracking-tight text-primary min-h-11">
         {texteAffiche}
         {!termine && texteAffiche.length > 0 && <span className="text-primary animate-pulse">▌</span>}
       </h1>

@@ -82,10 +82,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               </div>
             </div>
             <div>
-              <span className="text-lg font-black tracking-tight text-primary">
+              <span className="text-lg font-semibold tracking-tight text-primary">
                 MyNkap Admin
               </span>
-              <span className="block text-[10px] font-bold text-primary uppercase tracking-widest">
+              <span className="block text-[11px] font-semibold text-primary">
                 {t('admin.layout.brand_subtitle')}
               </span>
             </div>
@@ -97,9 +97,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4 text-primary" />
-              <span className="text-xs font-bold text-foreground">{t('admin.layout.superadmin_access')}</span>
+              <span className="text-xs font-semibold text-foreground">{t('admin.layout.superadmin_access')}</span>
             </div>
-            <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30">
+            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/15 text-primary border border-primary/30">
               {t('admin.layout.level_3')}
             </span>
           </div>
@@ -118,7 +118,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               <button
                 key={item.id}
                 onClick={() => onTabChange?.(item.id)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
                   isActive
                     ? 'bg-primary text-primary-foreground'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted'
@@ -128,7 +128,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                   <Icon className={`h-4 w-4 ${isActive ? 'text-primary-foreground' : 'text-muted-foreground'}`} />
                   <span>{item.label}</span>
                 </div>
-                <span className={`text-[10px] px-2 py-0.5 rounded-md font-black ${
+                <span className={`text-[11px] px-2 py-0.5 rounded-md font-semibold ${
                   isActive ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-muted text-muted-foreground'
                 }`}>
                   {item.badge}
@@ -148,12 +148,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
               {theme === 'light' ? <Moon className="h-4 w-4 text-secondary" /> : <Sun className="h-4 w-4 text-secondary" />}
               <span>{theme === 'light' ? t('admin.layout.dark_mode') : t('admin.layout.light_mode')}</span>
             </span>
-            <span className="text-[10px] text-muted-foreground uppercase">{theme}</span>
+            <span className="text-[11px] text-muted-foreground">{theme}</span>
           </button>
 
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-bold text-destructive hover:bg-destructive/10 transition-colors"
+            className="w-full flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-semibold text-destructive hover:bg-destructive/10 transition-colors"
           >
             <LogOut className="h-4 w-4" />
             <span>{t('admin.layout.logout_console')}</span>
@@ -165,7 +165,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
       <div className="md:hidden sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-border px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <Shield className="h-6 w-6 text-primary" />
-          <span className="text-lg font-black text-primary">
+          <span className="text-lg font-semibold text-primary">
             MyNkap Admin
           </span>
         </div>
@@ -191,7 +191,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           <div className="flex justify-between items-center pb-4 border-b border-border">
             <div className="flex items-center gap-3">
               <Shield className="h-7 w-7 text-primary" />
-              <span className="text-xl font-black text-primary">{t('admin.layout.console_admin')}</span>
+              <span className="text-xl font-semibold text-primary">{t('admin.layout.console_admin')}</span>
             </div>
             <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-xl bg-muted">
               <X className="h-6 w-6" />
@@ -208,7 +208,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
                     onTabChange?.(item.id);
                     setMobileMenuOpen(false);
                   }}
-                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-bold text-sm ${
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm ${
                     activeTab === item.id ? 'bg-primary text-primary-foreground' : 'text-muted-foreground'
                   }`}
                 >
@@ -221,7 +221,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
           <button
             onClick={handleLogout}
-            className="w-full py-3 rounded-xl bg-destructive/10 text-destructive font-bold flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-destructive/10 text-destructive font-semibold flex items-center justify-center gap-2"
           >
             <LogOut className="h-5 w-5" />
             <span>{t('dashboard.logout')}</span>
@@ -234,10 +234,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
         {/* Header Admin Navbar */}
         <header className="hidden md:flex items-center justify-between h-16 px-8 border-b border-border bg-card sticky top-0 z-20">
           <div className="flex items-center gap-3">
-            <h1 className="text-lg font-black text-foreground uppercase tracking-wider">
+            <h1 className="text-lg font-semibold text-foreground">
               {navItems.find(i => i.id === activeTab)?.label || t('admin.layout.console_admin')}
             </h1>
-            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-primary/10 text-primary border border-primary/20">
+            <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
               <Lock className="h-3 w-3" />
               <span>{t('admin.layout.secure_env')}</span>
             </span>
@@ -250,12 +250,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
 
             {/* Profile Admin */}
             <div className="flex items-center gap-3">
-              <div className="h-9 w-9 rounded-xl bg-primary text-primary-foreground font-black flex items-center justify-center shadow-xs">
+              <div className="h-9 w-9 rounded-xl bg-primary text-primary-foreground font-semibold flex items-center justify-center shadow-xs">
                 A
               </div>
               <div className="text-left">
-                <span className="block text-xs font-bold leading-tight">{t('admin.layout.main_admin')}</span>
-                <span className="block text-[10px] text-primary font-semibold leading-tight">{t('admin.layout.superadmin_level')}</span>
+                <span className="block text-xs font-semibold leading-tight">{t('admin.layout.main_admin')}</span>
+                <span className="block text-[11px] text-primary font-semibold leading-tight">{t('admin.layout.superadmin_level')}</span>
               </div>
             </div>
           </div>

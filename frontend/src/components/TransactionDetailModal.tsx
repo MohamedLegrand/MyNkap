@@ -61,7 +61,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-md rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-bold tracking-tight">{t('modals.transaction_detail.title')}</h3>
+          <h3 className="text-lg font-semibold tracking-tight">{t('modals.transaction_detail.title')}</h3>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors">
             <X className="h-5 w-5" />
           </button>
@@ -104,7 +104,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   <button
                     onClick={() => gererSuspicion('confirmer-suspicion')}
                     disabled={isSubmitting}
-                    className="flex-1 py-2.5 rounded-lg bg-destructive/10 hover:bg-destructive/20 text-destructive text-xs font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2.5 rounded-lg bg-destructive/10 hover:bg-destructive/20 text-destructive text-xs font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
                   >
                     <AlertTriangle className="h-3.5 w-3.5" />
                     <span>{t('modals.transaction_detail.confirm_error')}</span>
@@ -112,7 +112,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
                   <button
                     onClick={() => gererSuspicion('annuler-suspicion')}
                     disabled={isSubmitting}
-                    className="flex-1 py-2.5 rounded-lg bg-forest-500/10 hover:bg-forest-500/20 text-forest-600 dark:text-forest-400 text-xs font-bold transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
+                    className="flex-1 py-2.5 rounded-lg bg-forest-500/10 hover:bg-forest-500/20 text-forest-600 dark:text-forest-400 text-xs font-semibold transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
                   >
                     <ShieldCheck className="h-3.5 w-3.5" />
                     <span>{t('modals.transaction_detail.legitimate')}</span>
@@ -122,7 +122,7 @@ export const TransactionDetailModal: React.FC<TransactionDetailModalProps> = ({
               {peutAnnuler && (
                 <button
                   onClick={() => { onAnnuler(idTransaction); onClose(); }}
-                  className="py-2.5 rounded-lg bg-muted hover:bg-accent text-foreground text-xs font-bold transition-colors flex items-center justify-center gap-1.5"
+                  className="py-2.5 rounded-lg bg-muted hover:bg-accent text-foreground text-xs font-semibold transition-colors flex items-center justify-center gap-1.5"
                 >
                   <Ban className="h-3.5 w-3.5" />
                   <span>{t('transactions.cancel_this')}</span>

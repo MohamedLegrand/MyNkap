@@ -79,7 +79,7 @@ const SiteHeader = () => {
         {/* Logo & Brand */}
         <Link to="/" className="flex items-center gap-3">
           <img src="/logo-mynkap.svg" alt="MyNkap Logo" className="h-14 w-20 rounded-xl object-contain bg-white p-1 shadow-xs border border-border" />
-          <span className="text-2xl font-black tracking-tight text-primary">
+          <span className="text-2xl font-semibold tracking-tight text-primary">
             MyNkap
           </span>
         </Link>
@@ -169,7 +169,7 @@ const SiteFooter = () => {
         <div className="md:col-span-4 space-y-4">
           <div className="flex items-center gap-3">
             <img src="/logo-mynkap.svg" alt="MyNkap" className="h-12 w-[70px] rounded-xl object-contain bg-white p-1 border border-border shadow-xs" />
-            <span className="text-xl font-black text-foreground">MyNkap</span>
+            <span className="text-xl font-semibold text-foreground">MyNkap</span>
           </div>
           <p className="text-xs text-muted-foreground leading-relaxed max-w-sm">
             {t('footer.description')}
@@ -206,7 +206,7 @@ const SiteFooter = () => {
 
         {/* Colonne 2: Produit */}
         <div className="md:col-span-2 space-y-4">
-          <h4 className="text-sm font-bold text-foreground">{t('footer.product_title')}</h4>
+          <h4 className="text-sm font-semibold text-foreground">{t('footer.product_title')}</h4>
           <ul className="space-y-2 text-xs">
             <li><a href="/#features" className="hover:text-foreground transition-colors">{t('nav.features')}</a></li>
             <li><a href="/#ia" className="hover:text-foreground transition-colors">{t('nav.ai')}</a></li>
@@ -217,7 +217,7 @@ const SiteFooter = () => {
 
         {/* Colonne 3: Ressources */}
         <div className="md:col-span-2 space-y-4">
-          <h4 className="text-sm font-bold text-foreground">{t('footer.resources_title')}</h4>
+          <h4 className="text-sm font-semibold text-foreground">{t('footer.resources_title')}</h4>
           <ul className="space-y-2 text-xs">
             <li><Link to="/a-propos" className="hover:text-foreground transition-colors">{t('nav.about')}</Link></li>
             <li><Link to="/contact" className="hover:text-foreground transition-colors">{t('nav.contact')}</Link></li>
@@ -228,7 +228,7 @@ const SiteFooter = () => {
 
         {/* Colonne 4: Support & Localisation */}
         <div className="md:col-span-4 space-y-4">
-          <h4 className="text-sm font-bold text-foreground">{t('footer.support_title')}</h4>
+          <h4 className="text-sm font-semibold text-foreground">{t('footer.support_title')}</h4>
           <ul className="space-y-2.5 text-xs">
             <li className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-primary" />
@@ -272,7 +272,7 @@ const SiteFooter = () => {
       {/* Bottom Bar: Copyright et Avertissement */}
       <div className="pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="text-left space-y-2 max-w-2xl">
-          <p className="text-[10px] text-muted-foreground leading-relaxed">
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
             <strong>{t('footer.legal_disclaimer_label')}</strong> {t('footer.legal_disclaimer')}
           </p>
           <p className="text-xs">
@@ -358,7 +358,7 @@ const AiChatDemo = () => {
       <div className="flex items-center gap-2 border-b border-border pb-3">
         <img src="/ia.jpg" alt={t('landing.ia.demo_title')} className="w-10 h-10 rounded-full object-cover" />
         <div>
-          <h4 className="font-bold text-sm">{t('landing.ia.demo_title')}</h4>
+          <h4 className="font-semibold text-sm">{t('landing.ia.demo_title')}</h4>
           <span className="text-xs text-green-500 flex items-center gap-1">
             <span className="w-1.5 h-1.5 bg-green-500 rounded-full"></span>
             {t('landing.ia.demo_online')}
@@ -373,7 +373,7 @@ const AiChatDemo = () => {
               "{question}
               {phase === 'question' && <span className="animate-pulse">▌</span>}"
             </div>
-            <span className="text-[10px] text-muted-foreground mt-1">{t('landing.ia.demo_you')}</span>
+            <span className="text-[11px] text-muted-foreground mt-1">{t('landing.ia.demo_you')}</span>
           </div>
         )}
 
@@ -393,7 +393,7 @@ const AiChatDemo = () => {
               "{reponse}
               {phase === 'reponse' && <span className="animate-pulse">▌</span>}"
             </div>
-            <span className="text-[10px] text-muted-foreground mt-1">{t('landing.ia.demo_assistant')}</span>
+            <span className="text-[11px] text-muted-foreground mt-1">{t('landing.ia.demo_assistant')}</span>
           </div>
         )}
       </div>
@@ -433,7 +433,7 @@ const AvisPublicsSection = () => {
     <section className="py-20 md:py-28 bg-background transition-colors duration-200 border-t border-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center space-y-4 mb-12">
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
             {t('landing.avis.title')}
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed">
@@ -465,6 +465,67 @@ const AvisPublicsSection = () => {
   );
 };
 
+// Aperçu de l'application dans l'accueil : un vrai écran MyNkap avec des
+// données plausibles (comptes Mobile Money, espèces, opérations du jour),
+// pas une illustration. Les montants sont des exemples.
+const APERCU_COMPTES = [
+  { nom: 'Orange Money', solde: 112000, couleur: 'bg-[#FF7900]' },
+  { nom: 'MTN MoMo', solde: 86500, couleur: 'bg-[#FFCC00]' },
+  { nom: 'cash', solde: 50000, couleur: 'bg-forest-500' },
+];
+const APERCU_OPERATIONS = [
+  { cle: 'taxi', montant: -1500, compte: 'Orange Money' },
+  { cle: 'market', montant: -8200, compte: 'cash' },
+  { cle: 'salary', montant: 185000, compte: 'MTN MoMo' },
+];
+const fcfa = (n: number) => `${n.toLocaleString('fr-FR')} FCFA`;
+
+const ApercuApplication = () => {
+  const { t } = useTranslation();
+  const nomCompte = (nom: string) => (nom === 'cash' ? t('landing.preview.cash') : nom);
+  const total = APERCU_COMPTES.reduce((somme, c) => somme + c.solde, 0);
+  return (
+    <div className="w-full max-w-md lg:ml-auto rounded-2xl border border-border bg-card shadow-sm" aria-hidden="true">
+      <div className="p-6 border-b border-border">
+        <p className="text-sm text-muted-foreground">{t('landing.preview.total')}</p>
+        <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{fcfa(total)}</p>
+        <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-muted">
+          {APERCU_COMPTES.map((c) => (
+            <span key={c.nom} className={c.couleur} style={{ width: `${(c.solde / total) * 100}%` }} />
+          ))}
+        </div>
+        <ul className="mt-4 space-y-2">
+          {APERCU_COMPTES.map((c) => (
+            <li key={c.nom} className="flex items-center justify-between text-sm">
+              <span className="flex items-center gap-2 text-muted-foreground">
+                <span className={`h-2 w-2 rounded-full ${c.couleur}`} />
+                {nomCompte(c.nom)}
+              </span>
+              <span className="tabular-nums">{fcfa(c.solde)}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="p-6">
+        <p className="text-sm font-medium mb-3">{t('landing.preview.today')}</p>
+        <ul className="divide-y divide-border">
+          {APERCU_OPERATIONS.map((o) => (
+            <li key={o.cle} className="flex items-center justify-between py-2.5 text-sm">
+              <div>
+                <p>{t(`landing.preview.${o.cle}`)}</p>
+                <p className="text-xs text-muted-foreground">{nomCompte(o.compte)}</p>
+              </div>
+              <span className={`tabular-nums ${o.montant > 0 ? 'text-forest-600 dark:text-forest-400' : 'text-foreground'}`}>
+                {o.montant > 0 ? '+' : '−'}{fcfa(Math.abs(o.montant))}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};
+
 const LandingPage = () => {
   const { t } = useTranslation();
   return (
@@ -479,55 +540,50 @@ const LandingPage = () => {
       {/* 1. Header (Navigation) */}
       <SiteHeader />
 
-      {/* 2. Hero Section */}
-      <section className="relative pt-12 pb-20 md:pt-20 md:pb-28 overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center justify-center text-center max-w-3xl mx-auto space-y-6">
-            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight text-balance">
+      {/* Accueil : le texte à gauche, un aperçu de l'application à droite */}
+      <section className="pt-12 pb-16 md:pt-20 md:pb-24">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div className="space-y-6 max-w-xl">
+            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance">
               {t('landing.hero.title')}
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
               {t('landing.hero.subtitle')}
             </p>
-            <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 to="/register"
-                className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold py-3.5 px-8 rounded-xl transition shadow-md"
+                className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3 px-6 rounded-xl transition-colors"
               >
                 {t('landing.hero.cta_primary')}
               </Link>
               <a
                 href="#ia"
-                className="bg-card hover:bg-muted text-foreground border border-border font-bold py-3.5 px-8 rounded-xl transition shadow-xs"
+                className="text-foreground font-medium py-3 px-4 rounded-xl hover:bg-muted transition-colors"
               >
                 {t('landing.hero.cta_secondary')}
               </a>
             </div>
           </div>
+          <ApercuApplication />
         </div>
       </section>
 
-      {/* 3. Trusted By / Bandeau de confiance défilant */}
-      <section className="py-12 bg-muted transition-colors duration-200 border-y border-border overflow-hidden">
+      {/* Ce que MyNkap garantit, en une ligne de faits */}
+      <section className="py-10 bg-muted border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-center text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-8">
-            {t('landing.trust.tagline')}
-          </p>
-        </div>
-
-        <div className="relative w-full marquee-fade">
-          <div className="flex w-max animate-marquee">
-            {[...TRUST_PILLS, ...TRUST_PILLS].map((pill, idx) => (
-              <div key={idx} className="flex items-center gap-3 pr-10 shrink-0">
-                <pill.icon className="h-5 w-5 text-primary shrink-0" />
-                <div className="text-left leading-tight">
-                  <span className="block text-sm font-bold text-foreground whitespace-nowrap">{t(`landing.trust.${pill.key}_title`)}</span>
-                  <span className="block text-[11px] text-muted-foreground whitespace-nowrap">{t(`landing.trust.${pill.key}_desc`)}</span>
+          <p className="text-sm text-muted-foreground mb-6">{t('landing.trust.tagline')}</p>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
+            {TRUST_PILLS.map((pill) => (
+              <li key={pill.key} className="flex items-start gap-3">
+                <pill.icon className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
+                <div className="leading-snug">
+                  <span className="block text-sm font-medium text-foreground">{t(`landing.trust.${pill.key}_title`)}</span>
+                  <span className="block text-sm text-muted-foreground">{t(`landing.trust.${pill.key}_desc`)}</span>
                 </div>
-                <span className="text-border pl-7 select-none">•</span>
-              </div>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
@@ -543,7 +599,7 @@ const LandingPage = () => {
 
             {/* Right Column (Content) */}
             <div className="lg:col-span-7 space-y-6 text-left">
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
                 {t('landing.ia.title_part1')} {t('landing.ia.title_highlight')}
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed">
@@ -573,7 +629,7 @@ const LandingPage = () => {
       <section id="features" className="py-20 md:py-28 bg-muted transition-colors duration-200 border-t border-border scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col items-center justify-center text-center max-w-3xl mx-auto space-y-6">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
               {t('landing.features.title_part1')} {t('landing.features.title_highlight')} {t('landing.features.title_part2')}
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
@@ -582,11 +638,11 @@ const LandingPage = () => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4 w-full text-left">
               <div className="p-5 bg-card rounded-2xl border border-border shadow-xs">
-                <div className="text-primary font-bold text-lg mb-2">{t('landing.features.mobile_money_title')}</div>
+                <div className="text-primary font-semibold text-lg mb-2">{t('landing.features.mobile_money_title')}</div>
                 <p className="text-xs text-muted-foreground">{t('landing.features.mobile_money_desc')}</p>
               </div>
               <div className="p-5 bg-card rounded-2xl border border-border shadow-xs">
-                <div className="text-secondary font-bold text-lg mb-2">{t('landing.features.savings_title')}</div>
+                <div className="text-secondary font-semibold text-lg mb-2">{t('landing.features.savings_title')}</div>
                 <p className="text-xs text-muted-foreground">{t('landing.features.savings_desc')}</p>
               </div>
             </div>
@@ -601,7 +657,7 @@ const LandingPage = () => {
 
             {/* Left Column (Content) */}
             <div className="lg:col-span-7 space-y-6 text-left order-last lg:order-first">
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
                 {t('landing.budgets.title_part1')} {t('landing.budgets.title_highlight')} {t('landing.budgets.title_part2')}
               </h2>
               <p className="text-base text-muted-foreground leading-relaxed">
@@ -629,9 +685,9 @@ const LandingPage = () => {
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <Wallet className="h-5 w-5 text-secondary" />
-                    <span className="font-bold text-sm">{t('landing.budgets.card_name')}</span>
+                    <span className="font-semibold text-sm">{t('landing.budgets.card_name')}</span>
                   </div>
-                  <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-primary/10 text-primary">{t('landing.budgets.card_badge')}</span>
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">{t('landing.budgets.card_badge')}</span>
                 </div>
                 <div className="space-y-3">
                   {[
@@ -655,7 +711,7 @@ const LandingPage = () => {
                     <TrendingUp className="h-4 w-4 text-secondary" />
                     <span className="text-xs font-semibold">{t('landing.budgets.card_goal')}</span>
                   </div>
-                  <span className="text-xs font-black text-secondary">65 %</span>
+                  <span className="text-xs font-semibold text-secondary">65 %</span>
                 </div>
               </div>
             </div>
@@ -668,7 +724,7 @@ const LandingPage = () => {
       <section id="about" className="py-20 md:py-28 bg-background transition-colors duration-200 scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
           <div className="max-w-2xl mx-auto space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
               {t('landing.rigor.title')}
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
@@ -676,37 +732,14 @@ const LandingPage = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-card p-6 rounded-2xl border border-border shadow-xs text-left space-y-3">
-              <div className="p-3 bg-primary/10 text-primary w-12 h-12 rounded-xl flex justify-center items-center">
-                <Database className="w-6 h-6" />
+          <dl className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-left border-t border-border pt-10">
+            {(['immutability', 'networth', 'atomic'] as const).map((cle) => (
+              <div key={cle} className="space-y-2">
+                <dt className="text-lg font-semibold">{t(`landing.rigor.${cle}_title`)}</dt>
+                <dd className="text-sm text-muted-foreground leading-relaxed">{t(`landing.rigor.${cle}_desc`)}</dd>
               </div>
-              <h3 className="text-lg font-bold">{t('landing.rigor.immutability_title')}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t('landing.rigor.immutability_desc')}
-              </p>
-            </div>
-
-            <div className="bg-card p-6 rounded-2xl border border-border shadow-xs text-left space-y-3">
-              <div className="p-3 bg-secondary/10 text-secondary w-12 h-12 rounded-xl flex justify-center items-center">
-                <TrendingUp className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold">{t('landing.rigor.networth_title')}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t('landing.rigor.networth_desc')}
-              </p>
-            </div>
-
-            <div className="bg-card p-6 rounded-2xl border border-border shadow-xs text-left space-y-3">
-              <div className="p-3 bg-primary/10 text-primary w-12 h-12 rounded-xl flex justify-center items-center">
-                <Shield className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold">{t('landing.rigor.atomic_title')}</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {t('landing.rigor.atomic_desc')}
-              </p>
-            </div>
-          </div>
+            ))}
+          </dl>
         </div>
       </section>
 
@@ -717,7 +750,7 @@ const LandingPage = () => {
       <section id="pricing" className="py-20 md:py-28 bg-muted transition-colors duration-200 border-t border-border scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-12">
           <div className="max-w-2xl mx-auto space-y-4">
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">
               {t('landing.pricing.title')}
             </h2>
             <p className="text-base text-muted-foreground leading-relaxed">
@@ -729,8 +762,8 @@ const LandingPage = () => {
             {/* Plan Gratuit */}
             <div className="bg-card p-8 rounded-2xl border border-border shadow-xs flex flex-col justify-between text-left relative">
               <div className="space-y-4">
-                <h3 className="text-xl font-bold">{t('landing.pricing.free.name')}</h3>
-                <div className="text-3xl font-extrabold text-primary">{t('landing.pricing.free.price')}</div>
+                <h3 className="text-xl font-semibold">{t('landing.pricing.free.name')}</h3>
+                <div className="text-3xl font-semibold text-primary">{t('landing.pricing.free.price')}</div>
                 <p className="text-xs text-muted-foreground">{t('landing.pricing.free.desc')}</p>
                 <hr className="border-border" />
                 <ul className="space-y-3 text-xs">
@@ -750,8 +783,8 @@ const LandingPage = () => {
             {/* Plan Essentiel */}
             <div className="bg-card p-8 rounded-2xl border border-border shadow-xs flex flex-col justify-between text-left relative">
               <div className="space-y-4">
-                <h3 className="text-xl font-bold">{t('landing.pricing.essential.name')}</h3>
-                <div className="text-3xl font-extrabold text-primary">{t('landing.pricing.essential.price')} <span className="text-xs font-normal text-muted-foreground">{t('landing.pricing.essential.price_suffix')}</span></div>
+                <h3 className="text-xl font-semibold">{t('landing.pricing.essential.name')}</h3>
+                <div className="text-3xl font-semibold text-primary">{t('landing.pricing.essential.price')} <span className="text-xs font-normal text-muted-foreground">{t('landing.pricing.essential.price_suffix')}</span></div>
                 <p className="text-xs text-muted-foreground">{t('landing.pricing.essential.desc')}</p>
                 <hr className="border-border" />
                 <ul className="space-y-3 text-xs">
@@ -768,12 +801,12 @@ const LandingPage = () => {
 
             {/* Plan Premium */}
             <div className="bg-card p-8 rounded-2xl border-2 border-primary shadow-md flex flex-col justify-between text-left relative transform md:-translate-y-2">
-              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[10px] font-black uppercase tracking-wider px-3.5 py-1 rounded-full">
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground text-[11px] font-semibold px-3.5 py-1 rounded-full">
                 {t('landing.pricing.recommended')}
               </div>
               <div className="space-y-4">
-                <h3 className="text-xl font-bold">{t('landing.pricing.premium.name')}</h3>
-                <div className="text-3xl font-extrabold text-primary">{t('landing.pricing.premium.price')} <span className="text-xs font-normal text-muted-foreground">{t('landing.pricing.premium.price_suffix')}</span></div>
+                <h3 className="text-xl font-semibold">{t('landing.pricing.premium.name')}</h3>
+                <div className="text-3xl font-semibold text-primary">{t('landing.pricing.premium.price')} <span className="text-xs font-normal text-muted-foreground">{t('landing.pricing.premium.price_suffix')}</span></div>
                 <p className="text-xs text-muted-foreground">{t('landing.pricing.premium.desc')}</p>
                 <hr className="border-border" />
                 <ul className="space-y-3 text-xs">
@@ -797,7 +830,7 @@ const LandingPage = () => {
       <section className="py-16 md:py-20">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="bg-primary rounded-2xl px-6 py-12 md:py-16 text-center space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-primary-foreground">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-primary-foreground">
               {t('landing.final_cta.title')}
             </h2>
             <p className="text-sm md:text-base text-primary-foreground/80 max-w-xl mx-auto">
@@ -805,7 +838,7 @@ const LandingPage = () => {
             </p>
             <Link
               to="/register"
-              className="inline-block bg-primary-foreground text-primary font-bold py-3.5 px-8 rounded-xl transition shadow-md hover:opacity-90"
+              className="inline-block bg-primary-foreground text-primary font-semibold py-3.5 px-8 rounded-xl transition shadow-md hover:opacity-90"
             >
               {t('landing.final_cta.button')}
             </Link>
@@ -829,10 +862,10 @@ const AboutPage = () => {
       {/* Hero */}
       <section className="relative pt-16 pb-16 md:pt-20 md:pb-20 overflow-hidden">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-wide">
+          <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <span>{t('about_page.badge')}</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
             {t('about_page.title_part1')} {t('about_page.title_highlight')}
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
@@ -855,16 +888,16 @@ const AboutPage = () => {
                 />
               </div>
               <figcaption className="text-center leading-tight">
-                <span className="block text-base font-extrabold">{t('about_page.founder_name')}</span>
+                <span className="block text-base font-semibold">{t('about_page.founder_name')}</span>
                 <span className="block text-xs font-semibold text-primary mt-1">{t('about_page.founder_role')}</span>
               </figcaption>
             </figure>
           </div>
           <div className="md:col-span-7 space-y-5 text-left">
-            <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-wide">
+            <div className="inline-flex items-center px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
               <span>{t('about_page.founder_badge')}</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{t('about_page.founder_title')}</h2>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">{t('about_page.founder_title')}</h2>
             <p className="text-base text-muted-foreground leading-relaxed">{t('about_page.founder_p1')}</p>
             <p className="text-base text-muted-foreground leading-relaxed">{t('about_page.founder_p2')}</p>
             <p className="text-base text-muted-foreground leading-relaxed">{t('about_page.founder_p3')}</p>
@@ -887,7 +920,7 @@ const AboutPage = () => {
       <section className="py-16 md:py-20 bg-muted border-t border-border">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
           <div className="space-y-4">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{t('about_page.goal_title')}</h2>
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">{t('about_page.goal_title')}</h2>
             <p className="text-base text-muted-foreground leading-relaxed">
               {t('about_page.goal_p1')}
             </p>
@@ -898,22 +931,22 @@ const AboutPage = () => {
           <div className="grid grid-cols-2 gap-4">
             <div className="bg-card p-5 rounded-2xl border border-border shadow-xs space-y-1.5">
               <Wallet className="h-6 w-6 text-primary" />
-              <h3 className="text-sm font-bold">{t('about_page.card1_title')}</h3>
+              <h3 className="text-sm font-semibold">{t('about_page.card1_title')}</h3>
               <p className="text-xs text-muted-foreground">{t('about_page.card1_desc')}</p>
             </div>
             <div className="bg-card p-5 rounded-2xl border border-border shadow-xs space-y-1.5">
               <TrendingUp className="h-6 w-6 text-secondary" />
-              <h3 className="text-sm font-bold">{t('about_page.card2_title')}</h3>
+              <h3 className="text-sm font-semibold">{t('about_page.card2_title')}</h3>
               <p className="text-xs text-muted-foreground">{t('about_page.card2_desc')}</p>
             </div>
             <div className="bg-card p-5 rounded-2xl border border-border shadow-xs space-y-1.5">
               <img src="/ia.jpg" alt="" className="h-8 w-8 rounded-full object-cover" />
-              <h3 className="text-sm font-bold">{t('about_page.card3_title')}</h3>
+              <h3 className="text-sm font-semibold">{t('about_page.card3_title')}</h3>
               <p className="text-xs text-muted-foreground">{t('about_page.card3_desc')}</p>
             </div>
             <div className="bg-card p-5 rounded-2xl border border-border shadow-xs space-y-1.5">
               <Shield className="h-6 w-6 text-secondary" />
-              <h3 className="text-sm font-bold">{t('about_page.card4_title')}</h3>
+              <h3 className="text-sm font-semibold">{t('about_page.card4_title')}</h3>
               <p className="text-xs text-muted-foreground">{t('about_page.card4_desc')}</p>
             </div>
           </div>
@@ -923,7 +956,7 @@ const AboutPage = () => {
       {/* Pour qui */}
       <section className="py-16 md:py-20 border-t border-border">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{t('about_page.who_title')}</h2>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">{t('about_page.who_title')}</h2>
           <p className="text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
             {t('about_page.who_subtitle')}
           </p>
@@ -940,7 +973,7 @@ const AboutPage = () => {
       {/* Contact */}
       <section className="py-16 md:py-20 bg-muted border-t border-border">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">{t('about_page.question_title')}</h2>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">{t('about_page.question_title')}</h2>
           <p className="text-base text-muted-foreground leading-relaxed">
             {t('about_page.question_subtitle')}
           </p>
@@ -988,11 +1021,11 @@ const ContactPage = () => {
 
       <section className="relative pt-16 pb-16 md:pt-20 md:pb-20 overflow-hidden">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold tracking-wide">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20 text-primary text-xs font-semibold">
             <MessageSquare className="h-4 w-4" />
             <span>{t('nav.contact')}</span>
           </div>
-          <h1 className="text-4xl sm:text-5xl font-black tracking-tight leading-tight">
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-tight">
             {t('contact_page.title_part1')} {t('contact_page.title_highlight')}
           </h1>
           <p className="text-lg text-muted-foreground leading-relaxed max-w-xl mx-auto">
@@ -1009,13 +1042,13 @@ const ContactPage = () => {
                 <div className="mx-auto w-14 h-14 rounded-full bg-forest-500/10 text-forest-600 dark:text-forest-400 flex items-center justify-center">
                   <Check className="h-7 w-7" />
                 </div>
-                <h2 className="text-xl font-bold">{t('contact_page.opening_title')}</h2>
+                <h2 className="text-xl font-semibold">{t('contact_page.opening_title')}</h2>
                 <p className="text-sm text-muted-foreground">
                   {t('contact_page.opening_desc')}
                 </p>
                 <button
                   onClick={() => { setEstEnvoye(false); setNom(''); setEmail(''); setMessage(''); }}
-                  className="text-sm font-bold text-primary hover:underline"
+                  className="text-sm font-semibold text-primary hover:underline"
                 >
                   {t('contact_page.send_another')}
                 </button>
@@ -1099,7 +1132,7 @@ const ContactPage = () => {
 
 const LegalSection = ({ title, body }: { title: string; body: string }) => (
   <div className="space-y-2">
-    <h2 className="text-lg font-bold text-foreground">{title}</h2>
+    <h2 className="text-lg font-semibold text-foreground">{title}</h2>
     <p className="text-sm text-muted-foreground leading-relaxed">{body}</p>
   </div>
 );
@@ -1128,7 +1161,7 @@ const LegalPageShell = ({
       <section className="py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
           <div className="space-y-2 text-center">
-            <h1 className="text-3xl sm:text-4xl font-black tracking-tight">{title}</h1>
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">{title}</h1>
             <p className="text-xs text-muted-foreground">
               {t('legal_page.updated_label')} {t('legal_page.updated_date')}
             </p>
@@ -1251,12 +1284,12 @@ const AuthLayout = ({
         <div className="bg-card p-8 rounded-2xl shadow-lg border border-border">
           <Link to="/" className="flex flex-col items-center gap-3 mb-6">
             <img src="/logo-mynkap.svg" alt="MyNkap" className="h-16 w-24 rounded-2xl object-contain bg-white p-1.5 shadow-md border border-border" />
-            <span className="text-xl font-black tracking-tight text-primary">
+            <span className="text-xl font-semibold tracking-tight text-primary">
               MyNkap
             </span>
           </Link>
 
-          <h2 className="text-2xl font-bold mb-2 text-center">{title}</h2>
+          <h2 className="text-2xl font-semibold mb-2 text-center">{title}</h2>
           <p className="text-muted-foreground text-center mb-6 text-sm">{subtitle}</p>
           {children}
         </div>

@@ -136,10 +136,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           <div className="flex items-center gap-3">
             <img src="/logo-mynkap.svg" alt="MyNkap Logo" className="h-14 w-20 rounded-xl object-contain bg-white p-1 shadow-xs border border-border" />
             <div>
-              <span className="text-xl font-black tracking-tight text-primary">
+              <span className="text-xl font-semibold tracking-tight text-primary">
                 MyNkap
               </span>
-              <span className="block text-[10px] uppercase tracking-wider font-semibold text-muted-foreground">
+              <span className="block text-[11px] font-semibold text-muted-foreground">
                 {t('dashboard.tagline')}
               </span>
             </div>
@@ -152,7 +152,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             <span className="text-xs font-medium text-muted-foreground">
               {estEnEssai ? t('dashboard.trial_label') : t('dashboard.current_plan_label')}
             </span>
-            <span className="inline-flex items-center gap-1 text-[11px] font-bold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
+            <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full border border-primary/20">
               <Crown className="h-3 w-3" />
               <span>{LABEL_PLAN[nomPlan] ?? nomPlan}</span>
             </span>
@@ -206,14 +206,14 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 </div>
                 {verrouille && <Lock className={`h-3.5 w-3.5 shrink-0 ${isActive ? 'text-primary-foreground' : 'text-muted-foreground/60'}`} />}
                 {item.badge && (
-                  <span className={`text-xs px-2 py-0.5 rounded-full font-bold ${
+                  <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${
                     isActive ? 'bg-primary-foreground/20 text-primary-foreground' : 'bg-muted text-muted-foreground'
                   }`}>
                     {item.badge}
                   </span>
                 )}
                 {item.isNew && !verrouille && (
-                  <span className="text-[10px] uppercase font-black px-1.5 py-0.5 rounded-md bg-secondary/15 text-secondary border border-secondary/30">
+                  <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-md bg-secondary/15 text-secondary border border-secondary/30">
                     IA
                   </span>
                 )}
@@ -249,7 +249,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
       <div className="md:hidden sticky top-0 z-40 bg-background/90 backdrop-blur-md border-b border-border px-4 py-3 flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           <img src="/logo-mynkap.svg" alt="MyNkap Logo" className="h-12 w-[70px] rounded-xl object-contain bg-white p-1 border border-border" />
-          <span className="text-xl font-black text-primary">
+          <span className="text-xl font-semibold text-primary">
             MyNkap
           </span>
         </div>
@@ -272,7 +272,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           <div className="flex justify-between items-center pb-4 border-b border-border">
             <div className="flex items-center gap-3">
               <img src="/logo-mynkap.svg" alt="MyNkap Logo" className="h-14 w-20 rounded-xl object-contain bg-white p-1" />
-              <span className="text-xl font-black text-primary">MyNkap</span>
+              <span className="text-xl font-semibold text-primary">MyNkap</span>
             </div>
             <button onClick={() => setMobileMenuOpen(false)} className="p-2 rounded-xl bg-muted">
               <X className="h-6 w-6" />
@@ -304,7 +304,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
 
           <button
             onClick={handleLogout}
-            className="w-full py-3 rounded-xl bg-destructive/10 text-destructive font-bold flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl bg-destructive/10 text-destructive font-semibold flex items-center justify-center gap-2"
           >
             <LogOut className="h-5 w-5" />
             <span>{t('dashboard.logout')}</span>
@@ -317,7 +317,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
         {/* Top Navbar Header */}
         <header className="hidden md:flex items-center justify-between h-16 px-8 border-b border-border bg-card sticky top-0 z-20">
           <div className="flex items-center gap-2.5">
-            <h1 className="text-lg font-bold text-foreground capitalize tracking-tight">
+            <h1 className="text-lg font-semibold text-foreground capitalize tracking-tight">
               {navItems.find(i => i.id === activeTab)?.label || t('dashboard.default_title')}
             </h1>
             <HintTooltip text={t(`dashboard.nav_hints.${activeTab}`)} />
@@ -337,10 +337,10 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             >
               <Avatar src={client?.profile?.avatar} nom={client?.first_name || 'M'} className="h-9 w-9" />
               <div className="text-left">
-                <span className="block text-xs font-bold leading-tight">
+                <span className="block text-xs font-semibold leading-tight">
                   {client?.first_name ? `${client.first_name} ${client.last_name || ''}` : 'Mohamed Legrand'}
                 </span>
-                <span className="block text-[10px] text-muted-foreground leading-tight">
+                <span className="block text-[11px] text-muted-foreground leading-tight">
                   {client?.email || 'client@mynkap.cm'}
                 </span>
               </div>
@@ -376,7 +376,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 <span className={`flex items-center justify-center h-7 w-12 rounded-full ${actif ? 'bg-primary/10 dark:bg-secondary/20' : ''}`}>
                   <Icon className="h-5 w-5" />
                 </span>
-                <span className={`text-[10px] leading-none truncate max-w-full ${actif ? 'font-bold' : 'font-medium'}`}>{t(`dashboard.nav_short.${item.id}`)}</span>
+                <span className={`text-[11px] leading-none truncate max-w-full ${actif ? 'font-semibold' : 'font-medium'}`}>{t(`dashboard.nav_short.${item.id}`)}</span>
               </button>
             );
           })}
@@ -390,7 +390,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             <span className={`flex items-center justify-center h-7 w-12 rounded-full ${plusActif ? 'bg-primary/10 dark:bg-secondary/20' : ''}`}>
               <Menu className="h-5 w-5" />
             </span>
-            <span className={`text-[10px] leading-none ${plusActif ? 'font-bold' : 'font-medium'}`}>{t('dashboard.nav.more')}</span>
+            <span className={`text-[11px] leading-none ${plusActif ? 'font-semibold' : 'font-medium'}`}>{t('dashboard.nav.more')}</span>
           </button>
         </div>
       </nav>

@@ -106,7 +106,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-md rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-bold tracking-tight">{modeEdition ? t('modals.budget.title_edit') : t('modals.budget.title_create')}</h3>
+          <h3 className="text-lg font-semibold tracking-tight">{modeEdition ? t('modals.budget.title_edit') : t('modals.budget.title_create')}</h3>
           <button
             onClick={onClose}
             className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
@@ -124,7 +124,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
             <p className="text-sm text-muted-foreground">
               {t('modals.budget.no_category_yet')}
             </p>
-            <button onClick={onClose} className="text-sm font-bold text-primary hover:underline">
+            <button onClick={onClose} className="text-sm font-semibold text-primary hover:underline">
               {t('common.close')}
             </button>
           </div>
@@ -180,7 +180,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
                     key={m}
                     type="button"
                     onClick={() => setMontantLimite(String(m))}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                       montantLimite === String(m)
                         ? 'bg-primary text-primary-foreground border-primary'
                         : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'
@@ -198,7 +198,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
                   <button
                     type="button"
                     onClick={() => { setMois(maintenant.getMonth() + 1); setAnnee(maintenant.getFullYear()); }}
-                    className={`flex-1 py-2 rounded-lg text-xs font-bold border transition-colors ${
+                    className={`flex-1 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                       mois === maintenant.getMonth() + 1 && annee === maintenant.getFullYear()
                         ? 'bg-primary text-primary-foreground border-primary'
                         : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'
@@ -209,7 +209,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
                   <button
                     type="button"
                     onClick={() => { setMois(moisProchain.getMonth() + 1); setAnnee(moisProchain.getFullYear()); }}
-                    className={`flex-1 py-2 rounded-lg text-xs font-bold border transition-colors ${
+                    className={`flex-1 py-2 rounded-lg text-xs font-semibold border transition-colors ${
                       mois === moisProchain.getMonth() + 1 && annee === moisProchain.getFullYear()
                         ? 'bg-primary text-primary-foreground border-primary'
                         : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'
@@ -256,7 +256,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{modeEdition ? t('common.save') : t('modals.budget.title_create')}</span>

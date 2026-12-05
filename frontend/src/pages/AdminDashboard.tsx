@@ -443,7 +443,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex justify-between items-center pb-2 border-b border-border">
             <div>
-              <h2 className="text-xl font-black tracking-tight">{t('admin.dashboard.kpis.title')}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t('admin.dashboard.kpis.title')}</h2>
               <p className="text-xs text-muted-foreground">{t('admin.dashboard.kpis.subtitle')}</p>
             </div>
             <button onClick={fetchAdminKPIs} className="p-2 rounded-xl bg-muted hover:bg-accent text-xs font-semibold flex items-center gap-1.5 border border-border">
@@ -455,10 +455,10 @@ export const AdminDashboard: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
               <div className="flex justify-between items-start mb-2">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('admin.dashboard.kpis.client_base')}</span>
+                <span className="text-xs font-semibold text-muted-foreground">{t('admin.dashboard.kpis.client_base')}</span>
                 <Users className="h-5 w-5 text-primary" />
               </div>
-              <p className="text-3xl font-black text-primary tabular-nums">{kpis.clients.total_clients}</p>
+              <p className="text-3xl font-semibold text-primary tabular-nums">{kpis.clients.total_clients}</p>
               <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
                 <span>{t('admin.dashboard.kpis.active_label')} <strong className="text-forest-600 dark:text-forest-400">{kpis.clients.clients_actifs}</strong></span>
                 <span>{t('admin.dashboard.kpis.new_30d_label')} <strong className="text-secondary">+{kpis.clients.nouveaux_clients_30j}</strong></span>
@@ -467,28 +467,28 @@ export const AdminDashboard: React.FC = () => {
 
             <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
               <div className="flex justify-between items-start mb-2">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('admin.dashboard.kpis.revenue')}</span>
+                <span className="text-xs font-semibold text-muted-foreground">{t('admin.dashboard.kpis.revenue')}</span>
                 <TrendingUp className="h-5 w-5 text-secondary" />
               </div>
-              <p className="text-2xl font-black text-secondary tabular-nums">{formatXAF(kpis.finances.chiffre_affaires_abonnements)}</p>
+              <p className="text-2xl font-semibold text-secondary tabular-nums">{formatXAF(kpis.finances.chiffre_affaires_abonnements)}</p>
               <p className="text-xs text-muted-foreground mt-2">{t('admin.dashboard.kpis.total_volume_label')} {formatXAF(kpis.finances.volume_total_transactions)}</p>
             </div>
 
             <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
               <div className="flex justify-between items-start mb-2">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('admin.dashboard.kpis.payer_conversion')}</span>
+                <span className="text-xs font-semibold text-muted-foreground">{t('admin.dashboard.kpis.payer_conversion')}</span>
                 <Zap className="h-5 w-5 text-forest-500 dark:text-forest-400" />
               </div>
-              <p className="text-3xl font-black text-forest-500 dark:text-forest-400 tabular-nums">{kpis.abonnements.taux_conversion_payant_pourcent}%</p>
+              <p className="text-3xl font-semibold text-forest-500 dark:text-forest-400 tabular-nums">{kpis.abonnements.taux_conversion_payant_pourcent}%</p>
               <p className="text-xs text-muted-foreground mt-2">{t('admin.dashboard.kpis.payers_label')} {kpis.abonnements.abonnes_essentiel + kpis.abonnements.abonnes_premium} {t('admin.dashboard.kpis.subscribers_suffix')}</p>
             </div>
 
             <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
               <div className="flex justify-between items-start mb-2">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('admin.dashboard.kpis.fraud_alerts')}</span>
+                <span className="text-xs font-semibold text-muted-foreground">{t('admin.dashboard.kpis.fraud_alerts')}</span>
                 <AlertOctagon className="h-5 w-5 text-destructive" />
               </div>
-              <p className="text-3xl font-black text-destructive tabular-nums">{kpis.securite.transactions_suspectes_count}</p>
+              <p className="text-3xl font-semibold text-destructive tabular-nums">{kpis.securite.transactions_suspectes_count}</p>
               <p className="text-xs font-semibold text-destructive mt-2">{t('admin.dashboard.kpis.amount_at_risk')} {formatXAF(kpis.securite.montant_total_suspect)}</p>
             </div>
           </div>
@@ -500,7 +500,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex justify-between items-center pb-2 border-b border-border">
             <div>
-              <h2 className="text-xl font-black tracking-tight">{t('admin.dashboard.clients.title')}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t('admin.dashboard.clients.title')}</h2>
               <p className="text-xs text-muted-foreground">{t('admin.dashboard.clients.subtitle')}</p>
             </div>
           </div>
@@ -519,7 +519,7 @@ export const AdminDashboard: React.FC = () => {
 
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold text-[11px]">
                 <tr>
                   <th className="p-4">{t('admin.dashboard.common.th_client')}</th>
                   <th className="p-4">{t('auth.phone')}</th>
@@ -539,28 +539,28 @@ export const AdminDashboard: React.FC = () => {
                     <td className="p-4">
                       {c.phone}
                       {c.telephone_a_verifier && (
-                        <span className="ml-1.5 inline-flex font-bold px-1.5 py-0.5 rounded-full text-[9px] bg-amber-500/10 text-amber-600" title={t('admin.dashboard.clients.phone_to_check_help')}>
+                        <span className="ml-1.5 inline-flex font-semibold px-1.5 py-0.5 rounded-full text-[11px] bg-amber-500/10 text-amber-600" title={t('admin.dashboard.clients.phone_to_check_help')}>
                           {t('admin.dashboard.clients.phone_to_check')}
                         </span>
                       )}
                     </td>
                     <td className="p-4">{formatXAF(c.solde_compte_principal)}</td>
                     <td className="p-4">
-                      <span className="bg-primary/10 text-primary font-bold px-2 py-0.5 rounded text-[10px]">
+                      <span className="bg-primary/10 text-primary font-semibold px-2 py-0.5 rounded text-[11px]">
                         {c.plan_abonnement}
                       </span>
                     </td>
                     <td className="p-4">
                       {c.est_actif ? (
-                        <span className="inline-flex items-center gap-1 bg-forest-500/10 text-forest-600 dark:text-forest-400 px-2 py-0.5 rounded-full font-bold text-[10px]">
+                        <span className="inline-flex items-center gap-1 bg-forest-500/10 text-forest-600 dark:text-forest-400 px-2 py-0.5 rounded-full font-semibold text-[11px]">
                           <CheckCircle2 className="h-3 w-3" /> {t('admin.dashboard.common.active')}
                         </span>
                       ) : c.statut_compte === 'DESACTIVE' ? (
-                        <span className="inline-flex items-center gap-1 bg-muted text-muted-foreground border border-border px-2 py-0.5 rounded-full font-bold text-[10px]">
+                        <span className="inline-flex items-center gap-1 bg-muted text-muted-foreground border border-border px-2 py-0.5 rounded-full font-semibold text-[11px]">
                           <XCircle className="h-3 w-3" /> {t('admin.dashboard.common.deactivated')}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 bg-destructive/10 text-destructive px-2 py-0.5 rounded-full font-bold text-[10px]">
+                        <span className="inline-flex items-center gap-1 bg-destructive/10 text-destructive px-2 py-0.5 rounded-full font-semibold text-[11px]">
                           <XCircle className="h-3 w-3" /> {t('admin.dashboard.common.suspended')}
                         </span>
                       )}
@@ -568,7 +568,7 @@ export const AdminDashboard: React.FC = () => {
                     <td className="p-4 text-right space-x-2">
                       <button
                         onClick={() => setIdClientDetail(c.id_client)}
-                        className="p-1.5 rounded-lg bg-muted hover:bg-accent text-foreground border border-border text-[11px] font-bold inline-flex items-center gap-1"
+                        className="p-1.5 rounded-lg bg-muted hover:bg-accent text-foreground border border-border text-[11px] font-semibold inline-flex items-center gap-1"
                       >
                         <UserCog className="h-3 w-3" />
                         <span>{t('admin.dashboard.clients.details')}</span>
@@ -577,13 +577,13 @@ export const AdminDashboard: React.FC = () => {
                         <>
                           <button
                             onClick={() => handleChangeClientStatus(c.id_client, 'SUSPENDU')}
-                            className="p-1.5 rounded-lg border text-[11px] font-bold bg-secondary/10 text-secondary border-secondary/30"
+                            className="p-1.5 rounded-lg border text-[11px] font-semibold bg-secondary/10 text-secondary border-secondary/30"
                           >
                             {t('admin.dashboard.common.suspend')}
                           </button>
                           <button
                             onClick={() => handleChangeClientStatus(c.id_client, 'DESACTIVE')}
-                            className="p-1.5 rounded-lg border text-[11px] font-bold bg-destructive/10 text-destructive border-destructive/20"
+                            className="p-1.5 rounded-lg border text-[11px] font-semibold bg-destructive/10 text-destructive border-destructive/20"
                           >
                             {t('admin.dashboard.common.deactivate')}
                           </button>
@@ -593,14 +593,14 @@ export const AdminDashboard: React.FC = () => {
                           {c.statut_compte !== 'DESACTIVE' && (
                             <button
                               onClick={() => handleChangeClientStatus(c.id_client, 'DESACTIVE')}
-                              className="p-1.5 rounded-lg border text-[11px] font-bold bg-destructive/10 text-destructive border-destructive/20"
+                              className="p-1.5 rounded-lg border text-[11px] font-semibold bg-destructive/10 text-destructive border-destructive/20"
                             >
                               {t('admin.dashboard.common.deactivate')}
                             </button>
                           )}
                           <button
                             onClick={() => handleChangeClientStatus(c.id_client, 'ACTIF')}
-                            className="p-1.5 rounded-lg border text-[11px] font-bold bg-forest-500/10 text-forest-600 border-forest-500/20"
+                            className="p-1.5 rounded-lg border text-[11px] font-semibold bg-forest-500/10 text-forest-600 border-forest-500/20"
                           >
                             {t('common.reactivate')}
                           </button>
@@ -608,7 +608,7 @@ export const AdminDashboard: React.FC = () => {
                       )}
                       <button
                         onClick={() => handleTriggerResetPassword(c.id_client, `${c.first_name} ${c.last_name}`)}
-                        className="p-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 text-[11px] font-bold"
+                        className="p-1.5 rounded-lg bg-primary/10 text-primary border border-primary/20 text-[11px] font-semibold"
                       >
                         {t('admin.dashboard.clients.reset_password_btn')}
                       </button>
@@ -628,12 +628,12 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex justify-between items-center pb-2 border-b border-border">
             <div>
-              <h2 className="text-xl font-black tracking-tight">{t('admin.dashboard.admins.title')}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t('admin.dashboard.admins.title')}</h2>
               <p className="text-xs text-muted-foreground">{t('admin.dashboard.admins.subtitle')}</p>
             </div>
             <button
               onClick={() => setIsCreateAdminOpen(true)}
-              className="bg-primary text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md hover:bg-primary/90 flex items-center gap-1.5"
+              className="bg-primary text-primary-foreground font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md hover:bg-primary/90 flex items-center gap-1.5"
             >
               <Plus className="h-4 w-4" />
               <span>{t('admin.dashboard.admins.create_btn')}</span>
@@ -643,7 +643,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold text-[11px]">
                 <tr>
                   <th className="p-4">{t('admin.dashboard.admins.th_admin')}</th>
                   <th className="p-4">{t('admin.dashboard.admins.th_access_level')}</th>
@@ -660,7 +660,7 @@ export const AdminDashboard: React.FC = () => {
                       <span className="text-[11px] text-muted-foreground">{a.email}</span>
                     </td>
                     <td className="p-4">
-                      <span className={`font-black px-2 py-0.5 rounded text-[10px] ${
+                      <span className={`font-semibold px-2 py-0.5 rounded text-[11px] ${
                         a.niveau_acces === 3 ? 'bg-primary/20 text-primary border border-primary/30' : 'bg-muted text-muted-foreground'
                       }`}>
                         {t('admin.dashboard.admins.level_display', {
@@ -671,11 +671,11 @@ export const AdminDashboard: React.FC = () => {
                     <td className="p-4">{new Date(a.date_creation).toLocaleDateString('fr-FR')}</td>
                     <td className="p-4">
                       {a.est_actif ? (
-                        <span className="inline-flex items-center gap-1 bg-forest-500/10 text-forest-600 dark:text-forest-400 px-2 py-0.5 rounded-full font-bold text-[10px]">
+                        <span className="inline-flex items-center gap-1 bg-forest-500/10 text-forest-600 dark:text-forest-400 px-2 py-0.5 rounded-full font-semibold text-[11px]">
                           {t('admin.dashboard.common.active')}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 bg-destructive/10 text-destructive px-2 py-0.5 rounded-full font-bold text-[10px]">
+                        <span className="inline-flex items-center gap-1 bg-destructive/10 text-destructive px-2 py-0.5 rounded-full font-semibold text-[11px]">
                           {t('admin.dashboard.common.suspended')}
                         </span>
                       )}
@@ -683,13 +683,13 @@ export const AdminDashboard: React.FC = () => {
                     <td className="p-4 text-right space-x-2">
                       <button
                         onClick={() => handleUpdateAdminLevel(a.id_administrateur, a.niveau_acces)}
-                        className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[11px] font-bold border border-primary/20"
+                        className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[11px] font-semibold border border-primary/20"
                       >
                         {t('admin.dashboard.admins.change_role')}
                       </button>
                       <button
                         onClick={() => handleToggleAdminStatus(a.id_administrateur, a.est_actif)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border inline-flex items-center gap-1 ${
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border inline-flex items-center gap-1 ${
                           a.est_actif ? 'bg-destructive/10 text-destructive border-destructive/20' : 'bg-forest-500/10 text-forest-600 border-forest-500/20'
                         }`}
                       >
@@ -712,7 +712,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex justify-between items-center pb-2 border-b border-border">
             <div>
-              <h2 className="text-xl font-black tracking-tight">{t('admin.dashboard.audit.title')}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t('admin.dashboard.audit.title')}</h2>
               <p className="text-xs text-muted-foreground">{t('admin.dashboard.audit.subtitle')}</p>
             </div>
           </div>
@@ -720,14 +720,14 @@ export const AdminDashboard: React.FC = () => {
           {auditStats && (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('admin.dashboard.audit.total_events')}</span>
-                <p className="text-3xl font-black text-primary tabular-nums mt-1">{auditStats.total_logs}</p>
+                <span className="text-xs font-semibold text-muted-foreground">{t('admin.dashboard.audit.total_events')}</span>
+                <p className="text-3xl font-semibold text-primary tabular-nums mt-1">{auditStats.total_logs}</p>
               </div>
               <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-                <span className="text-xs font-bold text-muted-foreground uppercase mb-2 block">{t('admin.dashboard.audit.top_actions')}</span>
+                <span className="text-xs font-semibold text-muted-foreground mb-2 block">{t('admin.dashboard.audit.top_actions')}</span>
                 <div className="flex flex-wrap gap-1.5">
                   {auditStats.repartition_actions.slice(0, 6).map((a) => (
-                    <span key={a.action} className="text-[10px] font-bold px-2 py-1 rounded-lg bg-primary/10 text-primary">
+                    <span key={a.action} className="text-[11px] font-semibold px-2 py-1 rounded-lg bg-primary/10 text-primary">
                       {a.action} <span className="text-muted-foreground">×{a.count}</span>
                     </span>
                   ))}
@@ -739,7 +739,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold text-[11px]">
                 <tr>
                   <th className="p-4">{t('admin.dashboard.audit.th_id')}</th>
                   <th className="p-4">{t('admin.dashboard.audit.th_user')}</th>
@@ -752,10 +752,10 @@ export const AdminDashboard: React.FC = () => {
               <tbody className="divide-y divide-border font-medium">
                 {auditLogs.map((log) => (
                   <tr key={log.id_audit} className="hover:bg-muted/30">
-                    <td className="p-4 font-mono font-bold text-muted-foreground">#{log.id_audit}</td>
-                    <td className="p-4 font-bold text-foreground">{log.email_utilisateur ?? `ID ${log.id_utilisateur}`}</td>
+                    <td className="p-4 font-mono font-semibold text-muted-foreground">#{log.id_audit}</td>
+                    <td className="p-4 font-semibold text-foreground">{log.email_utilisateur ?? `ID ${log.id_utilisateur}`}</td>
                     <td className="p-4">
-                      <span className="bg-primary/10 text-primary font-mono font-bold px-2 py-0.5 rounded text-[10px]">
+                      <span className="bg-primary/10 text-primary font-mono font-semibold px-2 py-0.5 rounded text-[11px]">
                         {log.action}
                       </span>
                     </td>
@@ -764,7 +764,7 @@ export const AdminDashboard: React.FC = () => {
                     <td className="p-4 text-right">
                       <button
                         onClick={() => handleInspectAuditLog(log)}
-                        className="px-2.5 py-1 rounded-lg bg-muted hover:bg-accent text-xs font-bold border border-border inline-flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg bg-muted hover:bg-accent text-xs font-semibold border border-border inline-flex items-center gap-1"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         <span>{t('admin.dashboard.audit.inspect_json')}</span>
@@ -785,7 +785,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex justify-between items-center pb-2 border-b border-border">
             <div>
-              <h2 className="text-xl font-black tracking-tight">{t('admin.dashboard.config.title')}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t('admin.dashboard.config.title')}</h2>
               <p className="text-xs text-muted-foreground">{t('admin.dashboard.config.subtitle')}</p>
             </div>
           </div>
@@ -795,19 +795,19 @@ export const AdminDashboard: React.FC = () => {
               <div key={cfg.cle} className="bg-card p-5 rounded-2xl border border-border shadow-xs space-y-3">
                 <div className="flex justify-between items-start">
                   <div>
-                    <h4 className="text-sm font-mono font-bold text-foreground">{cfg.cle}</h4>
+                    <h4 className="text-sm font-mono font-semibold text-foreground">{cfg.cle}</h4>
                     <p className="text-xs text-muted-foreground mt-0.5">{cfg.description}</p>
                   </div>
-                  <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded bg-muted text-muted-foreground">
+                  <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-muted text-muted-foreground">
                     {cfg.type}
                   </span>
                 </div>
 
                 <div className="pt-2 flex items-center justify-between border-t border-border">
-                  <span className="font-mono text-sm font-black text-primary">{cfg.valeur}</span>
+                  <span className="font-mono text-sm font-semibold text-primary">{cfg.valeur}</span>
                   <button
                     onClick={() => handleOuvrirEditionConfig(cfg.cle)}
-                    className="px-3 py-1.5 rounded-xl bg-primary/10 text-primary border border-primary/20 text-xs font-bold flex items-center gap-1"
+                    className="px-3 py-1.5 rounded-xl bg-primary/10 text-primary border border-primary/20 text-xs font-semibold flex items-center gap-1"
                   >
                     <Edit className="h-3.5 w-3.5" />
                     <span>{t('admin.dashboard.config.edit_hot')}</span>
@@ -825,7 +825,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex justify-between items-center pb-2 border-b border-border">
             <div>
-              <h2 className="text-xl font-black tracking-tight">{t('admin.dashboard.subscriptions.title')}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t('admin.dashboard.subscriptions.title')}</h2>
               <p className="text-xs text-muted-foreground">{t('admin.dashboard.subscriptions.subtitle')}</p>
             </div>
           </div>
@@ -833,18 +833,18 @@ export const AdminDashboard: React.FC = () => {
           {subscriptionsOverview && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('admin.dashboard.subscriptions.total_subscribers')}</span>
-                <p className="text-2xl font-black text-primary tabular-nums mt-1">{subscriptionsOverview.total_abonnes}</p>
+                <span className="text-xs font-semibold text-muted-foreground">{t('admin.dashboard.subscriptions.total_subscribers')}</span>
+                <p className="text-2xl font-semibold text-primary tabular-nums mt-1">{subscriptionsOverview.total_abonnes}</p>
               </div>
               <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('admin.dashboard.subscriptions.revenue')}</span>
-                <p className="text-2xl font-black text-secondary tabular-nums mt-1">{formatXAF(subscriptionsOverview.chiffre_affaires_total)}</p>
+                <span className="text-xs font-semibold text-muted-foreground">{t('admin.dashboard.subscriptions.revenue')}</span>
+                <p className="text-2xl font-semibold text-secondary tabular-nums mt-1">{formatXAF(subscriptionsOverview.chiffre_affaires_total)}</p>
               </div>
               <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-                <span className="text-xs font-bold text-muted-foreground uppercase mb-1 block">{t('admin.dashboard.subscriptions.by_plan')}</span>
+                <span className="text-xs font-semibold text-muted-foreground mb-1 block">{t('admin.dashboard.subscriptions.by_plan')}</span>
                 <div className="flex flex-wrap gap-1.5">
                   {subscriptionsOverview.repartition_plans.map((p) => (
-                    <span key={p.nom_plan} className="text-[10px] font-bold px-2 py-1 rounded-lg bg-primary/10 text-primary">
+                    <span key={p.nom_plan} className="text-[11px] font-semibold px-2 py-1 rounded-lg bg-primary/10 text-primary">
                       {p.nom_plan} ×{p.nombre_abonnes}
                     </span>
                   ))}
@@ -857,25 +857,25 @@ export const AdminDashboard: React.FC = () => {
             <div className="inline-flex rounded-xl bg-muted p-1 gap-1">
               <button
                 onClick={() => setModeSubscriptions('abonnements')}
-                className={`text-xs font-bold px-4 py-2 rounded-lg transition-colors ${modeSubscriptions === 'abonnements' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`text-xs font-semibold px-4 py-2 rounded-lg transition-colors ${modeSubscriptions === 'abonnements' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 {t('admin.dashboard.subscriptions.tab_subscriptions')}
               </button>
               <button
                 onClick={() => setModeSubscriptions('paiements')}
-                className={`text-xs font-bold px-4 py-2 rounded-lg transition-colors ${modeSubscriptions === 'paiements' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`text-xs font-semibold px-4 py-2 rounded-lg transition-colors ${modeSubscriptions === 'paiements' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 {t('admin.dashboard.subscriptions.tab_payments')}
               </button>
               <button
                 onClick={() => setModeSubscriptions('recharges')}
-                className={`text-xs font-bold px-4 py-2 rounded-lg transition-colors ${modeSubscriptions === 'recharges' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`text-xs font-semibold px-4 py-2 rounded-lg transition-colors ${modeSubscriptions === 'recharges' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 {t('admin.dashboard.subscriptions.tab_recharges')}
               </button>
               <button
                 onClick={() => setModeSubscriptions('plans')}
-                className={`text-xs font-bold px-4 py-2 rounded-lg transition-colors ${modeSubscriptions === 'plans' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
+                className={`text-xs font-semibold px-4 py-2 rounded-lg transition-colors ${modeSubscriptions === 'plans' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}
               >
                 {t('admin.dashboard.subscriptions.tab_plans')}
               </button>
@@ -884,7 +884,7 @@ export const AdminDashboard: React.FC = () => {
             {modeSubscriptions === 'plans' && (
               <button
                 onClick={handleOuvrirCreationPlan}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-xs hover:bg-primary/90"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-xs hover:bg-primary/90"
               >
                 <Plus className="h-3.5 w-3.5" />
                 <span>{t('admin.dashboard.subscriptions.new_plan')}</span>
@@ -896,7 +896,7 @@ export const AdminDashboard: React.FC = () => {
             <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+                <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold text-[11px]">
                   <tr>
                     <th className="p-4">{t('admin.dashboard.common.th_plan')}</th>
                     <th className="p-4">{t('admin.dashboard.subscriptions.th_monthly_price')}</th>
@@ -908,12 +908,12 @@ export const AdminDashboard: React.FC = () => {
                 <tbody className="divide-y divide-border font-medium">
                   {plans.map((p) => (
                     <tr key={p.id_plan} className="hover:bg-muted/30">
-                      <td className="p-4 font-black text-primary flex items-center gap-1.5">
+                      <td className="p-4 font-semibold text-primary flex items-center gap-1.5">
                         <Crown className="h-3.5 w-3.5" />
                         <span>{p.nom}</span>
                       </td>
-                      <td className="p-4 font-bold text-foreground">{formatXAF(p.prix_mensuel)}</td>
-                      <td className="p-4 font-bold text-foreground">{formatXAF(p.prix_annuel)}</td>
+                      <td className="p-4 font-semibold text-foreground">{formatXAF(p.prix_mensuel)}</td>
+                      <td className="p-4 font-semibold text-foreground">{formatXAF(p.prix_annuel)}</td>
                       <td className="p-4">
                         <div className="flex flex-wrap gap-1">
                           {[
@@ -926,7 +926,7 @@ export const AdminDashboard: React.FC = () => {
                             p.acces_rapport && t('admin.dashboard.subscriptions.access_badges.rapports'),
                             p.acces_tontine && t('admin.dashboard.subscriptions.access_badges.tontines'),
                           ].filter(Boolean).map((label) => (
-                            <span key={label as string} className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-primary/10 text-primary">
+                            <span key={label as string} className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-primary/10 text-primary">
                               {label}
                             </span>
                           ))}
@@ -961,7 +961,7 @@ export const AdminDashboard: React.FC = () => {
             <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+                <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold text-[11px]">
                   <tr>
                     <th className="p-4">{t('admin.dashboard.common.th_client')}</th>
                     <th className="p-4">{t('admin.dashboard.subscriptions.th_pricing_plan')}</th>
@@ -973,10 +973,10 @@ export const AdminDashboard: React.FC = () => {
                 <tbody className="divide-y divide-border font-medium">
                   {subscriptions.map((sub) => (
                     <tr key={sub.id_abonnement} className="hover:bg-muted/30">
-                      <td className="p-4 font-bold text-foreground">{sub.email_client}</td>
-                      <td className="p-4 font-bold text-primary">{sub.nom_plan}</td>
+                      <td className="p-4 font-semibold text-foreground">{sub.email_client}</td>
+                      <td className="p-4 font-semibold text-primary">{sub.nom_plan}</td>
                       <td className="p-4">
-                        <span className="inline-flex items-center gap-1 bg-forest-500/10 text-forest-600 font-bold px-2 py-0.5 rounded-full text-[10px]">
+                        <span className="inline-flex items-center gap-1 bg-forest-500/10 text-forest-600 font-semibold px-2 py-0.5 rounded-full text-[11px]">
                           {sub.statut}
                         </span>
                       </td>
@@ -995,7 +995,7 @@ export const AdminDashboard: React.FC = () => {
             <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+                <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold text-[11px]">
                   <tr>
                     <th className="p-4">{t('admin.dashboard.common.th_client')}</th>
                     <th className="p-4">{t('admin.dashboard.subscriptions.th_target_account')}</th>
@@ -1008,13 +1008,13 @@ export const AdminDashboard: React.FC = () => {
                 <tbody className="divide-y divide-border font-medium">
                   {recharges.map((r) => (
                     <tr key={r.id_recharge} className="hover:bg-muted/30">
-                      <td className="p-4 font-bold text-foreground">{r.email_client}</td>
-                      <td className="p-4 text-primary font-bold">{r.nom_compte}</td>
+                      <td className="p-4 font-semibold text-foreground">{r.email_client}</td>
+                      <td className="p-4 text-primary font-semibold">{r.nom_compte}</td>
                       <td className="p-4 text-muted-foreground">{r.methode === 'CARTE' ? t('modals.payment_method.card') : t('modals.payment_method.mobile_money')}</td>
-                      <td className="p-4 font-black">{formatXAF(r.montant)}</td>
+                      <td className="p-4 font-semibold">{formatXAF(r.montant)}</td>
                       <td className="p-4 font-mono text-[11px] text-muted-foreground">{r.reference_hrpay}</td>
                       <td className="p-4">
-                        <span className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full text-[10px] ${
+                        <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-full text-[11px] ${
                           r.statut === 'SUCCESS' ? 'bg-forest-500/10 text-forest-600' : r.statut === 'FAILED' ? 'bg-destructive/10 text-destructive' : 'bg-amber-500/10 text-amber-600'
                         }`}>
                           {r.statut}
@@ -1031,7 +1031,7 @@ export const AdminDashboard: React.FC = () => {
             <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
               <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+                <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold text-[11px]">
                   <tr>
                     <th className="p-4">{t('admin.dashboard.common.th_client')}</th>
                     <th className="p-4">{t('admin.dashboard.subscriptions.th_requested_plan')}</th>
@@ -1044,12 +1044,12 @@ export const AdminDashboard: React.FC = () => {
                 <tbody className="divide-y divide-border font-medium">
                   {paiements.map((p) => (
                     <tr key={p.id_paiement} className="hover:bg-muted/30">
-                      <td className="p-4 font-bold text-foreground">{p.email_client}</td>
-                      <td className="p-4 text-primary font-bold">{p.nom_plan_demande} ({p.cycle_facturation})</td>
-                      <td className="p-4 font-black">{formatXAF(p.montant)}</td>
+                      <td className="p-4 font-semibold text-foreground">{p.email_client}</td>
+                      <td className="p-4 text-primary font-semibold">{p.nom_plan_demande} ({p.cycle_facturation})</td>
+                      <td className="p-4 font-semibold">{formatXAF(p.montant)}</td>
                       <td className="p-4 font-mono text-[11px] text-muted-foreground">{p.reference_hrpay}</td>
                       <td className="p-4">
-                        <span className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full text-[10px] ${
+                        <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-full text-[11px] ${
                           p.statut === 'SUCCESS' ? 'bg-forest-500/10 text-forest-600' : p.statut === 'FAILED' ? 'bg-destructive/10 text-destructive' : 'bg-amber-500/10 text-amber-600'
                         }`}>
                           {p.statut}
@@ -1059,7 +1059,7 @@ export const AdminDashboard: React.FC = () => {
                         {p.statut === 'PENDING' && (
                           <button
                             onClick={() => handleValiderPaiementManuel(p.id_paiement)}
-                            className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[11px] font-bold border border-primary/20 inline-flex items-center gap-1"
+                            className="px-2.5 py-1 rounded-lg bg-primary/10 text-primary text-[11px] font-semibold border border-primary/20 inline-flex items-center gap-1"
                           >
                             <CreditCard className="h-3 w-3" />
                             <span>{t('admin.dashboard.subscriptions.validate_manually')}</span>
@@ -1082,7 +1082,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex justify-between items-center pb-2 border-b border-border">
             <div>
-              <h2 className="text-xl font-black tracking-tight text-destructive flex items-center gap-2">
+              <h2 className="text-xl font-semibold tracking-tight text-destructive flex items-center gap-2">
                 <AlertOctagon className="h-6 w-6" />
                 <span>{t('admin.dashboard.fraud.title')}</span>
               </h2>
@@ -1093,16 +1093,16 @@ export const AdminDashboard: React.FC = () => {
           {fraudOverview && (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('analyse.suspicious_transactions')}</span>
-                <p className="text-2xl font-black text-destructive tabular-nums mt-1">{fraudOverview.total_transactions_suspectes}</p>
+                <span className="text-xs font-semibold text-muted-foreground">{t('analyse.suspicious_transactions')}</span>
+                <p className="text-2xl font-semibold text-destructive tabular-nums mt-1">{fraudOverview.total_transactions_suspectes}</p>
               </div>
               <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('admin.dashboard.fraud.clients_concerned')}</span>
-                <p className="text-2xl font-black text-primary tabular-nums mt-1">{fraudOverview.nombre_clients_concernes}</p>
+                <span className="text-xs font-semibold text-muted-foreground">{t('admin.dashboard.fraud.clients_concerned')}</span>
+                <p className="text-2xl font-semibold text-primary tabular-nums mt-1">{fraudOverview.nombre_clients_concernes}</p>
               </div>
               <div className="bg-card p-5 rounded-2xl border border-border shadow-xs">
-                <span className="text-xs font-bold text-muted-foreground uppercase">{t('admin.dashboard.fraud.amount_at_risk')}</span>
-                <p className="text-2xl font-black text-destructive tabular-nums mt-1">{formatXAF(fraudOverview.montant_total_suspect)}</p>
+                <span className="text-xs font-semibold text-muted-foreground">{t('admin.dashboard.fraud.amount_at_risk')}</span>
+                <p className="text-2xl font-semibold text-destructive tabular-nums mt-1">{formatXAF(fraudOverview.montant_total_suspect)}</p>
               </div>
             </div>
           )}
@@ -1110,7 +1110,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="bg-card rounded-2xl border border-destructive/30 overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-destructive/10 border-b border-destructive/20 text-destructive uppercase font-bold text-[10px]">
+              <thead className="bg-destructive/10 border-b border-destructive/20 text-destructive font-semibold text-[11px]">
                 <tr>
                   <th className="p-4">{t('admin.dashboard.fraud.th_tx')}</th>
                   <th className="p-4">{t('admin.dashboard.fraud.th_impacted_client')}</th>
@@ -1123,15 +1123,15 @@ export const AdminDashboard: React.FC = () => {
               <tbody className="divide-y divide-border font-medium">
                 {fraudTransactions.map((tx) => (
                   <tr key={tx.id_transaction} className="hover:bg-destructive/5 cursor-pointer" onClick={() => setIdTransactionDetail(tx.id_transaction)}>
-                    <td className="p-4 font-mono font-bold">#{tx.id_transaction}</td>
-                    <td className="p-4 font-bold text-foreground">{tx.email_client}</td>
+                    <td className="p-4 font-mono font-semibold">#{tx.id_transaction}</td>
+                    <td className="p-4 font-semibold text-foreground">{tx.email_client}</td>
                     <td className="p-4">{tx.description ?? tx.nom_categorie ?? '—'}</td>
-                    <td className="p-4 font-black text-destructive">{formatXAF(tx.montant)}</td>
+                    <td className="p-4 font-semibold text-destructive">{formatXAF(tx.montant)}</td>
                     <td className="p-4 text-muted-foreground">{new Date(tx.date_creation).toLocaleString('fr-FR')}</td>
                     <td className="p-4 text-right">
                       <button
                         onClick={(e) => { e.stopPropagation(); handleToggleFraudStatus(tx.id_transaction, tx.est_suspecte); }}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-semibold ${
                           tx.est_suspecte ? 'bg-forest-500/10 text-forest-600 border border-forest-500/20' : 'bg-destructive/10 text-destructive border border-destructive/20'
                         }`}
                       >
@@ -1153,7 +1153,7 @@ export const AdminDashboard: React.FC = () => {
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="flex justify-between items-center pb-2 border-b border-border">
             <div>
-              <h2 className="text-xl font-black tracking-tight">{t('admin.dashboard.avis.title')}</h2>
+              <h2 className="text-xl font-semibold tracking-tight">{t('admin.dashboard.avis.title')}</h2>
               <p className="text-xs text-muted-foreground">{t('admin.dashboard.avis.subtitle')}</p>
             </div>
           </div>
@@ -1161,7 +1161,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold text-[11px]">
                 <tr>
                   <th className="p-4">{t('admin.dashboard.common.th_client')}</th>
                   <th className="p-4">{t('admin.dashboard.avis.th_note')}</th>
@@ -1195,7 +1195,7 @@ export const AdminDashboard: React.FC = () => {
                       </button>
                     </td>
                     <td className="p-4">
-                      <span className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full text-[10px] ${
+                      <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-full text-[11px] ${
                         a.statut === 'PUBLIE' ? 'bg-forest-500/10 text-forest-600' : a.statut === 'REJETE' ? 'bg-destructive/10 text-destructive' : 'bg-amber-500/10 text-amber-600'
                       }`}>
                         {a.statut}
@@ -1206,14 +1206,14 @@ export const AdminDashboard: React.FC = () => {
                         <div className="inline-flex items-center gap-1.5">
                           <button
                             onClick={() => handleModererAvis(a.id_avis, 'PUBLIE')}
-                            className="px-2.5 py-1 rounded-lg bg-forest-500/10 text-forest-600 text-[11px] font-bold border border-forest-500/20 inline-flex items-center gap-1"
+                            className="px-2.5 py-1 rounded-lg bg-forest-500/10 text-forest-600 text-[11px] font-semibold border border-forest-500/20 inline-flex items-center gap-1"
                           >
                             <CheckCircle2 className="h-3 w-3" />
                             <span>{t('admin.dashboard.avis.publish')}</span>
                           </button>
                           <button
                             onClick={() => handleModererAvis(a.id_avis, 'REJETE')}
-                            className="px-2.5 py-1 rounded-lg bg-destructive/10 text-destructive text-[11px] font-bold border border-destructive/20 inline-flex items-center gap-1"
+                            className="px-2.5 py-1 rounded-lg bg-destructive/10 text-destructive text-[11px] font-semibold border border-destructive/20 inline-flex items-center gap-1"
                           >
                             <XCircle className="h-3 w-3" />
                             <span>{t('admin.dashboard.avis.reject')}</span>
@@ -1235,7 +1235,7 @@ export const AdminDashboard: React.FC = () => {
       {!isLoading && activeTab === 'retours' && retours && (
         <div className="space-y-6 animate-in fade-in duration-200">
           <div className="pb-2 border-b border-border">
-            <h2 className="text-xl font-black tracking-tight">{t('admin.dashboard.retours.title')}</h2>
+            <h2 className="text-xl font-semibold tracking-tight">{t('admin.dashboard.retours.title')}</h2>
             <p className="text-xs text-muted-foreground">{t('admin.dashboard.retours.subtitle')}</p>
           </div>
 
@@ -1248,21 +1248,21 @@ export const AdminDashboard: React.FC = () => {
               { label: t('admin.dashboard.retours.stat_unsub'), valeur: retours.stats.desinscriptions },
             ].map((stat) => (
               <div key={stat.label} className="bg-card rounded-2xl border border-border p-4 shadow-xs">
-                <p className="text-[11px] font-bold uppercase text-muted-foreground">{stat.label}</p>
-                <p className="text-2xl font-black mt-1">{stat.valeur}</p>
+                <p className="text-[11px] font-semibold text-muted-foreground">{stat.label}</p>
+                <p className="text-2xl font-semibold mt-1">{stat.valeur}</p>
               </div>
             ))}
           </div>
 
           <div>
-            <h3 className="text-sm font-bold mb-3">{t('admin.dashboard.retours.by_profile')}</h3>
+            <h3 className="text-sm font-semibold mb-3">{t('admin.dashboard.retours.by_profile')}</h3>
             <div className="grid gap-4 lg:grid-cols-3">
               {retours.stats.par_profil.map((p) => {
                 const max = Math.max(1, ...p.par_raison.map((x) => x.nombre));
                 return (
                   <div key={p.profil} className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-3">
                     <div>
-                      <p className="text-sm font-bold">{t(`retour.profils.${p.profil}.label`)}</p>
+                      <p className="text-sm font-semibold">{t(`retour.profils.${p.profil}.label`)}</p>
                       <p className="text-[11px] text-muted-foreground">
                         {p.relances_envoyees} {t('admin.dashboard.retours.sent_short')} · {p.reponses} {t('admin.dashboard.retours.answers_short')}
                       </p>
@@ -1287,7 +1287,7 @@ export const AdminDashboard: React.FC = () => {
           <div className="bg-card rounded-2xl border border-border overflow-hidden shadow-xs">
             <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-muted/50 border-b border-border text-muted-foreground uppercase font-bold text-[10px]">
+              <thead className="bg-muted/50 border-b border-border text-muted-foreground font-semibold text-[11px]">
                 <tr>
                   <th className="p-4">{t('admin.dashboard.common.th_client')}</th>
                   <th className="p-4">{t('admin.dashboard.retours.th_profile')}</th>
@@ -1304,7 +1304,7 @@ export const AdminDashboard: React.FC = () => {
                       <strong className="block text-foreground">{r.nom_client}</strong>
                       <span className="text-[11px] text-muted-foreground">{r.email_client}</span>
                       {r.revenu && (
-                        <span className="mt-1 inline-flex font-bold px-2 py-0.5 rounded-full text-[10px] bg-forest-500/10 text-forest-600">
+                        <span className="mt-1 inline-flex font-semibold px-2 py-0.5 rounded-full text-[11px] bg-forest-500/10 text-forest-600">
                           {t('admin.dashboard.retours.back')}
                         </span>
                       )}
@@ -1320,11 +1320,11 @@ export const AdminDashboard: React.FC = () => {
                     <td className="p-4 max-w-xs text-muted-foreground whitespace-pre-line">{r.commentaire ?? '—'}</td>
                     <td className="p-4">
                       <span className="block">J+{r.numero === 1 ? 3 : 10}</span>
-                      <span className="block text-[10px] text-muted-foreground">
+                      <span className="block text-[11px] text-muted-foreground">
                         {r.canaux.map((c) => t(`admin.dashboard.retours.canal_${c}`)).join(' · ')}
                       </span>
                       {r.canal_reponse && (
-                        <span className="block text-[10px] font-bold text-primary">
+                        <span className="block text-[11px] font-semibold text-primary">
                           {t('admin.dashboard.retours.answered_on')} {t(`admin.dashboard.retours.canal_${r.canal_reponse}`)}
                         </span>
                       )}

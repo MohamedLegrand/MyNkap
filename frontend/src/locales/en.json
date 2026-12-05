@@ -75,7 +75,7 @@
     "close_menu": "Close menu"
   },
   "nav": {
-    "ai": "Artificial Intelligence",
+    "ai": "Assistant",
     "features": "Features",
     "budgets": "Budgets",
     "pricing": "Pricing",
@@ -305,7 +305,7 @@
       "budgets": "Budgets & Alerts",
       "savings": "Savings & Goals",
       "debts": "Debts & Claims",
-      "jarvis": "JARVIS AI Assistant",
+      "jarvis": "JARVIS assistant",
       "analyse": "Analysis & Predictions",
       "automations": "Recurrences",
       "reports": "PDF Reports",
@@ -320,7 +320,7 @@
       "budgets": "Set a spending cap per category and get an alert before you go over it.",
       "savings": "Track your savings goals (target amount, deadline) in dedicated accounts, kept separate from your everyday money.",
       "debts": "Track what you owe and what's owed to you, with the remaining amount and due dates.",
-      "jarvis": "Ask the JARVIS AI assistant your financial questions, by text or voice, connected to your real data.",
+      "jarvis": "Ask the JARVIS assistant your financial questions, by text or voice, connected to your real data.",
       "analyse": "Analyze your spending habits and look ahead with predictions based on your history.",
       "automatisations": "Automate the transactions that come back every month: rent, subscriptions, salary.",
       "reports": "Generate a PDF statement of your transactions, budget summary, or full financial position.",
@@ -377,7 +377,7 @@
     "card1_desc": "Mobile Money, bank and cash in one place.",
     "card2_title": "Clear budgets",
     "card2_desc": "Categories and caps to stay on track every month.",
-    "card3_title": "AI Assistant",
+    "card3_title": "JARVIS assistant",
     "card3_desc": "Personalized advice based on your real data.",
     "card4_title": "Protected data",
     "card4_desc": "Encryption and two-factor authentication by default.",
@@ -546,25 +546,25 @@
     "ia": {
       "title_part1": "An assistant that knows",
       "title_highlight": "your numbers",
-      "description": "Our AI assistant isn't just a chatbot. It's directly connected to your recorded financial flows. It learns your spending habits to offer personalized savings advice, anticipate overdrafts, and automate entry through voice commands.",
+      "description": "The assistant reads the transactions you've recorded in MyNkap. Ask whether an expense fits this month, what is growing fastest in your budget, or dictate an expense out loud.",
       "point1": "Natural-language voice entry via dictation",
       "point2": "Prediction of budget overrun risks",
       "point3": "Personalized savings allocation advice",
       "point4": "Automatic detection of duplicates or suspicious transactions",
       "demo_question": "Can I afford to buy a phone for 250,000 XAF this month?",
       "demo_answer": "Based on your income (800,000 XAF) and your current fixed expenses (300,000 XAF), yes you can. However, this will reduce your 'Douala Land' savings goal by 12% this month. I recommend waiting until the 5th of next month.",
-      "demo_title": "AI Financial Assistant",
+      "demo_title": "Jarvis, your assistant",
       "demo_online": "Online",
       "demo_you": "You, 2:58 PM",
-      "demo_assistant": "AI Assistant, 2:59 PM",
-      "demo_placeholder": "Ask the AI a financial question...",
+      "demo_assistant": "Jarvis, 14:59",
+      "demo_placeholder": "Ask a question about your finances",
       "demo_send": "Send"
     },
     "features": {
-      "title_part1": "Simplify Your Wallet, Track Your",
-      "title_highlight": "Accounts",
-      "title_part2": "Effortlessly",
-      "description": "No more clutter from statements spread across multiple phones or banks. With MyNkap, you get a main aggregator account that automatically adds up your entire gross net worth in real time.",
+      "title_part1": "All your accounts,",
+      "title_highlight": "one balance",
+      "title_part2": "",
+      "description": "Orange Money on one phone, MTN MoMo on the other, a bank account and cash: MyNkap adds it all up in one main account, updated with every transaction.",
       "mobile_money_title": "Mobile Money",
       "mobile_money_desc": "MTN MoMo and Orange Money built in to track your transfers and top-ups instantly.",
       "savings_title": "Savings Accounts",
@@ -587,14 +587,14 @@
       "cat_leisure": "Leisure"
     },
     "rigor": {
-      "title": "Strict Accounting & Financial Rigor",
-      "subtitle": "MyNkap is built on modern accounting principles to guarantee flawless traceability and a faithful picture of your gross and net financial position.",
-      "immutability_title": "Immutable flows",
-      "immutability_desc": "A recorded transaction can never be deleted directly. All corrections happen through a reversing transaction, ensuring an unalterable audit trail.",
-      "networth_title": "Real Net Worth",
-      "networth_desc": "Net worth is calculated dynamically: sum of active balances minus the sum of your debts plus the sum of your claims.",
-      "atomic_title": "Atomic Operations",
-      "atomic_desc": "No balance gap is tolerated. Every financial operation (transfer, wire, purchase) runs atomically as a SQL transaction."
+      "title": "Books that add up",
+      "subtitle": "MyNkap keeps your books like an accountant: every franc leaves a trace, and your balance always matches your transactions.",
+      "immutability_title": "Nothing gets erased",
+      "immutability_desc": "A recorded transaction can't be deleted. To fix a mistake, MyNkap records the reverse transaction, so the history stays complete.",
+      "networth_title": "Your net worth",
+      "networth_desc": "Your balances, minus what you owe, plus what you're owed. Recalculated with every transaction.",
+      "atomic_title": "No wrong balance",
+      "atomic_desc": "A transfer debits one account and credits the other in a single step: if either fails, nothing is recorded."
     },
     "avis": {
       "title": "What our users think",
@@ -605,7 +605,7 @@
       "subtitle": "Choose the plan that best fits your financial management pace.",
       "recommended": "Recommended",
       "free": {
-        "name": "FREE",
+        "name": "Free",
         "price": "0 XAF",
         "desc": "All the basic financial management, with no limits.",
         "feature1": "Financial accounts",
@@ -617,7 +617,7 @@
         "cta": "Get Started"
       },
       "essential": {
-        "name": "ESSENTIAL",
+        "name": "Essential",
         "price": "2,500 XAF",
         "price_suffix": "/ month",
         "desc": "25,000 XAF / year. Everything in Free, plus:",
@@ -628,10 +628,10 @@
         "cta": "Choose Essential"
       },
       "premium": {
-        "name": "PREMIUM",
+        "name": "Premium",
         "price": "5,000 XAF",
         "price_suffix": "/ month",
-        "desc": "50,000 XAF / year. Recommended for the best experience with AI. Everything in Essential, plus:",
+        "desc": "50,000 XAF / year. To ask JARVIS your questions and follow your financial score. Everything in Essential, plus:",
         "feature1": "Financial analysis & predictions",
         "feature2": "Personalized financial score",
         "feature3": "JARVIS: text and voice chat",
@@ -643,6 +643,14 @@
       "title": "Ready to take control of your finances?",
       "subtitle": "Join the users already managing their budget, Mobile Money accounts and savings from a single app.",
       "button": "Create my free account"
+    },
+    "preview": {
+      "total": "Total balance",
+      "cash": "Cash",
+      "today": "Today",
+      "taxi": "Taxi",
+      "market": "Mokolo market",
+      "salary": "November salary"
     }
   },
   "analyse": {
@@ -727,7 +735,7 @@
     "jarvis_section_title": "Discuss it with JARVIS"
   },
   "jarvis": {
-    "welcome_message": "Hello. I'm JARVIS, your AI financial assistant. Ask me a question about your finances, by text or by voice.",
+    "welcome_message": "Hello. I'm JARVIS, your financial assistant. Ask me a question about your finances, by text or by voice.",
     "conversation_not_found": "Conversation not found.",
     "unavailable": "JARVIS is temporarily unavailable.",
     "mic_error": "Unable to access the microphone. Check your browser permissions.",
@@ -950,7 +958,7 @@
       "feature_essentiel_2": "Savings goals",
       "feature_essentiel_3": "Recurring transactions",
       "feature_premium_1": "All Standard features",
-      "feature_premium_2": "JARVIS AI financial assistant",
+      "feature_premium_2": "JARVIS financial assistant",
       "feature_premium_3": "Advanced spending analysis",
       "feature_premium_4": "Advanced PDF reports",
       "error_load_plans": "Unable to load plans.",

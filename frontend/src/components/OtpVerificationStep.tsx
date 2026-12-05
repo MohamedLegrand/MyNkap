@@ -144,11 +144,11 @@ export const OtpVerificationStep: React.FC<OtpVerificationStepProps> = ({
           <ShieldCheck className="h-7 w-7 text-primary" />
         </div>
         <div>
-          <h2 className="text-xl font-bold tracking-tight text-foreground">{t('otp.title')}</h2>
+          <h2 className="text-xl font-semibold tracking-tight text-foreground">{t('otp.title')}</h2>
           <p className="text-xs text-muted-foreground mt-1 max-w-sm mx-auto leading-relaxed">
             {t('otp.subtitle')}
           </p>
-          <span className="inline-block mt-1 text-xs font-black text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+          <span className="inline-block mt-1 text-xs font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
             {email}
           </span>
         </div>
@@ -168,7 +168,7 @@ export const OtpVerificationStep: React.FC<OtpVerificationStepProps> = ({
               onChange={(e) => handleChange(idx, e.target.value)}
               onKeyDown={(e) => handleKeyDown(idx, e)}
               onPaste={idx === 0 ? handlePaste : undefined}
-              className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl font-black rounded-xl border bg-background text-foreground shadow-xs transition focus:outline-hidden focus:ring-2 ${
+              className={`w-11 h-13 sm:w-12 sm:h-14 text-center text-xl font-semibold rounded-xl border bg-background text-foreground shadow-xs transition focus:outline-hidden focus:ring-2 ${
                 digit
                   ? 'border-primary ring-1 ring-primary/50 bg-primary/5'
                   : 'border-border focus:ring-secondary'
@@ -197,7 +197,7 @@ export const OtpVerificationStep: React.FC<OtpVerificationStepProps> = ({
         <button
           type="submit"
           disabled={!isComplete || isSubmitting}
-          className="w-full bg-primary hover:bg-primary/95 disabled:opacity-50 disabled:cursor-not-allowed text-primary-foreground font-bold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2"
+          className="w-full bg-primary hover:bg-primary/95 disabled:opacity-50 disabled:cursor-not-allowed text-primary-foreground font-semibold py-3.5 rounded-xl transition shadow-md flex items-center justify-center gap-2"
         >
           {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
           <span>{isSubmitting ? t('otp.verifying') : t('otp.submit')}</span>
@@ -216,7 +216,7 @@ export const OtpVerificationStep: React.FC<OtpVerificationStepProps> = ({
             type="button"
             onClick={handleResendCode}
             disabled={isResending}
-            className="text-xs font-bold text-secondary hover:underline flex items-center gap-1.5"
+            className="text-xs font-semibold text-secondary hover:underline flex items-center gap-1.5"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isResending ? 'animate-spin' : ''}`} />
             <span>{isResending ? t('otp.sending') : t('otp.resend')}</span>

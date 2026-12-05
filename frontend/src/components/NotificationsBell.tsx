@@ -74,7 +74,7 @@ export const NotificationsBell: React.FC<NotificationsBellProps> = ({ basePath }
       >
         <Bell className="h-4 w-4 text-muted-foreground" />
         {nonLues > 0 && (
-          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-primary-foreground text-[9px] font-bold flex items-center justify-center">
+          <span className="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-primary text-primary-foreground text-[11px] font-semibold flex items-center justify-center">
             {nonLues > 9 ? '9+' : nonLues}
           </span>
         )}
@@ -83,7 +83,7 @@ export const NotificationsBell: React.FC<NotificationsBellProps> = ({ basePath }
       {isOpen && (
         <div className="absolute right-0 top-full mt-2 w-72 max-w-[90vw] bg-card border border-border rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
           <div className="p-3.5 border-b border-border flex items-center justify-between bg-muted/40">
-            <h3 className="text-sm font-bold text-foreground">{t('notifications.title')}</h3>
+            <h3 className="text-sm font-semibold text-foreground">{t('notifications.title')}</h3>
             <button
               onClick={() => { setPanelCible(null); setIsOpen(false); }}
               title={t('notifications.manage')}
@@ -114,8 +114,8 @@ export const NotificationsBell: React.FC<NotificationsBellProps> = ({ basePath }
                   <span
                     className={`h-2 w-2 rounded-full shrink-0 ${notification.est_lue ? 'bg-transparent' : 'bg-primary'}`}
                   />
-                  <span className="flex-1 min-w-0 text-xs font-bold text-foreground truncate">{notification.titre}</span>
-                  <span className="text-[10px] text-muted-foreground/70 shrink-0">
+                  <span className="flex-1 min-w-0 text-xs font-semibold text-foreground truncate">{notification.titre}</span>
+                  <span className="text-[11px] text-muted-foreground/70 shrink-0">
                     {formatDateRelative(notification.date_creation)}
                   </span>
                 </button>
@@ -126,7 +126,7 @@ export const NotificationsBell: React.FC<NotificationsBellProps> = ({ basePath }
           {notifications.length > 0 && (
             <button
               onClick={() => { setPanelCible(null); setIsOpen(false); }}
-              className="w-full py-2.5 text-xs font-bold text-primary hover:bg-primary/5 transition-colors border-t border-border"
+              className="w-full py-2.5 text-xs font-semibold text-primary hover:bg-primary/5 transition-colors border-t border-border"
             >
               {t('notifications.manage')}
             </button>

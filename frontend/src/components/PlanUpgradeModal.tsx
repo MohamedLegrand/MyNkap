@@ -270,7 +270,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-lg rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-bold tracking-tight flex items-center gap-2">
+          <h3 className="text-lg font-semibold tracking-tight flex items-center gap-2">
             <Crown className="h-5 w-5 text-primary" />
             <span>{t('modals.plan_upgrade.title')}</span>
           </h3>
@@ -313,12 +313,12 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                       } ${planActuel === p.nom ? 'opacity-50 cursor-not-allowed' : ''}`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-sm font-black text-foreground">{LABEL_PLAN_KEY[p.nom] ? t(LABEL_PLAN_KEY[p.nom]) : p.nom}</span>
+                        <span className="text-sm font-semibold text-foreground">{LABEL_PLAN_KEY[p.nom] ? t(LABEL_PLAN_KEY[p.nom]) : p.nom}</span>
                         {planActuel === p.nom && (
-                          <span className="text-[10px] font-bold uppercase text-muted-foreground">{t('modals.plan_upgrade.current')}</span>
+                          <span className="text-[11px] font-semibold text-muted-foreground">{t('modals.plan_upgrade.current')}</span>
                         )}
                       </div>
-                      <p className="text-xl font-black text-primary tabular-nums">
+                      <p className="text-xl font-semibold text-primary tabular-nums">
                         {p.prix_mensuel.toLocaleString('fr-FR')} <span className="text-xs text-muted-foreground font-semibold">XAF/{t('modals.plan_upgrade.month_short')}</span>
                       </p>
                       <ul className="space-y-1">
@@ -340,7 +340,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                     <button
                       type="button"
                       onClick={() => setCycle('MENSUEL')}
-                      className={`py-2.5 rounded-lg text-xs font-bold transition ${
+                      className={`py-2.5 rounded-lg text-xs font-semibold transition ${
                         cycle === 'MENSUEL' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
@@ -349,7 +349,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                     <button
                       type="button"
                       onClick={() => setCycle('ANNUEL')}
-                      className={`py-2.5 rounded-lg text-xs font-bold transition ${
+                      className={`py-2.5 rounded-lg text-xs font-semibold transition ${
                         cycle === 'ANNUEL' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
@@ -362,7 +362,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                   type="button"
                   onClick={handleContinuer}
                   disabled={planActuel === planChoisi}
-                  className="w-full py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 transition disabled:opacity-50"
+                  className="w-full py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 transition disabled:opacity-50"
                 >
                   {t('modals.plan_upgrade.continue', { montant: montant.toLocaleString('fr-FR'), periode: cycle === 'MENSUEL' ? t('modals.plan_upgrade.month_short') : t('modals.plan_upgrade.year_short') })}
                 </button>
@@ -376,7 +376,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                           type="button"
                           onClick={handleAnnulerRenouvellement}
                           disabled={isSubmittingGestion}
-                          className="flex-1 py-2.5 px-3 rounded-xl border border-border text-xs font-bold text-foreground hover:bg-muted transition-colors disabled:opacity-50"
+                          className="flex-1 py-2.5 px-3 rounded-xl border border-border text-xs font-semibold text-foreground hover:bg-muted transition-colors disabled:opacity-50"
                         >
                           {t('modals.plan_upgrade.dont_renew')}{abonnement.date_fin && ` (${t('modals.plan_upgrade.access_until', { date: new Date(abonnement.date_fin).toLocaleDateString('fr-FR') })})`}
                         </button>
@@ -385,7 +385,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                         type="button"
                         onClick={handleRevenirGratuit}
                         disabled={isSubmittingGestion}
-                        className="flex-1 py-2.5 px-3 rounded-xl border border-destructive/30 text-xs font-bold text-destructive hover:bg-destructive/10 transition-colors disabled:opacity-50"
+                        className="flex-1 py-2.5 px-3 rounded-xl border border-destructive/30 text-xs font-semibold text-destructive hover:bg-destructive/10 transition-colors disabled:opacity-50"
                       >
                         {t('modals.plan_upgrade.back_to_free')}
                       </button>
@@ -412,7 +412,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                   <button
                     type="button"
                     onClick={() => setMethode('MOBILE_MONEY')}
-                    className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                    className={`py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
                       methode === 'MOBILE_MONEY' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -422,7 +422,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                   <button
                     type="button"
                     onClick={() => setMethode('CARTE')}
-                    className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                    className={`py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
                       methode === 'CARTE' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -461,7 +461,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                       key={op}
                       type="button"
                       onClick={() => setOperator(op)}
-                      className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                      className={`py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
                         operator === op ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
@@ -480,7 +480,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                   <span>{t('modals.plan_upgrade.phone_label')}</span>
                 </label>
                 <div className="flex items-stretch gap-2">
-                  <span className="shrink-0 inline-flex items-center px-3 rounded-xl border border-border bg-muted text-sm font-bold text-muted-foreground">
+                  <span className="shrink-0 inline-flex items-center px-3 rounded-xl border border-border bg-muted text-sm font-semibold text-muted-foreground">
                     +{indicatif || '...'}
                   </span>
                   <input
@@ -507,7 +507,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{methode === 'CARTE' ? t('modals.payment_method.card_submit') : t('modals.plan_upgrade.pay_now')}</span>
@@ -519,7 +519,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
           {etape === 'attente' && (
             <div className="text-center space-y-3 py-6">
               <Loader2 className="h-10 w-10 mx-auto animate-spin text-primary" />
-              <p className="text-sm font-bold text-foreground">{t('modals.plan_upgrade.waiting_title')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('modals.plan_upgrade.waiting_title')}</p>
               <p className="text-xs text-muted-foreground max-w-sm mx-auto">
                 {t('modals.plan_upgrade.waiting_desc', {
                   montant: (paiement?.montant ?? montantLocal).toLocaleString('fr-FR'),
@@ -537,14 +537,14 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
           {etape === 'succes' && (
             <div className="text-center space-y-3 py-6">
               <CheckCircle2 className="h-10 w-10 mx-auto text-forest-500" />
-              <p className="text-sm font-bold text-foreground">{t('modals.plan_upgrade.payment_confirmed')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('modals.plan_upgrade.payment_confirmed')}</p>
               <p className="text-xs text-muted-foreground">
                 {t('modals.plan_upgrade.plan_now_active', { plan: LABEL_PLAN_KEY[planChoisi] ? t(LABEL_PLAN_KEY[planChoisi]) : planChoisi })}
               </p>
               <button
                 type="button"
                 onClick={handleClose}
-                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95"
+                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95"
               >
                 {t('modals.plan_upgrade.finish')}
               </button>
@@ -554,12 +554,12 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
           {etape === 'echec' && (
             <div className="text-center space-y-3 py-6">
               <AlertTriangle className="h-10 w-10 mx-auto text-destructive" />
-              <p className="text-sm font-bold text-foreground">{t('modals.plan_upgrade.payment_rejected')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('modals.plan_upgrade.payment_rejected')}</p>
               <p className="text-xs text-muted-foreground">{t('modals.plan_upgrade.no_amount_charged')}</p>
               <button
                 type="button"
                 onClick={() => setEtape('paiement')}
-                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95"
+                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95"
               >
                 {t('modals.plan_upgrade.retry')}
               </button>

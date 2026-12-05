@@ -148,9 +148,9 @@ const ScoreFinancier: React.FC<{ score: number | null }> = ({ score }) => {
         <Gauge className="h-6 w-6" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('analyse.score_title')}</p>
-        <p className={`text-3xl font-black tabular-nums ${score !== null ? scoreCouleur(score) : 'text-muted-foreground'}`}>
-          {score !== null ? score.toFixed(1) : '—'} <span className="text-sm font-bold text-muted-foreground">/ 100</span>
+        <p className="text-xs font-semibold text-muted-foreground">{t('analyse.score_title')}</p>
+        <p className={`text-3xl font-semibold tabular-nums ${score !== null ? scoreCouleur(score) : 'text-muted-foreground'}`}>
+          {score !== null ? score.toFixed(1) : '—'} <span className="text-sm font-semibold text-muted-foreground">/ 100</span>
         </p>
       </div>
       {score !== null && (
@@ -169,7 +169,7 @@ const ScoreFinancier: React.FC<{ score: number | null }> = ({ score }) => {
 
 const CarteGraphique: React.FC<{ titre: string; children: React.ReactNode }> = ({ titre, children }) => (
   <div className="bg-card rounded-2xl border border-border p-5 shadow-xs">
-    <h4 className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-3">{titre}</h4>
+    <h4 className="text-xs font-semibold text-muted-foreground mb-3">{titre}</h4>
     {children}
   </div>
 );
@@ -241,10 +241,10 @@ const RenduHabitudes: React.FC<{ resultats: Record<string, unknown> }> = ({ resu
             {/* Total au centre du donut — convention des tableaux de bord
                 exécutifs : le chiffre qui compte le plus se lit sans survoler
                 aucune part. */}
-            <text x="50%" y="48%" textAnchor="middle" dominantBaseline="middle" className="fill-foreground font-black" style={{ fontSize: 18 }}>
+            <text x="50%" y="48%" textAnchor="middle" dominantBaseline="middle" className="fill-foreground font-semibold" style={{ fontSize: 18 }}>
               {formatMontant(totalDepenses ?? '0')}
             </text>
-            <text x="50%" y="60%" textAnchor="middle" dominantBaseline="middle" className="fill-muted-foreground font-bold uppercase" style={{ fontSize: 9.5, letterSpacing: '0.04em' }}>
+            <text x="50%" y="60%" textAnchor="middle" dominantBaseline="middle" className="fill-muted-foreground font-semibold" style={{ fontSize: 9.5, letterSpacing: '0.04em' }}>
               {t('analyse.total_spent')}
             </text>
             <Tooltip formatter={(value: unknown) => `${Number(value)}%`} {...STYLE_TOOLTIP} />
@@ -328,16 +328,16 @@ const RenduTendances: React.FC<{ resultats: Record<string, unknown> }> = ({ resu
         {tendances.map((tendance) => (
           <div key={tendance.categorie} className="py-3.5 flex items-center justify-between gap-3">
             <div>
-              <h4 className="text-sm font-bold text-foreground">{tendance.categorie}</h4>
+              <h4 className="text-sm font-semibold text-foreground">{tendance.categorie}</h4>
               <p className="text-xs text-muted-foreground">
                 {formatMontant(tendance.montant_periode)} — {t('analyse.avg_3month', { montant: formatMontant(tendance.moyenne_glissante_3_mois) })}
               </p>
             </div>
             {tendance.variation_pourcentage === null ? (
-              <span className="text-[11px] font-bold text-muted-foreground px-2 py-1 rounded-full bg-muted">{t('analyse.new_badge')}</span>
+              <span className="text-[11px] font-semibold text-muted-foreground px-2 py-1 rounded-full bg-muted">{t('analyse.new_badge')}</span>
             ) : (
               <span
-                className={`text-xs font-bold flex items-center gap-1 px-2 py-1 rounded-full ${
+                className={`text-xs font-semibold flex items-center gap-1 px-2 py-1 rounded-full ${
                   tendance.variation_pourcentage > 0
                     ? 'text-destructive bg-destructive/10'
                     : tendance.variation_pourcentage < 0
@@ -371,11 +371,11 @@ const CarteComparaison: React.FC<{ titre: string; actuelle: number; precedente: 
   const bon = inverse ? hausse : !hausse;
   return (
     <div className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-2">
-      <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{titre}</p>
-      <p className="text-xl font-black text-foreground tabular-nums">{formatMontant(actuelle)}</p>
+      <p className="text-xs font-semibold text-muted-foreground">{titre}</p>
+      <p className="text-xl font-semibold text-foreground tabular-nums">{formatMontant(actuelle)}</p>
       <p className="text-xs text-muted-foreground">{t('analyse.previous_period', { montant: formatMontant(precedente) })}</p>
       {!stable && (
-        <span className={`inline-flex items-center gap-1 text-xs font-bold ${bon ? 'text-forest-600 dark:text-forest-400' : 'text-destructive'}`}>
+        <span className={`inline-flex items-center gap-1 text-xs font-semibold ${bon ? 'text-forest-600 dark:text-forest-400' : 'text-destructive'}`}>
           {hausse ? <ArrowUpRight className="h-3.5 w-3.5" /> : <ArrowDownRight className="h-3.5 w-3.5" />}
           <span>{precedente > 0 ? `${Math.abs(Math.round(((actuelle - precedente) / precedente) * 100))}%` : '—'}</span>
         </span>
@@ -471,7 +471,7 @@ const RenduComparaison: React.FC<{ resultats: Record<string, unknown> }> = ({ re
 
 const StatComportement: React.FC<{ label: string; valeur: number; alerte?: boolean; sousTexte?: string }> = ({ label, valeur, alerte, sousTexte }) => (
   <div className="bg-card rounded-2xl border border-border p-5 shadow-xs text-center space-y-1.5">
-    <p className={`text-2xl font-black tabular-nums ${alerte && valeur > 0 ? 'text-destructive' : 'text-foreground'}`}>{valeur}</p>
+    <p className={`text-2xl font-semibold tabular-nums ${alerte && valeur > 0 ? 'text-destructive' : 'text-foreground'}`}>{valeur}</p>
     <p className="text-xs font-semibold text-muted-foreground">{label}</p>
     {sousTexte && valeur > 0 && <p className="text-[11px] text-destructive font-semibold">{sousTexte}</p>}
   </div>
@@ -891,8 +891,8 @@ const RenduPrediction: React.FC<RenduPredictionProps> = ({ prediction, historiqu
       <div className="bg-card rounded-2xl border border-border p-6 shadow-xs space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-1">{t('analyse.estimated_amount')}</p>
-            <p className="text-3xl font-black text-primary tabular-nums">
+            <p className="text-xs font-semibold text-muted-foreground mb-1">{t('analyse.estimated_amount')}</p>
+            <p className="text-3xl font-semibold text-primary tabular-nums">
               {prediction.montant_predit !== null ? formatMontant(prediction.montant_predit) : '—'}
             </p>
           </div>
@@ -904,7 +904,7 @@ const RenduPrediction: React.FC<RenduPredictionProps> = ({ prediction, historiqu
                   style={{ width: `${Math.round(prediction.niveau_confiance * 100)}%`, background: niveauConfianceCouleur(prediction.niveau_confiance) }}
                 />
               </div>
-              <span className="text-xs font-bold text-muted-foreground whitespace-nowrap">
+              <span className="text-xs font-semibold text-muted-foreground whitespace-nowrap">
                 {t('analyse.confidence', { percent: Math.round(prediction.niveau_confiance * 100) })}
               </span>
             </div>
@@ -1012,7 +1012,7 @@ export const AnalyseSection: React.FC = () => {
       <div className="inline-flex rounded-xl bg-muted p-1 gap-1">
         <button
           onClick={() => setMode('analyse')}
-          className={`text-xs font-bold px-4 py-2 rounded-lg transition-colors ${
+          className={`text-xs font-semibold px-4 py-2 rounded-lg transition-colors ${
             mode === 'analyse' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'
           }`}
         >
@@ -1020,7 +1020,7 @@ export const AnalyseSection: React.FC = () => {
         </button>
         <button
           onClick={() => setMode('prediction')}
-          className={`text-xs font-bold px-4 py-2 rounded-lg transition-colors ${
+          className={`text-xs font-semibold px-4 py-2 rounded-lg transition-colors ${
             mode === 'prediction' ? 'bg-card text-primary shadow-xs' : 'text-muted-foreground hover:text-foreground'
           }`}
         >
@@ -1034,7 +1034,7 @@ export const AnalyseSection: React.FC = () => {
               <button
                 key={item.valeur}
                 onClick={() => setTypeAnalyse(item.valeur)}
-                className={`flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl border transition-colors ${
+                className={`flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border transition-colors ${
                   typeAnalyse === item.valeur
                     ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                     : 'bg-card text-muted-foreground border-border hover:text-foreground'
@@ -1048,7 +1048,7 @@ export const AnalyseSection: React.FC = () => {
               <button
                 key={item.valeur}
                 onClick={() => setTypePrediction(item.valeur)}
-                className={`flex items-center gap-1.5 text-xs font-bold px-3.5 py-2 rounded-xl border transition-colors ${
+                className={`flex items-center gap-1.5 text-xs font-semibold px-3.5 py-2 rounded-xl border transition-colors ${
                   typePrediction === item.valeur
                     ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                     : 'bg-card text-muted-foreground border-border hover:text-foreground'
@@ -1073,7 +1073,7 @@ export const AnalyseSection: React.FC = () => {
       ) : error ? (
         <div className="p-4 rounded-xl bg-destructive/10 border border-destructive/20 text-destructive text-sm flex items-center justify-between">
           <span>{error}</span>
-          <button onClick={charger} className="font-bold underline shrink-0 ml-3">{t('common.retry')}</button>
+          <button onClick={charger} className="font-semibold underline shrink-0 ml-3">{t('common.retry')}</button>
         </div>
       ) : mode === 'analyse' ? (
         analyse && RenduActif && (
@@ -1102,7 +1102,7 @@ export const AnalyseSection: React.FC = () => {
           historique détaillé des transactions + résultats d'analyse
           injectés côté backend uniquement pour cette instance. */}
       <div className="space-y-3 pt-2">
-        <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-sm font-semibold text-foreground flex items-center gap-2">
           <Bot className="h-4 w-4 text-secondary" />
           <span>{t('analyse.jarvis_section_title')}</span>
         </h3>

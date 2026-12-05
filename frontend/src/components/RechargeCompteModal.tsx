@@ -170,7 +170,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-lg rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-bold tracking-tight flex items-center gap-2">
+          <h3 className="text-lg font-semibold tracking-tight flex items-center gap-2">
             <Wallet className="h-5 w-5 text-primary" />
             <span>{t('modals.recharge.title')}</span>
           </h3>
@@ -207,7 +207,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
                   <button
                     type="button"
                     onClick={() => setMethode('MOBILE_MONEY')}
-                    className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                    className={`py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
                       methode === 'MOBILE_MONEY' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -217,7 +217,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
                   <button
                     type="button"
                     onClick={() => setMethode('CARTE')}
-                    className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                    className={`py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
                       methode === 'CARTE' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -269,7 +269,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
                       key={op}
                       type="button"
                       onClick={() => setOperator(op)}
-                      className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
+                      className={`py-2.5 rounded-lg text-xs font-semibold transition flex items-center justify-center gap-1.5 ${
                         operator === op ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
@@ -288,7 +288,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
                   <span>{t('modals.plan_upgrade.phone_label')}</span>
                 </label>
                 <div className="flex items-stretch gap-2">
-                  <span className="shrink-0 inline-flex items-center px-3 rounded-xl border border-border bg-muted text-sm font-bold text-muted-foreground">
+                  <span className="shrink-0 inline-flex items-center px-3 rounded-xl border border-border bg-muted text-sm font-semibold text-muted-foreground">
                     +{indicatif || '...'}
                   </span>
                   <input
@@ -311,7 +311,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{methode === 'CARTE' ? t('modals.payment_method.card_submit') : t('modals.recharge.submit')}</span>
@@ -323,7 +323,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
           {etape === 'attente' && (
             <div className="text-center space-y-3 py-6">
               <Loader2 className="h-10 w-10 mx-auto animate-spin text-primary" />
-              <p className="text-sm font-bold text-foreground">{t('modals.recharge.waiting_title')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('modals.recharge.waiting_title')}</p>
               <p className="text-xs text-muted-foreground max-w-sm mx-auto">
                 {t('modals.recharge.waiting_desc', {
                   montant: (recharge?.montant ?? Number(montant)).toLocaleString('fr-FR'),
@@ -341,12 +341,12 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
           {etape === 'succes' && (
             <div className="text-center space-y-3 py-6">
               <CheckCircle2 className="h-10 w-10 mx-auto text-forest-500" />
-              <p className="text-sm font-bold text-foreground">{t('modals.recharge.confirmed')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('modals.recharge.confirmed')}</p>
               <p className="text-xs text-muted-foreground">{t('modals.recharge.confirmed_desc', { compte: compte.nom })}</p>
               <button
                 type="button"
                 onClick={handleClose}
-                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95"
+                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95"
               >
                 {t('modals.plan_upgrade.finish')}
               </button>
@@ -356,12 +356,12 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
           {etape === 'echec' && (
             <div className="text-center space-y-3 py-6">
               <AlertTriangle className="h-10 w-10 mx-auto text-destructive" />
-              <p className="text-sm font-bold text-foreground">{t('modals.recharge.rejected')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('modals.recharge.rejected')}</p>
               <p className="text-xs text-muted-foreground">{t('modals.plan_upgrade.no_amount_charged')}</p>
               <button
                 type="button"
                 onClick={() => setEtape('formulaire')}
-                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95"
+                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95"
               >
                 {t('modals.plan_upgrade.retry')}
               </button>

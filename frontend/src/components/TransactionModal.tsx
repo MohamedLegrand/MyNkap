@@ -230,7 +230,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({ isOpen, onCl
       <div className="bg-card w-full max-w-md rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] flex flex-col">
         {/* Header Modal */}
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40 shrink-0">
-          <h3 className="text-lg font-bold tracking-tight">{t('modals.transaction.title')}</h3>
+          <h3 className="text-lg font-semibold tracking-tight">{t('modals.transaction.title')}</h3>
           <button
             onClick={onClose}
             className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
@@ -299,7 +299,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({ isOpen, onCl
               <button
                 type="submit"
                 disabled={isCreatingCompte}
-                className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isCreatingCompte && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{t('modals.compte.title_create')}</span>
@@ -313,7 +313,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({ isOpen, onCl
               <button
                 type="button"
                 onClick={() => setType('DEPENSE')}
-                className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-bold transition ${
+                className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-semibold transition ${
                   type === 'DEPENSE'
                     ? 'bg-destructive text-destructive-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -325,7 +325,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({ isOpen, onCl
               <button
                 type="button"
                 onClick={() => setType('REVENU')}
-                className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-bold transition ${
+                className={`flex items-center justify-center gap-2 py-2.5 rounded-lg text-xs font-semibold transition ${
                   type === 'REVENU'
                     ? 'bg-primary text-primary-foreground shadow-xs'
                     : 'text-muted-foreground hover:text-foreground'
@@ -348,9 +348,9 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({ isOpen, onCl
                   placeholder="ex: 15000"
                   value={montant}
                   onChange={(e) => setMontant(e.target.value)}
-                  className="w-full bg-background border border-border rounded-xl px-4 py-3 text-lg font-bold focus:outline-hidden focus:ring-2 focus:ring-primary pr-16"
+                  className="w-full bg-background border border-border rounded-xl px-4 py-3 text-lg font-semibold focus:outline-hidden focus:ring-2 focus:ring-primary pr-16"
                 />
-                <span className="absolute right-4 top-3.5 text-xs font-black text-muted-foreground uppercase">XAF</span>
+                <span className="absolute right-4 top-3.5 text-xs font-semibold text-muted-foreground">XAF</span>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {MONTANTS_RAPIDES.map((m) => (
@@ -358,7 +358,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({ isOpen, onCl
                     key={m}
                     type="button"
                     onClick={() => setMontant(String(m))}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                       montant === String(m)
                         ? 'bg-primary text-primary-foreground border-primary'
                         : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'
@@ -477,7 +477,7 @@ export const TransactionModal: React.FC<TransactionModalProps> = ({ isOpen, onCl
               <button
                 type="submit"
                 disabled={isSubmitting || !idCategorie}
-                className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 transition flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 transition flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{isSubmitting ? t('modals.transaction.saving') : t('transactions.make')}</span>

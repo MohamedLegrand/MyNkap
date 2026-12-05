@@ -115,7 +115,7 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-lg rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 flex flex-col max-h-[85vh]">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40 shrink-0">
-          <h3 className="text-lg font-bold tracking-tight flex items-center gap-2">
+          <h3 className="text-lg font-semibold tracking-tight flex items-center gap-2">
             <Bell className="h-5 w-5 text-primary" />
             <span>{t('notifications.title')}</span>
           </h3>
@@ -173,8 +173,8 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
                     />
                     <div className="flex-1 min-w-0 space-y-1">
                       <div className="flex items-center justify-between gap-2">
-                        <p className="text-sm font-bold text-foreground">{notification.titre}</p>
-                        <span className="text-[10px] text-muted-foreground/70 shrink-0">
+                        <p className="text-sm font-semibold text-foreground">{notification.titre}</p>
+                        <span className="text-[11px] text-muted-foreground/70 shrink-0">
                           {formatDateRelative(notification.date_creation)}
                         </span>
                       </div>
@@ -191,7 +191,7 @@ export const NotificationsPanel: React.FC<NotificationsPanelProps> = ({
                             onClose();
                             navigate(cheminWebPourLien(notification.lien!));
                           }}
-                          className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-primary hover:underline"
+                          className="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
                         >
                           {t('notifications.open')}
                           <ArrowRight className="h-3 w-3" />

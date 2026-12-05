@@ -327,9 +327,9 @@ export const JarvisWidget: React.FC<JarvisWidgetProps> = ({ typeAnalyse, typeAna
             <Bot className="h-5 w-5" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-foreground flex items-center gap-1.5">
+            <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
               <span>JARVIS IA</span>
-              <span className="text-[10px] bg-secondary/20 text-secondary px-1.5 py-0.2 rounded font-black uppercase">{t('jarvis.active')}</span>
+              <span className="text-[11px] bg-secondary/20 text-secondary px-1.5 py-0.2 rounded font-semibold">{t('jarvis.active')}</span>
             </h3>
             <p className="text-[11px] text-muted-foreground">
               {typeAnalyse ? t('jarvis.tagline_analyse', { label: typeAnalyseLabel ?? typeAnalyse }) : t('jarvis.tagline')}
@@ -356,7 +356,7 @@ export const JarvisWidget: React.FC<JarvisWidgetProps> = ({ typeAnalyse, typeAna
           {afficherHistorique && (
             <div className="absolute right-0 top-full mt-2 w-64 max-w-[80vw] bg-card border border-border rounded-2xl shadow-2xl z-50 overflow-hidden animate-in fade-in zoom-in-95 duration-150">
               <div className="p-3 border-b border-border bg-muted/40">
-                <h4 className="text-xs font-bold text-foreground">{t('jarvis.conversations')}</h4>
+                <h4 className="text-xs font-semibold text-foreground">{t('jarvis.conversations')}</h4>
               </div>
               <div className="max-h-64 overflow-y-auto divide-y divide-border">
                 {conversations.length === 0 ? (
@@ -371,8 +371,8 @@ export const JarvisWidget: React.FC<JarvisWidgetProps> = ({ typeAnalyse, typeAna
                       }`}
                     >
                       <div className="min-w-0">
-                        <p className="text-[11px] font-bold text-foreground truncate">{conv.titre || t('jarvis.new_conversation')}</p>
-                        <p className="text-[10px] text-muted-foreground">{formatDateRelative(conv.date_dernier_message)}</p>
+                        <p className="text-[11px] font-semibold text-foreground truncate">{conv.titre || t('jarvis.new_conversation')}</p>
+                        <p className="text-[11px] text-muted-foreground">{formatDateRelative(conv.date_dernier_message)}</p>
                       </div>
                       <span
                         role="button"
@@ -427,7 +427,7 @@ export const JarvisWidget: React.FC<JarvisWidgetProps> = ({ typeAnalyse, typeAna
                         type="button"
                         onClick={() => envoyerTexte(option)}
                         disabled={enCours}
-                        className="px-2.5 py-1.5 rounded-lg border border-secondary/40 bg-background/70 text-secondary text-[11px] font-bold hover:bg-secondary/10 disabled:opacity-60 transition-colors"
+                        className="px-2.5 py-1.5 rounded-lg border border-secondary/40 bg-background/70 text-secondary text-[11px] font-semibold hover:bg-secondary/10 disabled:opacity-60 transition-colors"
                       >
                         {option}
                       </button>
@@ -448,7 +448,7 @@ export const JarvisWidget: React.FC<JarvisWidgetProps> = ({ typeAnalyse, typeAna
                               type="button"
                               onClick={() => traiterAction(action.id_action, 'confirmer')}
                               disabled={actionsEnCours.has(action.id_action)}
-                              className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-secondary text-secondary-foreground text-[11px] font-bold hover:bg-secondary/90 disabled:opacity-60"
+                              className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-secondary text-secondary-foreground text-[11px] font-semibold hover:bg-secondary/90 disabled:opacity-60"
                             >
                               {actionsEnCours.has(action.id_action) ? (
                                 <Loader2 className="h-3 w-3 animate-spin" />
@@ -461,14 +461,14 @@ export const JarvisWidget: React.FC<JarvisWidgetProps> = ({ typeAnalyse, typeAna
                               type="button"
                               onClick={() => traiterAction(action.id_action, 'annuler')}
                               disabled={actionsEnCours.has(action.id_action)}
-                              className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-muted text-muted-foreground text-[11px] font-bold hover:bg-accent disabled:opacity-60"
+                              className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg bg-muted text-muted-foreground text-[11px] font-semibold hover:bg-accent disabled:opacity-60"
                             >
                               <Ban className="h-3 w-3" />
                               <span>{t('jarvis.action_cancel')}</span>
                             </button>
                           </div>
                         ) : (
-                          <p className={`text-[11px] font-bold flex items-center gap-1 ${action.statut === 'EXECUTE' ? 'text-forest-600 dark:text-forest-400' : 'text-muted-foreground'}`}>
+                          <p className={`text-[11px] font-semibold flex items-center gap-1 ${action.statut === 'EXECUTE' ? 'text-forest-600 dark:text-forest-400' : 'text-muted-foreground'}`}>
                             {action.statut === 'EXECUTE' ? <CheckCircle2 className="h-3 w-3" /> : <Ban className="h-3 w-3" />}
                             <span>{action.statut === 'EXECUTE' ? t('jarvis.action_executed') : t('jarvis.action_cancelled')}</span>
                           </p>
@@ -495,7 +495,7 @@ export const JarvisWidget: React.FC<JarvisWidgetProps> = ({ typeAnalyse, typeAna
                 key={index}
                 type="button"
                 onClick={() => envoyerTexte(suggestion)}
-                className="px-2.5 py-1.5 rounded-lg border border-secondary/40 bg-secondary/5 text-secondary text-[11px] font-bold hover:bg-secondary/10 transition-colors"
+                className="px-2.5 py-1.5 rounded-lg border border-secondary/40 bg-secondary/5 text-secondary text-[11px] font-semibold hover:bg-secondary/10 transition-colors"
               >
                 {suggestion}
               </button>

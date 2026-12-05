@@ -39,7 +39,7 @@ export const CreateAdminModal: React.FC<CreateAdminModalProps> = ({ isOpen, onCl
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-primary" />
-            <h3 className="text-base font-bold">{t('admin.modals.create_admin.title')}</h3>
+            <h3 className="text-base font-semibold">{t('admin.modals.create_admin.title')}</h3>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground">
             <X className="h-5 w-5" />
@@ -77,7 +77,7 @@ export const CreateAdminModal: React.FC<CreateAdminModalProps> = ({ isOpen, onCl
               <button
                 type="button"
                 onClick={() => setMotDePasse(genererMotDePasse())}
-                className="inline-flex items-center gap-1 text-[11px] font-bold text-primary hover:underline"
+                className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline"
               >
                 <Wand2 className="h-3 w-3" />
                 <span>{t('admin.modals.create_admin.generate_password')}</span>
@@ -113,7 +113,7 @@ export const CreateAdminModal: React.FC<CreateAdminModalProps> = ({ isOpen, onCl
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:bg-primary/90 flex items-center justify-center gap-2"
+              className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-md hover:bg-primary/90 flex items-center justify-center gap-2"
             >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>{t('admin.modals.create_admin.submit')}</span>
@@ -150,7 +150,7 @@ export const ResetClientPasswordModal: React.FC<ResetClientPasswordModalProps> =
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
           <div className="flex items-center gap-2">
             <Key className="h-5 w-5 text-primary" />
-            <h3 className="text-base font-bold">{t('admin.modals.reset_password.title')}</h3>
+            <h3 className="text-base font-semibold">{t('admin.modals.reset_password.title')}</h3>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground">
             <X className="h-5 w-5" />
@@ -171,7 +171,7 @@ export const ResetClientPasswordModal: React.FC<ResetClientPasswordModalProps> =
                 </button>
                 <button
                   onClick={onConfirm}
-                  className="flex-1 py-2.5 rounded-xl bg-destructive text-destructive-foreground text-xs font-bold shadow-md hover:bg-destructive/90"
+                  className="flex-1 py-2.5 rounded-xl bg-destructive text-destructive-foreground text-xs font-semibold shadow-md hover:bg-destructive/90"
                 >
                   {t('admin.modals.reset_password.generate')}
                 </button>
@@ -181,15 +181,15 @@ export const ResetClientPasswordModal: React.FC<ResetClientPasswordModalProps> =
             <div className="space-y-4">
               <div className="p-4 rounded-xl bg-forest-500/10 border border-forest-500/20 text-forest-600 dark:text-forest-400 space-y-2">
                 <CheckCircle2 className="h-8 w-8 mx-auto" />
-                <h4 className="text-sm font-bold">{t('admin.modals.reset_password.generated_title')}</h4>
-                <div className="bg-background px-4 py-2 rounded-lg border border-border font-mono text-base font-black text-foreground select-all">
+                <h4 className="text-sm font-semibold">{t('admin.modals.reset_password.generated_title')}</h4>
+                <div className="bg-background px-4 py-2 rounded-lg border border-border font-mono text-base font-semibold text-foreground select-all">
                   {tempPasswordResult}
                 </div>
               </div>
               <p className="text-[11px] text-muted-foreground">
                 {t('admin.modals.reset_password.transmit_hint')}
               </p>
-              <button onClick={onClose} className="w-full py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold">
+              <button onClick={onClose} className="w-full py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold">
                 {t('common.close')}
               </button>
             </div>
@@ -238,7 +238,7 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
           <div className="flex items-center gap-2">
             <Sliders className="h-5 w-5 text-primary" />
-            <h3 className="text-base font-bold">{t('admin.modals.edit_config.title')}</h3>
+            <h3 className="text-base font-semibold">{t('admin.modals.edit_config.title')}</h3>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground">
             <X className="h-5 w-5" />
@@ -248,7 +248,7 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
         <form onSubmit={(e) => { e.preventDefault(); onSubmit(valeur); onClose(); }} className="p-6 space-y-4">
           <div className="space-y-1">
             <span className="text-xs font-semibold text-muted-foreground">{t('admin.modals.edit_config.system_key_label')}</span>
-            <div className="bg-muted px-3 py-2 rounded-xl text-xs font-mono font-bold text-foreground">
+            <div className="bg-muted px-3 py-2 rounded-xl text-xs font-mono font-semibold text-foreground">
               {configKey} ({typeDonnee})
             </div>
           </div>
@@ -268,7 +268,7 @@ export const EditConfigModal: React.FC<EditConfigModalProps> = ({
             <button type="button" onClick={onClose} className="flex-1 py-2.5 rounded-xl border border-border text-xs font-semibold hover:bg-muted">
               {t('common.cancel')}
             </button>
-            <button type="submit" className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:bg-primary/90">
+            <button type="submit" className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-md hover:bg-primary/90">
               {t('admin.modals.edit_config.submit')}
             </button>
           </div>
@@ -307,7 +307,7 @@ export const ViewAuditDetailModal: React.FC<ViewAuditDetailModalProps> = ({ isOp
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40 shrink-0">
           <div className="flex items-center gap-2">
             <FileCode className="h-5 w-5 text-primary" />
-            <h3 className="text-base font-bold">{t('admin.modals.audit_detail.title', { id: auditItem.id_log })}</h3>
+            <h3 className="text-base font-semibold">{t('admin.modals.audit_detail.title', { id: auditItem.id_log })}</h3>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground">
             <X className="h-5 w-5" />
@@ -322,7 +322,7 @@ export const ViewAuditDetailModal: React.FC<ViewAuditDetailModalProps> = ({ isOp
             </div>
             <div>
               <span className="text-muted-foreground font-semibold">{t('admin.modals.audit_detail.action_label')}</span>{' '}
-              <span className="bg-primary/10 text-primary font-bold px-2 py-0.5 rounded">{auditItem.action}</span>
+              <span className="bg-primary/10 text-primary font-semibold px-2 py-0.5 rounded">{auditItem.action}</span>
             </div>
             <div>
               <span className="text-muted-foreground font-semibold">{t('admin.modals.audit_detail.resource_label')}</span>{' '}
@@ -336,7 +336,7 @@ export const ViewAuditDetailModal: React.FC<ViewAuditDetailModalProps> = ({ isOp
 
           {/* JSON Donnees Avant */}
           <div className="space-y-1">
-            <span className="font-bold text-muted-foreground uppercase text-[10px]">{t('admin.modals.audit_detail.data_before')}</span>
+            <span className="font-semibold text-muted-foreground text-[11px]">{t('admin.modals.audit_detail.data_before')}</span>
             <pre className="bg-slate-950 text-slate-200 p-3 rounded-xl overflow-x-auto text-[11px] font-mono border border-slate-800">
               {auditItem.donnees_avant ? JSON.stringify(auditItem.donnees_avant, null, 2) : 'null'}
             </pre>
@@ -344,7 +344,7 @@ export const ViewAuditDetailModal: React.FC<ViewAuditDetailModalProps> = ({ isOp
 
           {/* JSON Donnees Apres */}
           <div className="space-y-1">
-            <span className="font-bold text-muted-foreground uppercase text-[10px]">{t('admin.modals.audit_detail.data_after')}</span>
+            <span className="font-semibold text-muted-foreground text-[11px]">{t('admin.modals.audit_detail.data_after')}</span>
             <pre className="bg-slate-950 text-forest-400 p-3 rounded-xl overflow-x-auto text-[11px] font-mono border border-slate-800">
               {auditItem.donnees_apres ? JSON.stringify(auditItem.donnees_apres, null, 2) : 'null'}
             </pre>
@@ -453,7 +453,7 @@ export const ClientDetailModal: React.FC<ClientDetailModalProps> = ({ isOpen, id
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40 shrink-0">
           <div className="flex items-center gap-2">
             <UserCog className="h-5 w-5 text-primary" />
-            <h3 className="text-base font-bold">{t('admin.modals.client_detail.title')}</h3>
+            <h3 className="text-base font-semibold">{t('admin.modals.client_detail.title')}</h3>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground">
             <X className="h-5 w-5" />
@@ -468,7 +468,7 @@ export const ClientDetailModal: React.FC<ClientDetailModalProps> = ({ isOpen, id
           ) : (
             <>
               <div className="p-4 rounded-xl bg-muted/30 border border-border space-y-1 text-xs">
-                <p className="font-bold text-foreground text-sm">{detail.first_name} {detail.last_name}</p>
+                <p className="font-semibold text-foreground text-sm">{detail.first_name} {detail.last_name}</p>
                 <p className="text-muted-foreground">{detail.email} • {detail.phone}</p>
                 <p className="text-muted-foreground">{t('admin.modals.client_detail.client_since', { date: new Date(detail.date_creation).toLocaleDateString('fr-FR') })}</p>
               </div>
@@ -480,7 +480,7 @@ export const ClientDetailModal: React.FC<ClientDetailModalProps> = ({ isOpen, id
                   ) : (
                     <ShieldOff className="h-4 w-4 text-destructive" />
                   )}
-                  <span className={`text-xs font-bold ${detail.est_actif ? 'text-forest-600 dark:text-forest-400' : 'text-destructive'}`}>
+                  <span className={`text-xs font-semibold ${detail.est_actif ? 'text-forest-600 dark:text-forest-400' : 'text-destructive'}`}>
                     {detail.est_actif
                       ? t('admin.modals.client_detail.status_active')
                       : detail.statut_compte === 'DESACTIVE'
@@ -494,7 +494,7 @@ export const ClientDetailModal: React.FC<ClientDetailModalProps> = ({ isOpen, id
                       type="button"
                       onClick={() => handleChangeStatut('SUSPENDU')}
                       disabled={isTogglingStatut}
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors flex items-center gap-1.5 disabled:opacity-50 bg-secondary/10 text-secondary border-secondary/30 hover:bg-secondary/20"
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 disabled:opacity-50 bg-secondary/10 text-secondary border-secondary/30 hover:bg-secondary/20"
                     >
                       {isTogglingStatut && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                       <span>{t('admin.dashboard.common.suspend')}</span>
@@ -505,7 +505,7 @@ export const ClientDetailModal: React.FC<ClientDetailModalProps> = ({ isOpen, id
                       type="button"
                       onClick={() => handleChangeStatut('DESACTIVE')}
                       disabled={isTogglingStatut}
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors disabled:opacity-50 bg-destructive/10 text-destructive border-destructive/20 hover:bg-destructive/20"
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors disabled:opacity-50 bg-destructive/10 text-destructive border-destructive/20 hover:bg-destructive/20"
                     >
                       {t('admin.dashboard.common.deactivate')}
                     </button>
@@ -515,7 +515,7 @@ export const ClientDetailModal: React.FC<ClientDetailModalProps> = ({ isOpen, id
                       type="button"
                       onClick={() => handleChangeStatut('ACTIF')}
                       disabled={isTogglingStatut}
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors flex items-center gap-1.5 disabled:opacity-50 bg-forest-500/10 text-forest-600 dark:text-forest-400 border-forest-500/20 hover:bg-forest-500/20"
+                      className="px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors flex items-center gap-1.5 disabled:opacity-50 bg-forest-500/10 text-forest-600 dark:text-forest-400 border-forest-500/20 hover:bg-forest-500/20"
                     >
                       {isTogglingStatut && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                       <span>{t('common.reactivate')}</span>
@@ -527,28 +527,28 @@ export const ClientDetailModal: React.FC<ClientDetailModalProps> = ({ isOpen, id
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="p-3 rounded-xl border border-border">
                   <p className="text-muted-foreground">{t('admin.modals.client_detail.main_balance')}</p>
-                  <p className="font-black text-foreground text-sm">{formatXAF2(detail.solde_compte_principal)}</p>
+                  <p className="font-semibold text-foreground text-sm">{formatXAF2(detail.solde_compte_principal)}</p>
                 </div>
                 <div className="p-3 rounded-xl border border-border">
                   <p className="text-muted-foreground">{t('admin.modals.client_detail.current_plan')}</p>
-                  <p className="font-black text-primary text-sm">{detail.plan_abonnement}</p>
+                  <p className="font-semibold text-primary text-sm">{detail.plan_abonnement}</p>
                 </div>
                 <div className="p-3 rounded-xl border border-border">
                   <p className="text-muted-foreground">{t('admin.modals.client_detail.financial_accounts')}</p>
-                  <p className="font-black text-foreground text-sm">{detail.nombre_comptes_financiers}</p>
+                  <p className="font-semibold text-foreground text-sm">{detail.nombre_comptes_financiers}</p>
                 </div>
                 <div className="p-3 rounded-xl border border-border">
                   <p className="text-muted-foreground">{t('dashboard.nav.transactions')}</p>
-                  <p className="font-black text-foreground text-sm">{detail.nombre_transactions}</p>
+                  <p className="font-semibold text-foreground text-sm">{detail.nombre_transactions}</p>
                 </div>
                 <div className="p-3 rounded-xl border border-border col-span-2">
                   <p className="text-muted-foreground">{t('admin.modals.client_detail.active_debts_claims')}</p>
-                  <p className="font-black text-foreground text-sm">{detail.nombre_dettes_actives}</p>
+                  <p className="font-semibold text-foreground text-sm">{detail.nombre_dettes_actives}</p>
                 </div>
               </div>
 
               <form onSubmit={handleForcer} className="p-4 rounded-xl border border-primary/20 bg-primary/5 space-y-3">
-                <p className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
                   <Crown className="h-3.5 w-3.5 text-primary" />
                   <span>{t('admin.modals.client_detail.force_plan_title')}</span>
                 </p>
@@ -572,7 +572,7 @@ export const ClientDetailModal: React.FC<ClientDetailModalProps> = ({ isOpen, id
                   className="w-full bg-background border border-border rounded-lg px-2.5 py-2 text-xs font-semibold focus:outline-hidden focus:ring-2 focus:ring-primary"
                 />
                 {messageForcage && <p className="text-xs font-semibold text-forest-600 dark:text-forest-400">{messageForcage}</p>}
-                <button type="submit" disabled={isForcing} className="w-full py-2 rounded-lg bg-primary text-primary-foreground text-xs font-bold flex items-center justify-center gap-1.5 disabled:opacity-50">
+                <button type="submit" disabled={isForcing} className="w-full py-2 rounded-lg bg-primary text-primary-foreground text-xs font-semibold flex items-center justify-center gap-1.5 disabled:opacity-50">
                   {isForcing && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
                   <span>{t('admin.modals.client_detail.assign_plan')}</span>
                 </button>
@@ -707,7 +707,7 @@ export const PlanModal: React.FC<PlanModalProps> = ({ isOpen, plan, onClose, onS
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40 shrink-0">
           <div className="flex items-center gap-2">
             <Crown className="h-5 w-5 text-primary" />
-            <h3 className="text-base font-bold">{plan ? t('admin.modals.plan.title_edit') : t('admin.modals.plan.title_create')}</h3>
+            <h3 className="text-base font-semibold">{plan ? t('admin.modals.plan.title_edit') : t('admin.modals.plan.title_create')}</h3>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground">
             <X className="h-5 w-5" />
@@ -727,7 +727,7 @@ export const PlanModal: React.FC<PlanModalProps> = ({ isOpen, plan, onClose, onS
               className="w-full bg-background border border-border rounded-xl px-3.5 py-2 text-sm font-semibold focus:ring-2 focus:ring-primary focus:outline-hidden disabled:opacity-60"
             />
             {estPlanSysteme && (
-              <p className="text-[10px] text-muted-foreground">{t('admin.modals.plan.system_plan_hint')}</p>
+              <p className="text-[11px] text-muted-foreground">{t('admin.modals.plan.system_plan_hint')}</p>
             )}
           </div>
 
@@ -795,7 +795,7 @@ export const PlanModal: React.FC<PlanModalProps> = ({ isOpen, plan, onClose, onS
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-bold shadow-md hover:bg-primary/90 flex items-center justify-center gap-2 disabled:opacity-60"
+              className="flex-1 py-2.5 rounded-xl bg-primary text-primary-foreground text-xs font-semibold shadow-md hover:bg-primary/90 flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>{plan ? t('common.save') : t('admin.modals.plan.submit_create')}</span>
@@ -840,7 +840,7 @@ export const TransactionSuspecteDetailModal: React.FC<TransactionSuspecteDetailM
         <div className="p-5 border-b border-border flex items-center justify-between bg-destructive/10 shrink-0">
           <div className="flex items-center gap-2">
             <AlertOctagon className="h-5 w-5 text-destructive" />
-            <h3 className="text-base font-bold text-destructive">{t('admin.modals.transaction_suspecte.title')}</h3>
+            <h3 className="text-base font-semibold text-destructive">{t('admin.modals.transaction_suspecte.title')}</h3>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground">
             <X className="h-5 w-5" />
@@ -895,7 +895,7 @@ export const AvisDetailModal: React.FC<AvisDetailModalProps> = ({ isOpen, avis, 
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40 shrink-0">
           <div className="flex items-center gap-2">
             <MessageSquareHeart className="h-5 w-5 text-primary" />
-            <h3 className="text-base font-bold">{t('admin.modals.avis_detail.title')}</h3>
+            <h3 className="text-base font-semibold">{t('admin.modals.avis_detail.title')}</h3>
           </div>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground">
             <X className="h-5 w-5" />
@@ -924,7 +924,7 @@ export const AvisDetailModal: React.FC<AvisDetailModalProps> = ({ isOpen, avis, 
 
           <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">
             <span>{t('admin.modals.avis_detail.submitted_label')} {new Date(avis.date_creation).toLocaleDateString('fr-FR')}</span>
-            <span className={`inline-flex items-center gap-1 font-bold px-2 py-0.5 rounded-full text-[10px] ${STATUT_CLASSNAME[avis.statut]}`}>
+            <span className={`inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-full text-[11px] ${STATUT_CLASSNAME[avis.statut]}`}>
               {avis.statut}
             </span>
           </div>
@@ -934,14 +934,14 @@ export const AvisDetailModal: React.FC<AvisDetailModalProps> = ({ isOpen, avis, 
           <div className="p-4 border-t border-border flex gap-3 shrink-0">
             <button
               onClick={() => onModerer(avis.id_avis, 'REJETE')}
-              className="flex-1 py-2.5 rounded-xl bg-destructive/10 text-destructive text-sm font-bold border border-destructive/20 inline-flex items-center justify-center gap-1.5 hover:bg-destructive/15"
+              className="flex-1 py-2.5 rounded-xl bg-destructive/10 text-destructive text-sm font-semibold border border-destructive/20 inline-flex items-center justify-center gap-1.5 hover:bg-destructive/15"
             >
               <XCircle className="h-4 w-4" />
               <span>{t('admin.dashboard.avis.reject')}</span>
             </button>
             <button
               onClick={() => onModerer(avis.id_avis, 'PUBLIE')}
-              className="flex-1 py-2.5 rounded-xl bg-forest-500/10 text-forest-600 text-sm font-bold border border-forest-500/20 inline-flex items-center justify-center gap-1.5 hover:bg-forest-500/15"
+              className="flex-1 py-2.5 rounded-xl bg-forest-500/10 text-forest-600 text-sm font-semibold border border-forest-500/20 inline-flex items-center justify-center gap-1.5 hover:bg-forest-500/15"
             >
               <CheckCircle2 className="h-4 w-4" />
               <span>{t('admin.dashboard.avis.publish')}</span>

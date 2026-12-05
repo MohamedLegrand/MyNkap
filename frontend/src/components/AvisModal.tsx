@@ -78,7 +78,7 @@ export const AvisModal: React.FC<AvisModalProps> = ({ isOpen, onClose, onSubmitt
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-md rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-bold tracking-tight flex items-center gap-2">
+          <h3 className="text-lg font-semibold tracking-tight flex items-center gap-2">
             <MessageSquareHeart className="h-5 w-5 text-primary" />
             <span>{t('modals.avis.title')}</span>
           </h3>
@@ -98,7 +98,7 @@ export const AvisModal: React.FC<AvisModalProps> = ({ isOpen, onClose, onSubmitt
               const StatutIcon = info.icon;
               return (
                 <div className="text-center space-y-4 py-4">
-                  <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold ${info.className}`}>
+                  <div className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold ${info.className}`}>
                     <StatutIcon className="h-3.5 w-3.5" />
                     <span>{info.label}</span>
                   </div>
@@ -158,7 +158,7 @@ export const AvisModal: React.FC<AvisModalProps> = ({ isOpen, onClose, onSubmitt
                 <button
                   type="submit"
                   disabled={isSubmitting || note === 0 || !commentaire.trim()}
-                  className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
+                  className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
                 >
                   {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                   <span>{t('modals.avis.submit')}</span>

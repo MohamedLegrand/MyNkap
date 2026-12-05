@@ -99,7 +99,7 @@ export const ObjectifModal: React.FC<ObjectifModalProps> = ({ isOpen, onClose, o
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-md rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40 sticky top-0">
-          <h3 className="text-lg font-bold tracking-tight">{t('savings.create')}</h3>
+          <h3 className="text-lg font-semibold tracking-tight">{t('savings.create')}</h3>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors">
             <X className="h-5 w-5" />
           </button>
@@ -152,7 +152,7 @@ export const ObjectifModal: React.FC<ObjectifModalProps> = ({ isOpen, onClose, o
             <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 space-y-3 animate-in fade-in duration-200">
               <div className="flex items-center gap-2 text-primary">
                 <TrendingUp className="h-4 w-4" />
-                <span className="text-xs font-bold uppercase tracking-wide">{t('modals.objectif.simulation_title')}</span>
+                <span className="text-xs font-semibold">{t('modals.objectif.simulation_title')}</span>
               </div>
               <p className="text-sm text-foreground">
                 {t('modals.objectif.monthly_effort')} :{' '}
@@ -189,7 +189,7 @@ export const ObjectifModal: React.FC<ObjectifModalProps> = ({ isOpen, onClose, o
             <button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
+              className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>{t('modals.objectif.submit')}</span>

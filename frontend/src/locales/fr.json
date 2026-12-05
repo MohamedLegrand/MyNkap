@@ -74,7 +74,7 @@
     "close_menu": "Fermer le menu"
   },
   "nav": {
-    "ai": "Intelligence artificielle",
+    "ai": "Assistant",
     "features": "Fonctionnalités",
     "budgets": "Budgets",
     "pricing": "Tarifs",
@@ -304,7 +304,7 @@
       "budgets": "Budgets & alertes",
       "savings": "Épargne & Projets",
       "debts": "Dettes & créances",
-      "jarvis": "Assistant JARVIS IA",
+      "jarvis": "Assistant JARVIS",
       "analyse": "Analyse & prédictions",
       "automations": "Récurrences",
       "reports": "Rapports PDF",
@@ -319,7 +319,7 @@
       "budgets": "Définissez un plafond de dépense par catégorie et recevez une alerte avant de le dépasser.",
       "savings": "Suivez vos objectifs d'épargne (montant cible, échéance) dans des comptes dédiés, séparés de votre argent courant.",
       "debts": "Suivez ce que vous devez et ce qu'on vous doit, avec le montant restant et les échéances.",
-      "jarvis": "Posez vos questions financières à l'assistant IA JARVIS, à l'écrit ou à l'oral, connecté à vos vraies données.",
+      "jarvis": "Posez vos questions financières à l'assistant JARVIS, à l'écrit ou à l'oral, connecté à vos vraies données.",
       "analyse": "Analysez vos habitudes de dépense et anticipez vos prochains mois grâce aux prédictions basées sur votre historique.",
       "automatisations": "Automatisez les transactions qui reviennent chaque mois : loyer, abonnements, salaire.",
       "reports": "Générez un relevé PDF de vos transactions, votre bilan budgétaire ou votre situation financière complète.",
@@ -376,7 +376,7 @@
     "card1_desc": "Mobile Money, banque et espèces au même endroit.",
     "card2_title": "Budgets clairs",
     "card2_desc": "Catégories et plafonds pour garder le cap chaque mois.",
-    "card3_title": "Assistant IA",
+    "card3_title": "Assistant JARVIS",
     "card3_desc": "Des conseils personnalisés basés sur vos vraies données.",
     "card4_title": "Données protégées",
     "card4_desc": "Chiffrement et double authentification par défaut.",
@@ -540,30 +540,30 @@
       "subtitle": "Notez une dépense en quelques secondes, même à la voix. MyNkap calcule vos soldes en FCFA, suit vos budgets et vous montre où part votre argent.",
       "cta_primary": "Essayer gratuitement",
       "cta_secondary": "Voir un exemple",
-      "title": "Tout votre argent au même endroit : Mobile Money, banque et espèces"
+      "title": "Tout votre argent au même endroit : Mobile Money, banque et espèces"
     },
     "ia": {
       "title_part1": "Un assistant qui connaît",
       "title_highlight": "vos chiffres",
-      "description": "Notre assistant IA n'est pas un simple chatbot. Il est directement connecté à vos flux financiers enregistrés. Il apprend de vos habitudes de consommation pour vous proposer des conseils d'épargne personnalisés, anticiper vos découverts et automatiser la saisie par commande vocale.",
+      "description": "L'assistant lit les opérations que vous avez enregistrées dans MyNkap. Demandez-lui si une dépense passe ce mois-ci, ce qui grossit le plus dans votre budget, ou dictez-lui une dépense à voix haute.",
       "point1": "Saisie vocale en langage naturel via dictée",
       "point2": "Prédiction des risques de dépassement budgétaire",
       "point3": "Conseils personnalisés d'allocation d'épargne",
       "point4": "Détection automatique de doublons ou transactions suspectes",
       "demo_question": "Puis-je me permettre d'acheter un téléphone à 250 000 XAF ce mois-ci ?",
       "demo_answer": "En analysant vos revenus (800 000 XAF) et vos dépenses fixes actuelles (300 000 XAF), oui vous le pouvez. Cependant, cela réduira votre objectif d'épargne 'Terrain Douala' de 12% ce mois-ci. Je vous recommande d'attendre le 5 du mois prochain.",
-      "demo_title": "Assistant financier IA",
+      "demo_title": "Jarvis, votre assistant",
       "demo_online": "En ligne",
       "demo_you": "Vous, 14:58",
-      "demo_assistant": "Assistant IA, 14:59",
-      "demo_placeholder": "Posez une question financière à l'IA...",
+      "demo_assistant": "Jarvis, 14:59",
+      "demo_placeholder": "Posez une question sur vos finances",
       "demo_send": "Envoyer"
     },
     "features": {
-      "title_part1": "Simplifiez votre portefeuille, suivez vos",
-      "title_highlight": "comptes",
-      "title_part2": "sans effort",
-      "description": "Fini le désordre des relevés sur plusieurs téléphones ou banques. Avec MyNkap, vous disposez d'un compte principal agrégateur qui additionne automatiquement l'ensemble de votre patrimoine brut en temps réel.",
+      "title_part1": "Tous vos comptes,",
+      "title_highlight": "un seul solde",
+      "title_part2": "",
+      "description": "Orange Money sur un téléphone, MTN MoMo sur l'autre, un compte en banque et des espèces : MyNkap additionne tout dans un compte principal, mis à jour à chaque opération.",
       "mobile_money_title": "Mobile Money",
       "mobile_money_desc": "MTN MoMo et Orange Money intégrés pour suivre vos transferts et recharges instantanément.",
       "savings_title": "Comptes Épargne",
@@ -586,14 +586,14 @@
       "cat_leisure": "Loisirs"
     },
     "rigor": {
-      "title": "Rigueur comptable & financière stricte",
-      "subtitle": "MyNkap repose sur les principes de la comptabilité moderne pour vous garantir une traçabilité sans faille et une image fidèle de votre situation patrimoniale brute et nette.",
-      "immutability_title": "Immuabilité des flux",
-      "immutability_desc": "Une transaction enregistrée ne peut jamais être supprimée directement. Toutes les corrections s'effectuent par transaction d'annulation inverse, assurant un historique d'audit inaltérable.",
-      "networth_title": "Patrimoine net réel",
-      "networth_desc": "Le patrimoine net est calculé dynamiquement : Somme des soldes actifs moins la somme de vos dettes plus la somme de vos créances accordées.",
-      "atomic_title": "Opérations atomiques",
-      "atomic_desc": "Aucun écart de solde n'est toléré. Chaque opération financière (transfert, virement, achat) est exécutée de manière atomique sous forme de transaction SQL."
+      "title": "Des comptes qui tombent juste",
+      "subtitle": "MyNkap tient vos comptes comme un comptable : chaque franc a une trace, et votre solde correspond toujours à vos opérations.",
+      "immutability_title": "Rien ne s'efface",
+      "immutability_desc": "Une opération enregistrée ne se supprime pas. Pour corriger une erreur, MyNkap enregistre l'opération inverse : l'historique reste complet.",
+      "networth_title": "Votre patrimoine net",
+      "networth_desc": "Vos soldes, moins ce que vous devez, plus ce qu'on vous doit. Recalculé à chaque opération.",
+      "atomic_title": "Pas de solde faux",
+      "atomic_desc": "Un transfert débite un compte et crédite l'autre en une seule étape : si l'une des deux échoue, rien n'est enregistré."
     },
     "avis": {
       "title": "Ce qu'en pensent nos utilisateurs",
@@ -604,7 +604,7 @@
       "subtitle": "Choisissez l'offre qui correspond le mieux à votre rythme de gestion financière.",
       "recommended": "Recommandé",
       "free": {
-        "name": "GRATUIT",
+        "name": "Gratuit",
         "price": "0 XAF",
         "desc": "Toute la gestion financière de base, sans limite.",
         "feature1": "Comptes financiers",
@@ -616,7 +616,7 @@
         "cta": "Commencer"
       },
       "essential": {
-        "name": "ESSENTIEL",
+        "name": "Essentiel",
         "price": "2 500 XAF",
         "price_suffix": "/ mois",
         "desc": "25 000 XAF / an. Tout le Gratuit, plus :",
@@ -627,10 +627,10 @@
         "cta": "Choisir Essentiel"
       },
       "premium": {
-        "name": "PREMIUM",
+        "name": "Premium",
         "price": "5 000 XAF",
         "price_suffix": "/ mois",
-        "desc": "50 000 XAF / an. Recommandé pour une utilisation optimale de l'application avec l'IA. Tout l'Essentiel, plus :",
+        "desc": "50 000 XAF / an. Pour poser vos questions à JARVIS et suivre votre score financier. Tout l'Essentiel, plus :",
         "feature1": "Analyse & prédictions financières",
         "feature2": "Score financier personnalisé",
         "feature3": "JARVIS : chat texte et vocal",
@@ -642,6 +642,14 @@
       "title": "Prêt à reprendre le contrôle de vos finances ?",
       "subtitle": "Rejoignez les utilisateurs qui gèrent déjà leur budget, leurs comptes Mobile Money et leur épargne depuis une seule application.",
       "button": "Créer mon compte gratuitement"
+    },
+    "preview": {
+      "total": "Solde total",
+      "cash": "Espèces",
+      "today": "Aujourd'hui",
+      "taxi": "Taxi",
+      "market": "Marché Mokolo",
+      "salary": "Salaire de novembre"
     }
   },
   "analyse": {
@@ -726,7 +734,7 @@
     "jarvis_section_title": "Discutez-en avec JARVIS"
   },
   "jarvis": {
-    "welcome_message": "Bonjour. Je suis JARVIS, votre assistant financier IA. Posez-moi une question sur vos finances, à l'écrit ou à l'oral.",
+    "welcome_message": "Bonjour. Je suis JARVIS, votre assistant financier. Posez-moi une question sur vos finances, à l'écrit ou à l'oral.",
     "conversation_not_found": "Conversation introuvable.",
     "unavailable": "JARVIS est momentanément indisponible.",
     "mic_error": "Impossible d'accéder au microphone. Vérifiez les autorisations de votre navigateur.",
@@ -949,7 +957,7 @@
       "feature_essentiel_2": "Objectifs d'épargne",
       "feature_essentiel_3": "Transactions récurrentes",
       "feature_premium_1": "Toutes les fonctionnalités Standard",
-      "feature_premium_2": "Assistant financier JARVIS IA",
+      "feature_premium_2": "Assistant financier JARVIS",
       "feature_premium_3": "Analyse avancée des dépenses",
       "feature_premium_4": "Rapports PDF avancés",
       "error_load_plans": "Impossible de charger les plans.",

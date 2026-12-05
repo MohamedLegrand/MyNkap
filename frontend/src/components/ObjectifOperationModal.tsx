@@ -121,7 +121,7 @@ export const ObjectifOperationModal: React.FC<ObjectifOperationModalProps> = ({
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-sm rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-bold tracking-tight">{titre} — {objectifAffiche.nom}</h3>
+          <h3 className="text-lg font-semibold tracking-tight">{titre} — {objectifAffiche.nom}</h3>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors">
             <X className="h-5 w-5" />
           </button>
@@ -160,7 +160,7 @@ export const ObjectifOperationModal: React.FC<ObjectifOperationModalProps> = ({
                     key={m}
                     type="button"
                     onClick={() => setMontant(String(m))}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                       montant === String(m)
                         ? 'bg-primary text-primary-foreground border-primary'
                         : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'
@@ -173,7 +173,7 @@ export const ObjectifOperationModal: React.FC<ObjectifOperationModalProps> = ({
                   <button
                     type="button"
                     onClick={() => setMontant(String(objectifAffiche.montant_actuel))}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors ${
+                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${
                       montant === String(objectifAffiche.montant_actuel)
                         ? 'bg-primary text-primary-foreground border-primary'
                         : 'border-border text-muted-foreground hover:border-primary/50 hover:text-foreground'
@@ -223,7 +223,7 @@ export const ObjectifOperationModal: React.FC<ObjectifOperationModalProps> = ({
                 type="button"
                 onClick={() => soumettre(true)}
                 disabled={isSubmitting || !idCompte}
-                className="flex-1 py-3 px-4 rounded-xl bg-amber-600 text-white text-sm font-bold shadow-md hover:bg-amber-600/90 flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-3 px-4 rounded-xl bg-amber-600 text-white text-sm font-semibold shadow-md hover:bg-amber-600/90 flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{t('modals.objectif_operation.withdraw_anyway')}</span>
@@ -237,7 +237,7 @@ export const ObjectifOperationModal: React.FC<ObjectifOperationModalProps> = ({
               <button
                 type="submit"
                 disabled={isSubmitting || !idCompte}
-                className={`flex-1 py-3 px-4 rounded-xl text-sm font-bold shadow-md flex items-center justify-center gap-2 disabled:opacity-50 ${
+                className={`flex-1 py-3 px-4 rounded-xl text-sm font-semibold shadow-md flex items-center justify-center gap-2 disabled:opacity-50 ${
                   estAbandon ? 'bg-destructive text-destructive-foreground hover:bg-destructive/90' : 'bg-primary text-primary-foreground hover:bg-primary/95'
                 }`}
               >

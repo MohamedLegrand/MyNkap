@@ -33,7 +33,7 @@ const TAILLE_MAX_PHOTO = 1 * 1024 * 1024; // 1 Mo, même limite que le backend
 const CARD = 'bg-card p-4 sm:p-6 rounded-2xl border border-border shadow-xs space-y-4';
 const INPUT = 'w-full bg-background border border-border rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-hidden focus:ring-2 focus:ring-primary';
 const LABEL = 'text-xs font-semibold text-muted-foreground';
-const BTN_PRIMARY = 'py-2.5 px-5 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50';
+const BTN_PRIMARY = 'py-2.5 px-5 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50';
 
 // Même principe que DashboardLayout.joursRestants : fonction de module
 // séparée (pas un appel Date.now() direct dans le corps du composant) pour
@@ -261,7 +261,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
 
       {/* Photo de profil */}
       <div className={CARD}>
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
           <UserCircle2 className="h-5 w-5 text-primary" />
           <span>{t('dashboard.settings.photo_title')}</span>
         </h3>
@@ -311,7 +311,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
 
       {/* Informations personnelles */}
       <form onSubmit={handleSubmitInfo} className={CARD}>
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
           <UserCircle2 className="h-5 w-5 text-primary" />
           <span>{t('dashboard.settings.info_title')}</span>
         </h3>
@@ -340,7 +340,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
 
       {/* Préférences */}
       <form onSubmit={handleSubmitPrefs} className={CARD}>
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
           <Palette className="h-5 w-5 text-primary" />
           <span>{t('dashboard.settings.preferences_title')}</span>
         </h3>
@@ -369,7 +369,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
               {theme === 'light' ? <Sun className="h-4 w-4 text-secondary" /> : <Moon className="h-4 w-4 text-secondary" />}
               {theme === 'light' ? t('dashboard.settings.theme_light') : t('dashboard.settings.theme_dark')}
             </span>
-            <span className="text-xs font-bold text-primary">{t('dashboard.settings.theme_toggle')}</span>
+            <span className="text-xs font-semibold text-primary">{t('dashboard.settings.theme_toggle')}</span>
           </button>
         </div>
         {astucesActives !== null && (
@@ -403,7 +403,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
 
       {/* Sécurité */}
       <form onSubmit={handleSubmitPassword} className={CARD}>
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
           <KeyRound className="h-5 w-5 text-primary" />
           <span>{t('dashboard.settings.security_title')}</span>
         </h3>
@@ -431,13 +431,13 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
 
       {/* Abonnement */}
       <div className={CARD}>
-        <h3 className="text-base font-bold text-foreground flex items-center gap-2">
+        <h3 className="text-base font-semibold text-foreground flex items-center gap-2">
           <Crown className="h-5 w-5 text-primary" />
           <span>{t('dashboard.settings.subscription_title')}</span>
         </h3>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div>
-            <span className="inline-flex items-center gap-1 text-sm font-bold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-primary bg-primary/10 px-3 py-1 rounded-full border border-primary/20">
               <Crown className="h-4 w-4" />
               <span>{LABEL_PLAN[nomPlan] ?? nomPlan}</span>
             </span>

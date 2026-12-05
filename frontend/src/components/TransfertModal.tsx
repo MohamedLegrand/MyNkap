@@ -67,7 +67,7 @@ export const TransfertModal: React.FC<TransfertModalProps> = ({ isOpen, onClose,
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-md rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-bold tracking-tight">{t('accounts.transfer_between')}</h3>
+          <h3 className="text-lg font-semibold tracking-tight">{t('accounts.transfer_between')}</h3>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors">
             <X className="h-5 w-5" />
           </button>
@@ -154,7 +154,7 @@ export const TransfertModal: React.FC<TransfertModalProps> = ({ isOpen, onClose,
             <button
               type="submit"
               disabled={isSubmitting || !idCompteSource || !idCompteDestination}
-              className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
+              className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50"
             >
               {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
               <span>{t('modals.transfert.submit')}</span>

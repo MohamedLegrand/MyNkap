@@ -129,7 +129,7 @@ export const TransactionRecurrenteModal: React.FC<TransactionRecurrenteModalProp
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-md rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-bold tracking-tight">{modeEdition ? t('modals.transaction_recurrente.title_edit') : t('modals.transaction_recurrente.title_create')}</h3>
+          <h3 className="text-lg font-semibold tracking-tight">{modeEdition ? t('modals.transaction_recurrente.title_edit') : t('modals.transaction_recurrente.title_create')}</h3>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors">
             <X className="h-5 w-5" />
           </button>
@@ -143,10 +143,10 @@ export const TransactionRecurrenteModal: React.FC<TransactionRecurrenteModalProp
           <form onSubmit={handleSubmit} className="p-6 space-y-4">
             {!modeEdition && (
               <div className="grid grid-cols-2 gap-3 p-1 bg-muted rounded-xl">
-                <button type="button" onClick={() => setType('DEPENSE')} className={`py-2.5 rounded-lg text-xs font-bold transition ${type === 'DEPENSE' ? 'bg-destructive text-destructive-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
+                <button type="button" onClick={() => setType('DEPENSE')} className={`py-2.5 rounded-lg text-xs font-semibold transition ${type === 'DEPENSE' ? 'bg-destructive text-destructive-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
                   {t('categories.expense')}
                 </button>
-                <button type="button" onClick={() => setType('REVENU')} className={`py-2.5 rounded-lg text-xs font-bold transition ${type === 'REVENU' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
+                <button type="button" onClick={() => setType('REVENU')} className={`py-2.5 rounded-lg text-xs font-semibold transition ${type === 'REVENU' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
                   {t('categories.income')}
                 </button>
               </div>
@@ -201,7 +201,7 @@ export const TransactionRecurrenteModal: React.FC<TransactionRecurrenteModalProp
 
             <div className="pt-2 flex gap-3">
               <button type="button" onClick={onClose} className="flex-1 py-3 px-4 rounded-xl border border-border text-sm font-semibold hover:bg-muted">{t('common.cancel')}</button>
-              <button type="submit" disabled={isSubmitting || !idCompte || !idCategorie} className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50">
+              <button type="submit" disabled={isSubmitting || !idCompte || !idCategorie} className="flex-1 py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95 flex items-center justify-center gap-2 disabled:opacity-50">
                 {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
                 <span>{modeEdition ? t('common.save') : t('modals.transaction_recurrente.submit')}</span>
               </button>

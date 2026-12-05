@@ -87,7 +87,7 @@ export const InstallAppBanner: React.FC = () => {
     <div className="md:hidden flex items-center gap-3 px-4 py-3 bg-primary text-primary-foreground" role="region" aria-label={t('pwa.title')}>
       <img src="/icons/icon-192.png" alt="" className="h-10 w-10 rounded-xl shrink-0 bg-white" />
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-bold leading-tight">{t('pwa.title')}</p>
+        <p className="text-sm font-semibold leading-tight">{t('pwa.title')}</p>
         <p className="text-xs opacity-90 leading-snug">
           {evenement ? (
             t('pwa.subtitle')
@@ -102,7 +102,7 @@ export const InstallAppBanner: React.FC = () => {
       {evenement && (
         <button
           onClick={installer}
-          className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary-foreground text-primary text-xs font-bold active:scale-95 transition-transform"
+          className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary-foreground text-primary text-xs font-semibold active:scale-95 transition-transform"
         >
           <Download className="h-4 w-4" />
           {t('pwa.install')}

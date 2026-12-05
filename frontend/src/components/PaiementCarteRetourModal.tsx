@@ -97,7 +97,7 @@ export const PaiementCarteRetourModal: React.FC<PaiementCarteRetourModalProps> =
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-md rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-bold tracking-tight flex items-center gap-2">
+          <h3 className="text-lg font-semibold tracking-tight flex items-center gap-2">
             <CreditCard className="h-5 w-5 text-primary" />
             <span>{titre}</span>
           </h3>
@@ -113,7 +113,7 @@ export const PaiementCarteRetourModal: React.FC<PaiementCarteRetourModalProps> =
           {etape === 'attente' && (
             <div className="text-center space-y-3 py-6">
               <Loader2 className="h-10 w-10 mx-auto animate-spin text-primary" />
-              <p className="text-sm font-bold text-foreground">{t('modals.card_return.checking_title')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('modals.card_return.checking_title')}</p>
               <p className="text-xs text-muted-foreground max-w-sm mx-auto">
                 {t('modals.card_return.checking_desc')}
               </p>
@@ -123,7 +123,7 @@ export const PaiementCarteRetourModal: React.FC<PaiementCarteRetourModalProps> =
           {etape === 'succes' && (
             <div className="text-center space-y-3 py-6">
               <CheckCircle2 className="h-10 w-10 mx-auto text-forest-500" />
-              <p className="text-sm font-bold text-foreground">{t('modals.card_return.success_title')}</p>
+              <p className="text-sm font-semibold text-foreground">{t('modals.card_return.success_title')}</p>
               <p className="text-xs text-muted-foreground">
                 {type === 'abonnement'
                   ? t('modals.card_return.success_subscription', { montant: montantFmt })
@@ -132,7 +132,7 @@ export const PaiementCarteRetourModal: React.FC<PaiementCarteRetourModalProps> =
               <button
                 type="button"
                 onClick={() => { arreterPolling(); onClose(); }}
-                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95"
+                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95"
               >
                 {t('modals.plan_upgrade.finish')}
               </button>
@@ -142,14 +142,14 @@ export const PaiementCarteRetourModal: React.FC<PaiementCarteRetourModalProps> =
           {(etape === 'echec' || etape === 'annule') && (
             <div className="text-center space-y-3 py-6">
               <AlertTriangle className="h-10 w-10 mx-auto text-destructive" />
-              <p className="text-sm font-bold text-foreground">
+              <p className="text-sm font-semibold text-foreground">
                 {etape === 'annule' ? t('modals.card_return.canceled_title') : t('modals.card_return.failed_title')}
               </p>
               <p className="text-xs text-muted-foreground">{t('modals.plan_upgrade.no_amount_charged')}</p>
               <button
                 type="button"
                 onClick={() => { arreterPolling(); onClose(); }}
-                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95"
+                className="mt-2 py-2.5 px-6 rounded-xl bg-primary text-primary-foreground text-sm font-semibold shadow-md hover:bg-primary/95"
               >
                 {t('common.close')}
               </button>
