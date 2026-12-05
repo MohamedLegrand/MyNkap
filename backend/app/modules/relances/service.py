@@ -43,7 +43,7 @@ from app.modules.relances.schemas import (
     StatsProfilOut,
     StatsRetoursOut,
 )
-from app.modules.transactions.models import Transaction
+from app.modules.transactions.models import Transaction, Transfert
 
 DELAI_RELANCE_1 = timedelta(days=3)
 DELAI_RELANCE_2 = timedelta(days=10)
@@ -121,8 +121,25 @@ def enregistrer_activite(db: Session, client: Client) -> None:
 
 # --- Envoi des relances ---
 
-def _debut_inactivite(client: Client):
-    return client.derniere_activite or client.date_creation
+def derniere_saisie(db: Session, id_client: int):
+    """Date de la dernière opération saisie par le client lui-même
+    (transaction ou transfert), ou None. Se connecter sans rien enregistrer
+    ne compte pas : c'est la saisie qui fait vivre MyNkap. Les occurrences
+    automatiques d'une récurrence ne comptent pas non plus."""
+    transaction = (
+        db.query(func.max(Transaction.date_creation))
+        .filter(Transaction.id_client == id_client, Transaction.est_recurrente.is_(False))
+        .scalar()
+    )
+    transfert = db.query(func.max(Transfert.date_creation)).filter(Transfert.id_client == id_client).scalar()
+    dates = [d for d in (transaction, transfert) if d is not None]
+    return max(dates) if dates else None
+
+
+def _debut_inactivite(db: Session, client: Client):
+    """L'inactivité court depuis la dernière saisie, ou depuis l'inscription
+    pour un client qui n'a encore rien saisi, même s'il se connecte."""
+    return derniere_saisie(db, client.id_client) or client.date_creation
 
 
 def lien_questionnaire(token: str) -> str:
@@ -146,7 +163,7 @@ def _envoyer_email(destinataire: str, sujet: str, contenu_html: str) -> bool:
 def numero_relance_due(db: Session, client: Client, maintenant=None) -> Optional[int]:
     """Numéro de la relance à envoyer aujourd'hui à ce client, ou None."""
     maintenant = maintenant or maintenant_utc()
-    debut = _debut_inactivite(client)
+    debut = _debut_inactivite(db, client)
     if debut is None:
         return None
     inactif_depuis = maintenant - debut
@@ -177,7 +194,9 @@ def envoyer_relances_inactivite(db: Session) -> int:
             Client.statut_compte == "ACTIF",
             Client.email_verifie.is_(True),
             Client.relances_desactivees.is_(False),
-            func.coalesce(Client.derniere_activite, Client.date_creation) <= maintenant - DELAI_RELANCE_1,
+            # Préfiltre : inscrit depuis au moins 3 jours. Le délai réel se
+            # compte depuis la dernière saisie (voir numero_relance_due).
+            Client.date_creation <= maintenant - DELAI_RELANCE_1,
         )
         .all()
     )
@@ -199,7 +218,8 @@ def envoyer_relances_inactivite(db: Session) -> int:
         # ensuite, le client serait relancé deux fois le lendemain.
         db.commit()
         contenu = contenu_pour(
-            profil, numero, client.first_name or "", nb_operations, client.date_creation, client.derniere_activite,
+            profil, numero, client.first_name or "", nb_operations, client.date_creation,
+            derniere_saisie(db, client.id_client),
         )
         lien = lien_questionnaire(token)
         canaux = []
@@ -246,7 +266,7 @@ def consulter_questionnaire(db: Session, token: str) -> QuestionnaireOut:
         raisons=_codes(relance.raisons_proposees),
         nb_operations=nombre_operations(db, client.id_client),
         date_inscription=client.date_creation,
-        derniere_activite=client.derniere_activite,
+        derniere_activite=derniere_saisie(db, client.id_client),
         deja_repondu=relance.date_reponse is not None,
         relances_desactivees=client.relances_desactivees,
     )

@@ -1403,8 +1403,8 @@
         "label": "Stopped early"
       },
       "ARRETE_APRES_USAGE": {
-        "subtitle_one": "{{prenom}}, you tracked your finances on MyNkap ({{count}} transaction) and we haven't seen you since {{date}}. What made you stop?",
-        "subtitle_other": "{{prenom}}, you tracked your finances on MyNkap ({{count}} transactions) and we haven't seen you since {{date}}. What made you stop?",
+        "subtitle_one": "{{prenom}}, you tracked your finances on MyNkap ({{count}} transaction) and you haven't recorded anything since {{date}}. What made you stop?",
+        "subtitle_other": "{{prenom}}, you tracked your finances on MyNkap ({{count}} transactions) and you haven't recorded anything since {{date}}. What made you stop?",
         "comment_label": "What would bring you back? (optional)",
         "comment_placeholder": "A feature, a change, an improvement…",
         "label": "Stopped after using it"

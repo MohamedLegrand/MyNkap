@@ -60,7 +60,7 @@ def contenu_pour(profil: str, numero: int, prenom: str, nb_operations: int,
             ),
             infos=[
                 ("Opérations enregistrées", str(nb_operations)),
-                ("Dernière visite", _date(derniere_activite)),
+                ("Dernière saisie", _date(derniere_activite)),
             ],
             astuce="Les transactions récurrentes et les modèles enregistrent pour vous ce qui revient "
                    "chaque mois : loyer, salaire, forfait…",
@@ -74,11 +74,11 @@ def contenu_pour(profil: str, numero: int, prenom: str, nb_operations: int,
         titre=f"{prenom}, qu'est-ce qui vous a fait arrêter ?",
         paragraphe=(
             f"Vous avez suivi vos finances sur MyNkap avec {nb_operations} opérations enregistrées, "
-            "puis nous ne vous avons plus revu. Votre expérience nous intéresse : qu'est-ce qui vous a fait arrêter ?"
+            "puis vous n'avez plus rien enregistré. Votre expérience nous intéresse : qu'est-ce qui vous a fait arrêter ?"
         ),
         infos=[
             ("Opérations enregistrées", str(nb_operations)),
-            ("Dernière visite", _date(derniere_activite)),
+            ("Dernière saisie", _date(derniere_activite)),
         ],
         astuce="Vos comptes, budgets et objectifs sont toujours là, exactement comme vous les avez laissés.",
         bouton_appli="Retrouver mon tableau de bord",

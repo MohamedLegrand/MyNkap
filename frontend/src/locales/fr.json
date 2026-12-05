@@ -1402,8 +1402,8 @@
         "label": "Arrêté tôt"
       },
       "ARRETE_APRES_USAGE": {
-        "subtitle_one": "{{prenom}}, vous avez suivi vos finances sur MyNkap ({{count}} opération) et nous ne vous avons pas revu depuis le {{date}}. Qu'est-ce qui vous a fait arrêter ?",
-        "subtitle_other": "{{prenom}}, vous avez suivi vos finances sur MyNkap ({{count}} opérations) et nous ne vous avons pas revu depuis le {{date}}. Qu'est-ce qui vous a fait arrêter ?",
+        "subtitle_one": "{{prenom}}, vous avez suivi vos finances sur MyNkap ({{count}} opération) et vous n'avez plus rien enregistré depuis le {{date}}. Qu'est-ce qui vous a fait arrêter ?",
+        "subtitle_other": "{{prenom}}, vous avez suivi vos finances sur MyNkap ({{count}} opérations) et vous n'avez plus rien enregistré depuis le {{date}}. Qu'est-ce qui vous a fait arrêter ?",
         "comment_label": "Qu'est-ce qui vous ferait revenir ? (facultatif)",
         "comment_placeholder": "Une fonctionnalité, un changement, une amélioration…",
         "label": "Arrêté après usage"

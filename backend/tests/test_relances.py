@@ -95,9 +95,9 @@ def test_client_revenu_puis_reparti_recommence_un_cycle(db_session, emails):
     service.envoyer_relances_inactivite(db_session)
     _vieillir_relances(db_session, client, 20)
 
-    # Revenu il y a 5 jours (après la relance), puis plus rien : nouveau cycle.
-    client.derniere_activite = maintenant_utc() - timedelta(days=5)
-    db_session.commit()
+    # A ressaisi une dépense il y a 5 jours (après la relance), puis plus
+    # rien : nouveau cycle.
+    _operations(db_session, client, 1, il_y_a=5)
     assert service.envoyer_relances_inactivite(db_session) == 1
     assert db_session.query(RelanceInactivite).filter_by(numero=1).count() == 2
 
@@ -116,9 +116,34 @@ def test_comptes_exclus(db_session, emails, champs):
     assert service.envoyer_relances_inactivite(db_session) == 0
 
 
-def test_client_actif_recemment_non_relance(db_session, emails):
-    _client(db_session, inscrit_il_y_a=60, actif_il_y_a=1)
+def test_client_qui_saisit_encore_non_relance(db_session, emails):
+    client = _client(db_session, inscrit_il_y_a=60, actif_il_y_a=1)
+    _operations(db_session, client, 1, il_y_a=1)
     assert service.envoyer_relances_inactivite(db_session) == 0
+
+
+def test_client_qui_se_connecte_sans_rien_saisir_est_relance(db_session, emails):
+    # Se connecte tous les jours, mais n'a jamais rien enregistré.
+    _client(db_session, inscrit_il_y_a=10, actif_il_y_a=0)
+    assert service.envoyer_relances_inactivite(db_session) == 1
+    assert db_session.query(RelanceInactivite).one().profil == "JAMAIS_COMMENCE"
+
+
+def test_client_qui_se_connecte_mais_ne_saisit_plus_est_relance(db_session, emails):
+    # A saisi 3 opérations il y a 20 jours, se connecte encore hier, mais
+    # n'enregistre plus rien.
+    client = _client(db_session, inscrit_il_y_a=30, actif_il_y_a=1)
+    _operations(db_session, client, 3, il_y_a=20)
+    assert service.envoyer_relances_inactivite(db_session) == 1
+    relance = db_session.query(RelanceInactivite).one()
+    assert relance.profil == "ARRETE_TOT"
+    assert "Dernière saisie" in emails[0][2]
+
+
+def test_recurrences_automatiques_ne_comptent_pas_comme_saisie(db_session, emails):
+    client = _client(db_session, inscrit_il_y_a=30)
+    _operations(db_session, client, 0, recurrentes=4, il_y_a=0)
+    assert service.envoyer_relances_inactivite(db_session) == 1
 
 
 def test_une_requete_authentifiee_note_l_activite(client, db_session):
@@ -227,11 +252,12 @@ def test_admin_voit_les_retours_et_les_statistiques(client, db_session, emails):
 
 # --- Questions personnalisées selon l'usage ---
 
-def _operations(db, client, nombre, recurrentes=0):
+def _operations(db, client, nombre, recurrentes=0, il_y_a=5):
+    saisie = maintenant_utc() - timedelta(days=il_y_a)
     for i in range(nombre + recurrentes):
         db.add(Transaction(
             id_client=client.id_client, id_compte=1, montant=1000, type="DEPENSE",
-            date=maintenant_utc().date(), est_recurrente=i >= nombre,
+            date=saisie.date(), est_recurrente=i >= nombre, date_creation=saisie,
         ))
     db.commit()
 
