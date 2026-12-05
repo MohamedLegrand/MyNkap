@@ -140,9 +140,9 @@ def _finaliser_creation_client(
     # après que le client existe déjà réellement en base.
     notifications_service.creer_notification_client(
         db, db_client.id_client, "BIENVENUE",
-        "Bienvenue sur MyNkap !",
-        f"Bonjour {db_client.first_name}, votre compte a été créé avec succès. "
-        "Découvrez vos comptes, vos budgets et votre assistant financier.",
+        "Votre compte MyNkap est créé",
+        f"Bonjour {db_client.first_name}, commencez par ajouter un compte (Orange Money, MTN MoMo, "
+        "banque ou espèces), puis notez votre première dépense.",
     )
     notifications_service.creer_notification_admins(
         db, "NOUVEAU_CLIENT",

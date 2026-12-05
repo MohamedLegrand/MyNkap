@@ -68,10 +68,10 @@ def contenu_pour(profil: str, numero: int, prenom: str, nb_operations: int,
             message_court="Vous aviez bien commencé : dites-nous ce qui n'a pas marché, en une minute.",
         )
     return ContenuRelance(
-        sujet="Qu'est-ce qui vous ferait revenir ?" if dernier else "Vos finances vous attendent sur MyNkap",
+        sujet="Qu'est-ce qui vous ferait revenir ?" if dernier else "Pourquoi avez-vous arrêté MyNkap ?",
         preheader="Votre expérience nous intéresse : qu'est-ce qui vous a fait arrêter ?",
-        badge="Dernier message" if dernier else "Vous nous manquez",
-        titre=f"{prenom}, vos finances vous attendent",
+        badge="Dernier message" if dernier else "Votre avis",
+        titre=f"{prenom}, qu'est-ce qui vous a fait arrêter ?",
         paragraphe=(
             f"Vous avez suivi vos finances sur MyNkap avec {nb_operations} opérations enregistrées, "
             "puis nous ne vous avons plus revu. Votre expérience nous intéresse : qu'est-ce qui vous a fait arrêter ?"

@@ -678,7 +678,7 @@
     "these_expense_items": "ces postes",
     "trends_rising": "Attention : vos dépenses en {{categories}} ont fortement augmenté par rapport à votre moyenne des 3 derniers mois. Gardez un œil sur {{poste}} pour ne pas être surpris en fin de mois.",
     "trends_stable": "Bonne nouvelle : aucune catégorie n'est en forte hausse ce mois-ci par rapport à votre moyenne habituelle. Votre gestion actuelle est stable, continuez ainsi.",
-    "avg_3month": "moyenne 3 mois : {{montant}}",
+    "avg_3month": "moyenne sur 3 mois : {{montant}}",
     "new_badge": "Nouveau",
     "chart_comparison": "Période actuelle vs précédente",
     "series_current": "Actuelle",

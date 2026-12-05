@@ -133,7 +133,7 @@ export const BudgetModal: React.FC<BudgetModalProps> = ({
             {modeEdition ? (
               <p className="text-xs text-muted-foreground">
                 <strong className="text-foreground">{nomCategorie ? nomCategorie(Number(idCategorie)) : t('modals.budget.category_fallback', { id: idCategorie })}</strong>
-                {' '}— {t(MOIS_KEYS[mois - 1])} {annee}
+                {' '}· {t(MOIS_KEYS[mois - 1])} {annee}
               </p>
             ) : (
               <div className="space-y-1.5">

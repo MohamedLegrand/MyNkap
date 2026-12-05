@@ -195,7 +195,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="p-3 rounded-xl bg-muted/40 border border-border text-xs text-muted-foreground space-y-1.5">
                 <p>
-                  {t('modals.recharge.target_account')} <strong className="text-foreground">{compte.nom}</strong> —{' '}
+                  {t('modals.recharge.target_account')} <strong className="text-foreground">{compte.nom}</strong> ·{' '}
                   {t('modals.recharge.current_balance')} <strong className="text-foreground">{compte.solde.toLocaleString('fr-FR')} {compte.devise}</strong>
                 </p>
                 {compte.type === 'ABONNEMENT' && <p className="leading-snug">{t('accounts.abonnement_description')}</p>}

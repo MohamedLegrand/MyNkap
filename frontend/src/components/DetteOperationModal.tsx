@@ -72,7 +72,7 @@ export const DetteOperationModal: React.FC<DetteOperationModalProps> = ({ isOpen
     <div className="fixed inset-0 z-50 bg-background/80 backdrop-blur-xs flex items-center justify-center p-4">
       <div className="bg-card w-full max-w-sm rounded-2xl border border-border shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="p-5 border-b border-border flex items-center justify-between bg-muted/40">
-          <h3 className="text-lg font-semibold tracking-tight">{estDette ? t('debts.repay') : t('debts.collect')} — {detteAffichee.nom}</h3>
+          <h3 className="text-lg font-semibold tracking-tight">{estDette ? t('debts.repay') : t('debts.collect')} · {detteAffichee.nom}</h3>
           <button onClick={onClose} className="p-1.5 rounded-xl hover:bg-muted text-muted-foreground hover:text-foreground transition-colors">
             <X className="h-5 w-5" />
           </button>

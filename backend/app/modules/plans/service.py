@@ -171,7 +171,7 @@ def obtenir_abonnement_actif(db: Session, id_client: int) -> Abonnement:
             plan_precedent = abonnement.plan
             notifications_service.creer_notification_client(
                 db, id_client, "RENOUVELLEMENT_ECHEC_SOLDE",
-                "Abonnement non renouvelé — solde insuffisant",
+                "Abonnement non renouvelé : solde insuffisant",
                 f"Le renouvellement de votre abonnement {plan_precedent.nom} n'a pas pu être effectué : "
                 "le solde de votre compte Abonnement était insuffisant. Rechargez-le pour retrouver "
                 "vos fonctionnalités Premium.",
@@ -223,7 +223,7 @@ def _tenter_renouvellement_auto(db: Session, id_client: int, abonnement: Abonnem
         id_compte=compte.id_compte,
         id_categorie=None,
         montant=montant,
-        description=f"Renouvellement automatique — plan {plan.nom} ({abonnement.cycle_facturation.lower()})",
+        description=f"Renouvellement automatique du plan {plan.nom} ({abonnement.cycle_facturation.lower()})",
         type="RENOUVELLEMENT_ABONNEMENT",
     ))
 
@@ -753,8 +753,8 @@ def verifier_paiements_en_attente(db: Session) -> int:
             notifications_service.creer_notification_client(
                 db, paiement.id_client, "PAIEMENT_CONFIRME",
                 "Paiement confirmé",
-                f"Votre paiement de {paiement.montant} {paiement.devise} a été confirmé — "
-                f"vous êtes maintenant sur le plan {nom_plan}.",
+                f"Votre paiement de {paiement.montant} {paiement.devise} a été confirmé. "
+                f"Vous êtes maintenant sur le plan {nom_plan}.",
             )
             notifications_service.creer_notification_admins(
                 db, "PAIEMENT_RECU",

@@ -400,7 +400,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
           {etape === 'paiement' && (
             <form onSubmit={handleInitierPaiement} className="space-y-4">
               <div className="p-3 rounded-xl bg-muted/40 border border-border text-xs text-muted-foreground">
-                {t('modals.plan_upgrade.plan_label')} <strong className="text-foreground">{LABEL_PLAN_KEY[planChoisi] ? t(LABEL_PLAN_KEY[planChoisi]) : planChoisi}</strong> —{' '}
+                {t('modals.plan_upgrade.plan_label')} <strong className="text-foreground">{LABEL_PLAN_KEY[planChoisi] ? t(LABEL_PLAN_KEY[planChoisi]) : planChoisi}</strong> ·{' '}
                 <strong className="text-foreground">
                   {(methode === 'CARTE' ? montant : montantLocal).toLocaleString('fr-FR')} {methode === 'CARTE' ? 'XAF' : deviseLocale}
                 </strong> / {cycle === 'MENSUEL' ? t('modals.plan_upgrade.month_short') : t('modals.plan_upgrade.year_short')}

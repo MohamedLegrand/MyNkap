@@ -100,7 +100,7 @@ def mise_en_page(sujet: str, preheader: str, sections_html: str, pied_html: Opti
   </td></tr>
 
   <tr><td align="center" style="padding:22px 20px 0;font-family:{POLICE};font-size:12px;line-height:1.7;color:{TEXTE_DOUX};">
-    <strong style="color:{VERT};">MyNkap</strong> &middot; Vos finances, simplement.<br>
+    <strong style="color:{VERT};">MyNkap</strong> &middot; Budget et Mobile Money en FCFA<br>
     {pied}
   </td></tr>
 </table>
@@ -171,7 +171,7 @@ def email_code_verification(code: str, prenom: Optional[str], validite_minutes: 
     )
     return mise_en_page(
         "Votre code de vérification MyNkap",
-        f"Votre code : {code} — valable {validite_minutes} minutes.",
+        f"Votre code : {code}, valable {validite_minutes} minutes.",
         sections,
         "Vous n'êtes pas à l'origine de cette demande ? Ignorez simplement cet e-mail.",
     )

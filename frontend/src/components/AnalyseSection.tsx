@@ -330,7 +330,7 @@ const RenduTendances: React.FC<{ resultats: Record<string, unknown> }> = ({ resu
             <div>
               <h4 className="text-sm font-semibold text-foreground">{tendance.categorie}</h4>
               <p className="text-xs text-muted-foreground">
-                {formatMontant(tendance.montant_periode)} — {t('analyse.avg_3month', { montant: formatMontant(tendance.moyenne_glissante_3_mois) })}
+                {formatMontant(tendance.montant_periode)} ({t('analyse.avg_3month', { montant: formatMontant(tendance.moyenne_glissante_3_mois) })})
               </p>
             </div>
             {tendance.variation_pourcentage === null ? (

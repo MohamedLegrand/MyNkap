@@ -39,7 +39,7 @@ def _existe(modele_chemin: str, minimum: int = 1, **filtres) -> Callable[[Sessio
 ASTUCES: tuple[Astuce, ...] = (
     Astuce(
         "VOCAL_JARVIS",
-        "Le saviez-vous ? JARVIS vous écoute",
+        "Le saviez-vous ? Dictez vos dépenses à JARVIS",
         "Dites simplement « J'ai payé 2 000 F de taxi » à JARVIS : la dépense est enregistrée, sans rien taper.",
         "/jarvis",
         _existe("app.modules.jarvis.models.Conversation"),
@@ -56,7 +56,7 @@ ASTUCES: tuple[Astuce, ...] = (
     ),
     Astuce(
         "BUDGETS",
-        "Le saviez-vous ? Votre budget vous prévient",
+        "Le saviez-vous ? Une alerte avant de dépasser",
         "Fixez un budget par catégorie (nourriture, transport…) : MyNkap vous alerte à 80 % puis à 100 %.",
         "/budgets",
         _existe("app.modules.budgets.models.Budget"),
