@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Camera, Trash2, Loader2, KeyRound, Palette, Crown, Moon, Sun, UserCircle2, Sparkles, CheckCircle2, Lightbulb } from 'lucide-react';
+import { Camera, Trash2, Loader2, KeyRound, Palette, Crown, Moon, Sun, UserCircle2, Sparkles, CheckCircle2, Lightbulb, BellRing } from 'lucide-react';
 import { api } from '../services/api';
 import { useAuthStore } from '../store';
 import { Avatar } from './Avatar';
@@ -97,6 +97,25 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
       await api.request('/astuces/preference', { method: 'PUT', body: JSON.stringify({ actives: valeur }) });
     } catch {
       setAstucesActives(!valeur);
+    }
+  };
+
+  // Alertes de dépenses (voir backend alertes) : même principe.
+  const [alertesActives, setAlertesActives] = useState<boolean | null>(null);
+  useEffect(() => {
+    api
+      .request<{ actives: boolean }>('/alertes-depenses/preference')
+      .then((r) => setAlertesActives(r.actives))
+      .catch(() => setAlertesActives(null));
+  }, []);
+  const basculerAlertes = async () => {
+    if (alertesActives === null) return;
+    const valeur = !alertesActives;
+    setAlertesActives(valeur);
+    try {
+      await api.request('/alertes-depenses/preference', { method: 'PUT', body: JSON.stringify({ actives: valeur }) });
+    } catch {
+      setAlertesActives(!valeur);
     }
   };
 
@@ -390,6 +409,27 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
               className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${astucesActives ? 'bg-primary' : 'bg-muted-foreground/30'}`}
             >
               <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${astucesActives ? 'left-[22px]' : 'left-0.5'}`} />
+            </button>
+          </div>
+        )}
+        {alertesActives !== null && (
+          <div className="flex items-center justify-between gap-4 px-3.5 py-3 rounded-xl border border-border bg-background">
+            <div>
+              <p className="text-sm font-semibold flex items-center gap-2">
+                <BellRing className="h-4 w-4 text-secondary" />
+                {t('dashboard.settings.spending_alerts_label')}
+              </p>
+              <p className="text-xs text-muted-foreground">{t('dashboard.settings.spending_alerts_help')}</p>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={alertesActives}
+              aria-label={t('dashboard.settings.spending_alerts_label')}
+              onClick={basculerAlertes}
+              className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${alertesActives ? 'bg-primary' : 'bg-muted-foreground/30'}`}
+            >
+              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${alertesActives ? 'left-[22px]' : 'left-0.5'}`} />
             </button>
           </div>
         )}

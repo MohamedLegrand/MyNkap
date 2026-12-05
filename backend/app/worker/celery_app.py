@@ -70,5 +70,11 @@ celery_app.conf.beat_schedule = {
         # quand la semaine se termine.
         "schedule": crontab(day_of_week=0, hour=18, minute=0),
     },
+    "envoyer-alertes-depenses": {
+        "task": "app.worker.tasks.envoyer_alertes_depenses",
+        # 7h UTC = 8h à Douala : l'alerte arrive avant les dépenses de la
+        # journée, après les projections de solde de la nuit (00h15).
+        "schedule": crontab(hour=7, minute=0),
+    },
 }
 celery_app.conf.timezone = "UTC"

@@ -84,6 +84,14 @@ def _ne_jamais_envoyer_de_vrais_emails(monkeypatch):
     monkeypatch.setattr(services, "_envoyer_email_brevo", lambda *a, **k: None)
 
 
+@pytest.fixture(autouse=True)
+def _ne_jamais_appeler_la_vraie_ia_des_alertes(monkeypatch):
+    """GROQ_API_KEY est aussi une vraie clé dans .env : les alertes de
+    dépenses utilisent le texte préparé, sauf si un test remplace ce mock."""
+    from app.modules.alertes import service as alertes_service
+    monkeypatch.setattr(alertes_service, "rediger_avec_ia", lambda *a, **k: None)
+
+
 @pytest.fixture()
 def client(db_session):
     def override_get_db():

@@ -87,6 +87,8 @@ class Client(Utilisateur):
     relances_desactivees = Column(Boolean, default=False, server_default=sa_false(), nullable=False)
     # Le client a coupé les astuces « Le saviez-vous ? » (voir astuces.service).
     astuces_desactivees = Column(Boolean, default=False, server_default=sa_false(), nullable=False)
+    # Le client a coupé les alertes de dépenses (voir alertes.service).
+    alertes_depenses_desactivees = Column(Boolean, default=False, server_default=sa_false(), nullable=False)
 
     # Relation 1-à-1 avec le profil utilisateur
     profile = relationship("Profile", back_populates="client", uselist=False, cascade="all, delete-orphan")

@@ -343,7 +343,9 @@
       "password_mismatch": "The two passwords do not match.",
       "subscription_title": "Subscription",
       "tips_label": "Tips and encouragement",
-      "tips_help": "One tip a week about MyNkap features, and a word of encouragement on Sunday when you record your transactions regularly."
+      "tips_help": "One tip a week about MyNkap features, and a word of encouragement on Sunday when you record your transactions regularly.",
+      "spending_alerts_label": "Spending alerts",
+      "spending_alerts_help": "A notification and an email (at most one a week) when an account may run out before the end of the month or a category costs much more than usual."
     },
     "nav_short": {
       "overview": "Home",

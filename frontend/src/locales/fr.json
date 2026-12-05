@@ -342,7 +342,9 @@
       "password_mismatch": "Les deux mots de passe ne correspondent pas.",
       "subscription_title": "Abonnement",
       "tips_label": "Astuces et encouragements",
-      "tips_help": "Une astuce par semaine sur les fonctionnalités de MyNkap, et un mot d'encouragement le dimanche quand vous notez vos opérations régulièrement."
+      "tips_help": "Une astuce par semaine sur les fonctionnalités de MyNkap, et un mot d'encouragement le dimanche quand vous notez vos opérations régulièrement.",
+      "spending_alerts_label": "Alertes de dépenses",
+      "spending_alerts_help": "Une notification et un e-mail (au plus un par semaine) quand un compte risque d'être vide avant la fin du mois ou qu'une catégorie coûte bien plus que d'habitude."
     },
     "nav_short": {
       "overview": "Accueil",

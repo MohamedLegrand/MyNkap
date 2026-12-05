@@ -156,3 +156,19 @@ def envoyer_encouragements_hebdomadaires_tache() -> int:
         return envoyer_encouragements_hebdomadaires(db)
     finally:
         db.close()
+
+
+@celery_app.task(name="app.worker.tasks.envoyer_alertes_depenses")
+def envoyer_alertes_depenses_tache() -> int:
+    """
+    Tâche planifiée chaque matin (voir celery_app.beat_schedule) : alerte
+    les clients dont un compte va tomber à zéro avant la fin du mois ou dont
+    une catégorie coûte nettement plus que d'habitude — voir alertes.service.
+    """
+    from app.modules.alertes.service import envoyer_alertes_depenses
+
+    db = SessionLocal()
+    try:
+        return envoyer_alertes_depenses(db)
+    finally:
+        db.close()
