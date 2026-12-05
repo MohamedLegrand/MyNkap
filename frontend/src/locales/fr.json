@@ -1,7 +1,7 @@
 {
   "seo": {
-    "landing_title": "MyNkap | Gestion Financière Intelligente, Budget & Mobile Money en Afrique Centrale",
-    "landing_description": "MyNkap est votre application de gestion financière intelligente : suivez votre budget, vos comptes Orange Money, MTN MoMo et vos objectifs d'épargne en un seul endroit, avec un assistant IA qui analyse vos dépenses. Pensée pour le Cameroun et l'Afrique Centrale.",
+    "landing_title": "MyNkap : budget, Mobile Money et épargne en Afrique centrale",
+    "landing_description": "Suivez vos comptes Orange Money, MTN MoMo, bancaires et vos espèces au même endroit, en FCFA : budgets par catégorie, objectifs d'épargne et un assistant qui répond à partir de vos dépenses. Pour le Cameroun et l'Afrique centrale.",
     "landing_keywords": "gestion de finances personnelles, gestion financière intelligente, gestion de budget, application de gestion financière, suivi de dépenses, Mobile Money, Orange Money, MTN MoMo, objectifs d'épargne, épargne, assistant IA finance, budget Cameroun, Afrique Centrale",
     "about_title": "À propos de MyNkap | L'app de finances personnelles pour l'Afrique Centrale",
     "about_description": "Découvrez MyNkap, l'application qui réunit Mobile Money, comptes bancaires et espèces pour une vision claire de vos finances personnelles en zone CEMAC (FCFA).",
@@ -84,7 +84,7 @@
     "register": "S'inscrire"
   },
   "footer": {
-    "description": "L'application intelligente d'analyse financière et de suivi budgétaire conçue pour le marché d'Afrique Centrale. Centralisez vos comptes Orange Money, MTN MoMo, cartes bancaires et cash.",
+    "description": "Suivi des dépenses et des budgets pour l'Afrique centrale. Orange Money, MTN MoMo, carte bancaire et espèces dans un même compte principal, en FCFA.",
     "product_title": "Produit",
     "updates": "Mises à jour",
     "resources_title": "Ressources",
@@ -520,11 +520,11 @@
   },
   "landing": {
     "trust": {
-      "tagline": "Conçu pour la sécurité et la fiabilité financière au quotidien",
+      "tagline": "Ce que MyNkap garantit sur vos données et vos soldes",
       "xaf_title": "XAF",
       "xaf_desc": "Devise native Afrique Centrale",
       "mobile_money_title": "Mobile Money",
-      "mobile_money_desc": "Orange Money & MTN MoMo intégrés",
+      "mobile_money_desc": "Un compte par portefeuille Orange Money ou MTN MoMo",
       "zero_gap_title": "0 écart",
       "zero_gap_desc": "Aucune incohérence de solde tolérée",
       "encrypted_title": "Connexion chiffrée",
@@ -565,15 +565,15 @@
       "title_part2": "",
       "description": "Orange Money sur un téléphone, MTN MoMo sur l'autre, un compte en banque et des espèces : MyNkap additionne tout dans un compte principal, mis à jour à chaque opération.",
       "mobile_money_title": "Mobile Money",
-      "mobile_money_desc": "MTN MoMo et Orange Money intégrés pour suivre vos transferts et recharges instantanément.",
-      "savings_title": "Comptes Épargne",
+      "mobile_money_desc": "Un compte par portefeuille Orange Money ou MTN MoMo, pour noter vos transferts et vos recharges.",
+      "savings_title": "Comptes épargne",
       "savings_desc": "Chaque objectif d'épargne possède un compte d'épargne dédié créé automatiquement."
     },
     "budgets": {
       "title_part1": "Des",
       "title_highlight": "budgets",
-      "title_part2": "et des objectifs d'épargne qui vous gardent sur la bonne voie",
-      "description": "Fixez un plafond par catégorie, suivez vos objectifs d'épargne et laissez MyNkap vous prévenir avant de dépasser : votre argent reste sous contrôle, mois après mois.",
+      "title_part2": "et des objectifs d'épargne, avec alerte à 80 % et 100 %",
+      "description": "Fixez un plafond par catégorie et suivez vos objectifs d'épargne. MyNkap vous prévient à 80 % du plafond, puis quand il est atteint.",
       "point1": "Plafond de dépense par catégorie, avec alertes à 80 % et 100 %",
       "point2": "Objectifs d'épargne avec progression en temps réel",
       "point3": "Transactions récurrentes pour automatiser loyers, abonnements et salaires",
@@ -600,8 +600,8 @@
       "subtitle": "Des avis authentiques, laissés par de vrais utilisateurs de MyNkap."
     },
     "pricing": {
-      "title": "Des plans adaptés à vos besoins",
-      "subtitle": "Choisissez l'offre qui correspond le mieux à votre rythme de gestion financière.",
+      "title": "Tarifs",
+      "subtitle": "Gratuit pour commencer. Essentiel à 2 500 XAF par mois, Premium à 5 000 XAF par mois.",
       "recommended": "Recommandé",
       "free": {
         "name": "Gratuit",
@@ -639,8 +639,8 @@
       }
     },
     "final_cta": {
-      "title": "Prêt à reprendre le contrôle de vos finances ?",
-      "subtitle": "Rejoignez les utilisateurs qui gèrent déjà leur budget, leurs comptes Mobile Money et leur épargne depuis une seule application.",
+      "title": "Commencez par votre prochaine dépense",
+      "subtitle": "Le plan Gratuit couvre les comptes, les transactions, les budgets et les catégories, sans limite de durée.",
       "button": "Créer mon compte gratuitement"
     },
     "preview": {
@@ -706,8 +706,8 @@
     "claims_lost": "Créances perdues",
     "debts_overdue": "Dettes/créances en retard",
     "savings_abandoned": "Objectifs abandonnés",
-    "claims_lost_count_one": "{{count}} créance jamais remboursée, perdue pour {{montant}} — soyez plus prudent avant de prêter de l'argent à l'avenir (montant limité, garantie, ou remboursement échelonné)",
-    "claims_lost_count_other": "{{count}} créances jamais remboursées, perdues pour {{montant}} au total — soyez plus prudent avant de prêter de l'argent à l'avenir (montant limité, garantie, ou remboursement échelonné)",
+    "claims_lost_count_one": "{{count}} créance jamais remboursée, perdue pour {{montant}}. Soyez plus prudent avant de prêter de l'argent à l'avenir (montant limité, garantie, ou remboursement échelonné)",
+    "claims_lost_count_other": "{{count}} créances jamais remboursées, perdues pour {{montant}} au total. Soyez plus prudent avant de prêter de l'argent à l'avenir (montant limité, garantie, ou remboursement échelonné)",
     "debts_overdue_count_one": "{{count}} dette ou créance en retard sur son échéance",
     "debts_overdue_count_other": "{{count}} dettes ou créances en retard sur leur échéance",
     "savings_abandoned_count_one": "{{count}} objectif d'épargne abandonné",
@@ -1321,7 +1321,7 @@
       },
       "retours": {
         "title": "Retours des inactifs (Module 9)",
-        "subtitle": "Pourquoi les inscrits n'utilisent pas MyNkap — réponses au questionnaire envoyé par e-mail à J+3 et J+10",
+        "subtitle": "Pourquoi les inscrits n'utilisent pas MyNkap : réponses au questionnaire envoyé par e-mail à J+3 et J+10",
         "stat_sent": "Relances envoyées",
         "stat_clients": "Clients relancés",
         "stat_answers": "Réponses",

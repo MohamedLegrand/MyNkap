@@ -1,7 +1,7 @@
 {
   "seo": {
-    "landing_title": "MyNkap | Smart Financial Management, Budget & Mobile Money in Central Africa",
-    "landing_description": "MyNkap is your smart financial management app: track your budget, Orange Money and MTN MoMo accounts, and savings goals in one place, with an AI assistant that analyzes your spending. Built for Cameroon and Central Africa.",
+    "landing_title": "MyNkap: budget, Mobile Money and savings in Central Africa",
+    "landing_description": "Track your Orange Money, MTN MoMo and bank accounts and your cash in one place, in FCFA: budgets per category, savings goals and an assistant that answers from your spending. For Cameroon and Central Africa.",
     "landing_keywords": "personal finance management, smart financial management, budget management, financial management app, expense tracking, Mobile Money, Orange Money, MTN MoMo, savings goals, savings, AI finance assistant, budget Cameroon, Central Africa",
     "about_title": "About MyNkap | Personal Finance App for Central Africa",
     "about_description": "Discover MyNkap, the app that brings Mobile Money, bank accounts and cash together for a clear view of your personal finances in the CEMAC zone (XAF).",
@@ -85,7 +85,7 @@
     "register": "Sign up"
   },
   "footer": {
-    "description": "The smart financial analysis and budget tracking app built for the Central African market. Bring your Orange Money, MTN MoMo, bank card and cash accounts together in one place.",
+    "description": "Expense and budget tracking for Central Africa. Orange Money, MTN MoMo, bank card and cash in one main account, in FCFA.",
     "product_title": "Product",
     "updates": "Updates",
     "resources_title": "Resources",
@@ -521,11 +521,11 @@
   },
   "landing": {
     "trust": {
-      "tagline": "Built for everyday financial security and reliability",
+      "tagline": "What MyNkap guarantees about your data and balances",
       "xaf_title": "XAF",
       "xaf_desc": "Native Central African currency",
       "mobile_money_title": "Mobile Money",
-      "mobile_money_desc": "Orange Money & MTN MoMo built in",
+      "mobile_money_desc": "One account per Orange Money or MTN MoMo wallet",
       "zero_gap_title": "0 gap",
       "zero_gap_desc": "No balance inconsistency tolerated",
       "encrypted_title": "Encrypted connection",
@@ -566,15 +566,15 @@
       "title_part2": "",
       "description": "Orange Money on one phone, MTN MoMo on the other, a bank account and cash: MyNkap adds it all up in one main account, updated with every transaction.",
       "mobile_money_title": "Mobile Money",
-      "mobile_money_desc": "MTN MoMo and Orange Money built in to track your transfers and top-ups instantly.",
-      "savings_title": "Savings Accounts",
+      "mobile_money_desc": "One account per Orange Money or MTN MoMo wallet, to record your transfers and top-ups.",
+      "savings_title": "Savings accounts",
       "savings_desc": "Every savings goal gets its own dedicated savings account, created automatically."
     },
     "budgets": {
       "title_part1": "Budgets",
       "title_highlight": "and savings goals",
-      "title_part2": "that keep you on track",
-      "description": "Set a limit per category, follow your savings goals and let MyNkap warn you before you overspend: your money stays under control, month after month.",
+      "title_part2": "with alerts at 80% and 100%",
+      "description": "Set a limit per category and follow your savings goals. MyNkap warns you at 80% of the limit, then when it's reached.",
       "point1": "Spending limit per category, with alerts at 80% and 100%",
       "point2": "Savings goals with real-time progress",
       "point3": "Recurring transactions to automate rent, subscriptions and salaries",
@@ -601,8 +601,8 @@
       "subtitle": "Genuine reviews, left by real MyNkap users."
     },
     "pricing": {
-      "title": "Plans Tailored To Your Needs",
-      "subtitle": "Choose the plan that best fits your financial management pace.",
+      "title": "Pricing",
+      "subtitle": "Free to start. Essential at 2,500 XAF a month, Premium at 5,000 XAF a month.",
       "recommended": "Recommended",
       "free": {
         "name": "Free",
@@ -640,8 +640,8 @@
       }
     },
     "final_cta": {
-      "title": "Ready to take control of your finances?",
-      "subtitle": "Join the users already managing their budget, Mobile Money accounts and savings from a single app.",
+      "title": "Start with your next expense",
+      "subtitle": "The Free plan covers accounts, transactions, budgets and categories, with no time limit.",
       "button": "Create my free account"
     },
     "preview": {
@@ -707,8 +707,8 @@
     "claims_lost": "Claims lost",
     "debts_overdue": "Overdue debts/claims",
     "savings_abandoned": "Abandoned goals",
-    "claims_lost_count_one": "{{count}} claim never repaid, lost for {{montant}} — be more careful before lending money in the future (cap the amount, ask for collateral, or a repayment schedule)",
-    "claims_lost_count_other": "{{count}} claims never repaid, lost for {{montant}} in total — be more careful before lending money in the future (cap the amount, ask for collateral, or a repayment schedule)",
+    "claims_lost_count_one": "{{count}} claim never repaid, lost for {{montant}}. Be more careful before lending money in the future (cap the amount, ask for collateral, or a repayment schedule)",
+    "claims_lost_count_other": "{{count}} claims never repaid, lost for {{montant}} in total. Be more careful before lending money in the future (cap the amount, ask for collateral, or a repayment schedule)",
     "debts_overdue_count_one": "{{count}} debt or claim overdue",
     "debts_overdue_count_other": "{{count}} debts or claims overdue",
     "savings_abandoned_count_one": "{{count}} savings goal abandoned",
@@ -1322,7 +1322,7 @@
       },
       "retours": {
         "title": "Inactive users feedback (Module 9)",
-        "subtitle": "Why sign-ups don't use MyNkap — answers to the survey emailed at D+3 and D+10",
+        "subtitle": "Why sign-ups don't use MyNkap: answers to the survey emailed at D+3 and D+10",
         "stat_sent": "Reminders sent",
         "stat_clients": "Clients reminded",
         "stat_answers": "Answers",
