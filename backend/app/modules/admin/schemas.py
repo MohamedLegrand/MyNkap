@@ -45,7 +45,8 @@ class AdminClientDetail(BaseModel):
     statut_compte: str = "ACTIF"
     date_creation: datetime
     date_modification: datetime
-    
+    derniere_activite: Optional[datetime] = None
+
     # Résumé financier & statistiques
     solde_compte_principal: Decimal = Decimal("0.00")
     nombre_comptes_financiers: int = 0

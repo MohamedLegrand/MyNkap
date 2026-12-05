@@ -526,6 +526,7 @@ export const AdminDashboard: React.FC = () => {
                   <th className="p-4">{t('admin.dashboard.clients.th_main_balance')}</th>
                   <th className="p-4">{t('admin.dashboard.common.th_plan')}</th>
                   <th className="p-4">{t('admin.dashboard.common.th_status')}</th>
+                  <th className="p-4 whitespace-nowrap">{t('admin.dashboard.clients.th_created')}</th>
                   <th className="p-4 text-right">{t('admin.dashboard.common.th_actions')}</th>
                 </tr>
               </thead>
@@ -564,6 +565,10 @@ export const AdminDashboard: React.FC = () => {
                           <XCircle className="h-3 w-3" /> {t('admin.dashboard.common.suspended')}
                         </span>
                       )}
+                    </td>
+                    <td className="p-4 whitespace-nowrap text-muted-foreground tabular-nums">
+                      {new Date(c.date_creation).toLocaleDateString('fr-FR')}
+                      <span className="block text-[11px]">{new Date(c.date_creation).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>
                     </td>
                     <td className="p-4 text-right space-x-2">
                       <button

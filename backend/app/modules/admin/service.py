@@ -178,6 +178,7 @@ def obtenir_detail_client_admin(db: Session, id_client: int) -> AdminClientDetai
         statut_compte=client.statut_compte or "ACTIF",
         date_creation=client.date_creation,
         date_modification=client.date_modification,
+        derniere_activite=client.derniere_activite,
         solde_compte_principal=solde,
         nombre_comptes_financiers=nb_comptes,
         nombre_transactions=nb_tx,

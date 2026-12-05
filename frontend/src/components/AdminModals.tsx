@@ -470,7 +470,18 @@ export const ClientDetailModal: React.FC<ClientDetailModalProps> = ({ isOpen, id
               <div className="p-4 rounded-xl bg-muted/30 border border-border space-y-1 text-xs">
                 <p className="font-semibold text-foreground text-sm">{detail.first_name} {detail.last_name}</p>
                 <p className="text-muted-foreground">{detail.email} • {detail.phone}</p>
-                <p className="text-muted-foreground">{t('admin.modals.client_detail.client_since', { date: new Date(detail.date_creation).toLocaleDateString('fr-FR') })}</p>
+                <dl className="pt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                  <dt className="text-muted-foreground">{t('admin.modals.client_detail.created_at')}</dt>
+                  <dd className="text-foreground font-medium tabular-nums">
+                    {new Date(detail.date_creation).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })}
+                  </dd>
+                  <dt className="text-muted-foreground">{t('admin.modals.client_detail.last_activity')}</dt>
+                  <dd className="text-foreground tabular-nums">
+                    {detail.derniere_activite
+                      ? new Date(detail.derniere_activite).toLocaleString('fr-FR', { dateStyle: 'long', timeStyle: 'short' })
+                      : t('admin.modals.client_detail.never_active')}
+                  </dd>
+                </dl>
               </div>
 
               <div className="p-4 rounded-xl border border-border flex items-center justify-between gap-3">

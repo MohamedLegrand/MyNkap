@@ -642,14 +642,6 @@
       "title": "Commencez par votre prochaine dépense",
       "subtitle": "Le plan Gratuit couvre les comptes, les transactions, les budgets et les catégories, sans limite de durée.",
       "button": "Créer mon compte gratuitement"
-    },
-    "preview": {
-      "total": "Solde total",
-      "cash": "Espèces",
-      "today": "Aujourd'hui",
-      "taxi": "Taxi",
-      "market": "Marché Mokolo",
-      "salary": "Salaire de novembre"
     }
   },
   "analyse": {
@@ -1125,7 +1117,6 @@
         "not_found": "Client introuvable.",
         "status_active": "Compte actif",
         "status_suspended": "Compte suspendu",
-        "client_since": "Client depuis le {{date}}",
         "main_balance": "Solde principal",
         "current_plan": "Plan actuel",
         "financial_accounts": "Comptes financiers",
@@ -1135,7 +1126,10 @@
         "assign_plan": "Attribuer ce plan",
         "plan_assigned_success": "Plan attribué avec succès.",
         "error_assign": "Attribution du plan impossible.",
-        "status_deactivated": "Compte désactivé"
+        "status_deactivated": "Compte désactivé",
+        "created_at": "Compte créé le",
+        "last_activity": "Dernière activité",
+        "never_active": "Aucune activité enregistrée"
       },
       "plan": {
         "title_edit": "Modifier le plan",
@@ -1222,7 +1216,8 @@
         "none": "Aucun client.",
         "confirm_deactivate": "Désactiver ce compte ? Le client ne pourra plus se connecter (ses données sont conservées) et vous pourrez le réactiver à tout moment.",
         "phone_to_check": "à vérifier",
-        "phone_to_check_help": "Numéro enregistré avant le contrôle du format : à confirmer avec le client."
+        "phone_to_check_help": "Numéro enregistré avant le contrôle du format : à confirmer avec le client.",
+        "th_created": "Inscrit le"
       },
       "admins": {
         "title": "Équipe administrateur (Module 2)",

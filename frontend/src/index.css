@@ -178,3 +178,32 @@
     -webkit-tap-highlight-color: transparent;
   }
 }
+
+@utility animate-marquee {
+  /* Bandeau de l'accueil qui défile en continu. La piste contient deux
+     copies de la liste ; translateX(-50%) avance d'une copie, ce qui rend
+     la boucle invisible. */
+  animation: marquee 38s linear infinite;
+}
+
+@utility marquee-fade {
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mouvement réduit demandé par le système : le bandeau reste immobile. */
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+

@@ -413,6 +413,7 @@ export interface AdminClientDetail {
   statut_compte: 'ACTIF' | 'SUSPENDU' | 'DESACTIVE';
   date_creation: string;
   date_modification: string;
+  derniere_activite?: string | null;
   solde_compte_principal: number;
   nombre_comptes_financiers: number;
   nombre_transactions: number;

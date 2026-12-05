@@ -465,67 +465,6 @@ const AvisPublicsSection = () => {
   );
 };
 
-// Aperçu de l'application dans l'accueil : un vrai écran MyNkap avec des
-// données plausibles (comptes Mobile Money, espèces, opérations du jour),
-// pas une illustration. Les montants sont des exemples.
-const APERCU_COMPTES = [
-  { nom: 'Orange Money', solde: 112000, couleur: 'bg-[#FF7900]' },
-  { nom: 'MTN MoMo', solde: 86500, couleur: 'bg-[#FFCC00]' },
-  { nom: 'cash', solde: 50000, couleur: 'bg-forest-500' },
-];
-const APERCU_OPERATIONS = [
-  { cle: 'taxi', montant: -1500, compte: 'Orange Money' },
-  { cle: 'market', montant: -8200, compte: 'cash' },
-  { cle: 'salary', montant: 185000, compte: 'MTN MoMo' },
-];
-const fcfa = (n: number) => `${n.toLocaleString('fr-FR')} FCFA`;
-
-const ApercuApplication = () => {
-  const { t } = useTranslation();
-  const nomCompte = (nom: string) => (nom === 'cash' ? t('landing.preview.cash') : nom);
-  const total = APERCU_COMPTES.reduce((somme, c) => somme + c.solde, 0);
-  return (
-    <div className="w-full max-w-md lg:ml-auto rounded-2xl border border-border bg-card shadow-sm" aria-hidden="true">
-      <div className="p-6 border-b border-border">
-        <p className="text-sm text-muted-foreground">{t('landing.preview.total')}</p>
-        <p className="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{fcfa(total)}</p>
-        <div className="mt-4 flex h-2 overflow-hidden rounded-full bg-muted">
-          {APERCU_COMPTES.map((c) => (
-            <span key={c.nom} className={c.couleur} style={{ width: `${(c.solde / total) * 100}%` }} />
-          ))}
-        </div>
-        <ul className="mt-4 space-y-2">
-          {APERCU_COMPTES.map((c) => (
-            <li key={c.nom} className="flex items-center justify-between text-sm">
-              <span className="flex items-center gap-2 text-muted-foreground">
-                <span className={`h-2 w-2 rounded-full ${c.couleur}`} />
-                {nomCompte(c.nom)}
-              </span>
-              <span className="tabular-nums">{fcfa(c.solde)}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="p-6">
-        <p className="text-sm font-medium mb-3">{t('landing.preview.today')}</p>
-        <ul className="divide-y divide-border">
-          {APERCU_OPERATIONS.map((o) => (
-            <li key={o.cle} className="flex items-center justify-between py-2.5 text-sm">
-              <div>
-                <p>{t(`landing.preview.${o.cle}`)}</p>
-                <p className="text-xs text-muted-foreground">{nomCompte(o.compte)}</p>
-              </div>
-              <span className={`tabular-nums ${o.montant > 0 ? 'text-forest-600 dark:text-forest-400' : 'text-foreground'}`}>
-                {o.montant > 0 ? '+' : '−'}{fcfa(Math.abs(o.montant))}
-              </span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
-};
-
 const LandingPage = () => {
   const { t } = useTranslation();
   return (
@@ -540,50 +479,48 @@ const LandingPage = () => {
       {/* 1. Header (Navigation) */}
       <SiteHeader />
 
-      {/* Accueil : le texte à gauche, un aperçu de l'application à droite */}
-      <section className="pt-12 pb-16 md:pt-20 md:pb-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
-          <div className="space-y-6 max-w-xl">
-            <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight leading-[1.1] text-balance">
-              {t('landing.hero.title')}
-            </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
-              {t('landing.hero.subtitle')}
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-2">
-              <Link
-                to="/register"
-                className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3 px-6 rounded-xl transition-colors"
-              >
-                {t('landing.hero.cta_primary')}
-              </Link>
-              <a
-                href="#ia"
-                className="text-foreground font-medium py-3 px-4 rounded-xl hover:bg-muted transition-colors"
-              >
-                {t('landing.hero.cta_secondary')}
-              </a>
-            </div>
+      {/* Accueil : texte seul, centré */}
+      <section className="pt-16 pb-20 md:pt-24 md:pb-28">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.1] text-balance">
+            {t('landing.hero.title')}
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            {t('landing.hero.subtitle')}
+          </p>
+          <div className="flex flex-wrap justify-center items-center gap-3 pt-2">
+            <Link
+              to="/register"
+              className="bg-primary hover:bg-primary/90 text-primary-foreground font-medium py-3 px-6 rounded-xl transition-colors"
+            >
+              {t('landing.hero.cta_primary')}
+            </Link>
+            <a
+              href="#ia"
+              className="bg-card hover:bg-muted text-foreground border border-border font-medium py-3 px-6 rounded-xl transition-colors"
+            >
+              {t('landing.hero.cta_secondary')}
+            </a>
           </div>
-          <ApercuApplication />
         </div>
       </section>
 
-      {/* Ce que MyNkap garantit, en une ligne de faits */}
-      <section className="py-10 bg-muted border-y border-border">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-sm text-muted-foreground mb-6">{t('landing.trust.tagline')}</p>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-5">
-            {TRUST_PILLS.map((pill) => (
-              <li key={pill.key} className="flex items-start gap-3">
-                <pill.icon className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
-                <div className="leading-snug">
-                  <span className="block text-sm font-medium text-foreground">{t(`landing.trust.${pill.key}_title`)}</span>
-                  <span className="block text-sm text-muted-foreground">{t(`landing.trust.${pill.key}_desc`)}</span>
+      {/* Bandeau qui défile : XAF, Mobile Money et les garanties de MyNkap */}
+      <section className="py-10 bg-muted border-y border-border overflow-hidden">
+        <p className="text-center text-sm text-muted-foreground mb-6 px-4">{t('landing.trust.tagline')}</p>
+        <div className="relative w-full marquee-fade">
+          <div className="flex w-max animate-marquee">
+            {[...TRUST_PILLS, ...TRUST_PILLS].map((pill, idx) => (
+              <div key={idx} className="flex items-center gap-3 pr-10 shrink-0" aria-hidden={idx >= TRUST_PILLS.length}>
+                <pill.icon className="h-5 w-5 text-primary shrink-0" />
+                <div className="text-left leading-tight">
+                  <span className="block text-sm font-semibold text-foreground whitespace-nowrap">{t(`landing.trust.${pill.key}_title`)}</span>
+                  <span className="block text-xs text-muted-foreground whitespace-nowrap">{t(`landing.trust.${pill.key}_desc`)}</span>
                 </div>
-              </li>
+                <span className="text-border pl-7 select-none">•</span>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 

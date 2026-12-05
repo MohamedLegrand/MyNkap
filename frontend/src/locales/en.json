@@ -643,14 +643,6 @@
       "title": "Start with your next expense",
       "subtitle": "The Free plan covers accounts, transactions, budgets and categories, with no time limit.",
       "button": "Create my free account"
-    },
-    "preview": {
-      "total": "Total balance",
-      "cash": "Cash",
-      "today": "Today",
-      "taxi": "Taxi",
-      "market": "Mokolo market",
-      "salary": "November salary"
     }
   },
   "analyse": {
@@ -1126,7 +1118,6 @@
         "not_found": "Client not found.",
         "status_active": "Active account",
         "status_suspended": "Suspended account",
-        "client_since": "Client since {{date}}",
         "main_balance": "Main balance",
         "current_plan": "Current plan",
         "financial_accounts": "Financial accounts",
@@ -1136,7 +1127,10 @@
         "assign_plan": "Assign this plan",
         "plan_assigned_success": "Plan assigned successfully.",
         "error_assign": "Could not assign the plan.",
-        "status_deactivated": "Account Deactivated"
+        "status_deactivated": "Account Deactivated",
+        "created_at": "Account created",
+        "last_activity": "Last activity",
+        "never_active": "No activity recorded"
       },
       "plan": {
         "title_edit": "Edit plan",
@@ -1223,7 +1217,8 @@
         "none": "No clients.",
         "confirm_deactivate": "Deactivate this account? The client will no longer be able to sign in (their data is kept) and you can reactivate it at any time.",
         "phone_to_check": "to check",
-        "phone_to_check_help": "Number saved before format checks: confirm it with the client."
+        "phone_to_check_help": "Number saved before format checks: confirm it with the client.",
+        "th_created": "Signed up"
       },
       "admins": {
         "title": "Admin Team (Module 2)",
