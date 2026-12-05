@@ -119,7 +119,7 @@ export const DetteModal: React.FC<DetteModalProps> = ({ isOpen, onClose, onSucce
             <button
               type="button"
               onClick={() => setType('DETTE')}
-              className={`py-2.5 rounded-lg text-xs font-bold transition-all ${
+              className={`py-2.5 rounded-lg text-xs font-bold transition ${
                 type === 'DETTE' ? 'bg-destructive text-destructive-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -128,7 +128,7 @@ export const DetteModal: React.FC<DetteModalProps> = ({ isOpen, onClose, onSucce
             <button
               type="button"
               onClick={() => setType('CREANCE')}
-              className={`py-2.5 rounded-lg text-xs font-bold transition-all ${
+              className={`py-2.5 rounded-lg text-xs font-bold transition ${
                 type === 'CREANCE' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
               }`}
             >

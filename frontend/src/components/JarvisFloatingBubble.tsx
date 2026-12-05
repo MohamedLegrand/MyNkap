@@ -27,7 +27,7 @@ export const JarvisFloatingBubble: React.FC = () => {
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         title={t('dashboard.nav.jarvis')}
-        className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-6 right-4 sm:right-6 z-50 h-14 w-14 rounded-full bg-secondary text-secondary-foreground shadow-xl flex items-center justify-center hover:scale-105 active:scale-95 transition-transform"
+        className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] md:bottom-6 right-4 sm:right-6 z-50 h-14 w-14 rounded-full bg-secondary text-secondary-foreground shadow-xl flex items-center justify-center hover:bg-secondary/90 active:scale-95 transition-transform"
       >
         {isOpen ? <X className="h-6 w-6" /> : <Bot className="h-6 w-6" />}
       </button>

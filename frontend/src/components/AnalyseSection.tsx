@@ -156,7 +156,7 @@ const ScoreFinancier: React.FC<{ score: number | null }> = ({ score }) => {
       {score !== null && (
         <div className="w-28 shrink-0 bg-muted h-2.5 rounded-full overflow-hidden">
           <div
-            className={`h-full rounded-full transition-all duration-300 ${
+            className={`h-full rounded-full transition duration-300 ${
               score >= 70 ? 'bg-forest-500' : score >= 40 ? 'bg-amber-500' : 'bg-destructive'
             }`}
             style={{ width: `${Math.min(Math.max(score, 0), 100)}%` }}
@@ -268,7 +268,7 @@ const RenduHabitudes: React.FC<{ resultats: Record<string, unknown> }> = ({ resu
               </span>
             </div>
             <div className="w-full bg-muted h-2 rounded-full overflow-hidden">
-              <div className="h-full rounded-full transition-all duration-300" style={{ width: `${ligne.pourcentage}%`, background: PALETTE[i % PALETTE.length] }} />
+              <div className="h-full rounded-full transition duration-300" style={{ width: `${ligne.pourcentage}%`, background: PALETTE[i % PALETTE.length] }} />
             </div>
           </div>
         ))}
@@ -900,7 +900,7 @@ const RenduPrediction: React.FC<RenduPredictionProps> = ({ prediction, historiqu
             <div className="flex items-center gap-2.5 shrink-0">
               <div className="w-24 bg-muted h-2 rounded-full overflow-hidden">
                 <div
-                  className="h-full rounded-full transition-all duration-300"
+                  className="h-full rounded-full transition duration-300"
                   style={{ width: `${Math.round(prediction.niveau_confiance * 100)}%`, background: niveauConfianceCouleur(prediction.niveau_confiance) }}
                 />
               </div>

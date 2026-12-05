@@ -320,7 +320,7 @@ export const JarvisWidget: React.FC<JarvisWidgetProps> = ({ typeAnalyse, typeAna
   const enCours = isSending || isTranscribing;
 
   return (
-    <div id="jarvis-widget" className="bg-linear-to-b from-secondary/10 via-card to-card rounded-2xl border border-secondary/30 p-5 shadow-xs space-y-4">
+    <div id="jarvis-widget" className="bg-card rounded-2xl border border-border p-5 shadow-xs space-y-4">
       <div className="flex items-center justify-between pb-2 border-b border-border">
         <div className="flex items-center gap-2.5">
           <div className="p-2 rounded-xl bg-secondary text-secondary-foreground shadow-xs">

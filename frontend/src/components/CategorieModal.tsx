@@ -111,7 +111,7 @@ export const CategorieModal: React.FC<CategorieModalProps> = ({ isOpen, onClose,
                 type="button"
                 disabled={modeEdition}
                 onClick={() => setType('DEPENSE')}
-                className={`py-2.5 rounded-lg text-xs font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed ${
+                className={`py-2.5 rounded-lg text-xs font-bold transition disabled:opacity-60 disabled:cursor-not-allowed ${
                   type === 'DEPENSE' ? 'bg-destructive text-destructive-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -121,7 +121,7 @@ export const CategorieModal: React.FC<CategorieModalProps> = ({ isOpen, onClose,
                 type="button"
                 disabled={modeEdition}
                 onClick={() => setType('REVENU')}
-                className={`py-2.5 rounded-lg text-xs font-bold transition-all disabled:opacity-60 disabled:cursor-not-allowed ${
+                className={`py-2.5 rounded-lg text-xs font-bold transition disabled:opacity-60 disabled:cursor-not-allowed ${
                   type === 'REVENU' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -139,7 +139,7 @@ export const CategorieModal: React.FC<CategorieModalProps> = ({ isOpen, onClose,
                   type="button"
                   title={slug}
                   onClick={() => setIcone(slug)}
-                  className={`aspect-square rounded-xl flex items-center justify-center border transition-all ${
+                  className={`aspect-square rounded-xl flex items-center justify-center border transition ${
                     icone === slug
                       ? 'border-primary bg-primary/10 text-primary ring-2 ring-primary/40'
                       : 'border-border text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -160,8 +160,8 @@ export const CategorieModal: React.FC<CategorieModalProps> = ({ isOpen, onClose,
                   type="button"
                   title={t(c.labelKey)}
                   onClick={() => setCouleur(c.valeur)}
-                  className={`h-8 w-8 rounded-full transition-all ${
-                    couleur === c.valeur ? 'ring-2 ring-offset-2 ring-offset-card ring-foreground' : 'hover:scale-110'
+                  className={`h-8 w-8 rounded-full transition ${
+                    couleur === c.valeur ? 'ring-2 ring-offset-2 ring-offset-card ring-foreground' : 'hover:ring-2 hover:ring-offset-2 hover:ring-offset-card hover:ring-border'
                   }`}
                   style={{ backgroundColor: c.valeur }}
                 />

@@ -306,7 +306,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                       type="button"
                       onClick={() => setPlanChoisi(p.nom as 'ESSENTIEL' | 'PREMIUM')}
                       disabled={planActuel === p.nom}
-                      className={`text-left p-4 rounded-2xl border-2 transition-all space-y-2 ${
+                      className={`text-left p-4 rounded-2xl border-2 transition space-y-2 ${
                         planChoisi === p.nom
                           ? 'border-primary bg-primary/5 shadow-md'
                           : 'border-border hover:border-primary/40'
@@ -340,7 +340,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                     <button
                       type="button"
                       onClick={() => setCycle('MENSUEL')}
-                      className={`py-2.5 rounded-lg text-xs font-bold transition-all ${
+                      className={`py-2.5 rounded-lg text-xs font-bold transition ${
                         cycle === 'MENSUEL' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
@@ -349,7 +349,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                     <button
                       type="button"
                       onClick={() => setCycle('ANNUEL')}
-                      className={`py-2.5 rounded-lg text-xs font-bold transition-all ${
+                      className={`py-2.5 rounded-lg text-xs font-bold transition ${
                         cycle === 'ANNUEL' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >
@@ -362,7 +362,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                   type="button"
                   onClick={handleContinuer}
                   disabled={planActuel === planChoisi}
-                  className="w-full py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 transition-all disabled:opacity-50"
+                  className="w-full py-3 px-4 rounded-xl bg-primary text-primary-foreground text-sm font-bold shadow-md hover:bg-primary/95 transition disabled:opacity-50"
                 >
                   {t('modals.plan_upgrade.continue', { montant: montant.toLocaleString('fr-FR'), periode: cycle === 'MENSUEL' ? t('modals.plan_upgrade.month_short') : t('modals.plan_upgrade.year_short') })}
                 </button>
@@ -412,7 +412,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                   <button
                     type="button"
                     onClick={() => setMethode('MOBILE_MONEY')}
-                    className={`py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                    className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                       methode === 'MOBILE_MONEY' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -422,7 +422,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                   <button
                     type="button"
                     onClick={() => setMethode('CARTE')}
-                    className={`py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                    className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                       methode === 'CARTE' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -461,7 +461,7 @@ export const PlanUpgradeModal: React.FC<PlanUpgradeModalProps> = ({ isOpen, onCl
                       key={op}
                       type="button"
                       onClick={() => setOperator(op)}
-                      className={`py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                      className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                         operator === op ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >

@@ -57,7 +57,6 @@ import { CategorieBadge } from '../components/CategorieBadge';
 import { AvisModal } from '../components/AvisModal';
 import { SettingsSection } from '../components/SettingsSection';
 import { api } from '../services/api';
-import { useAuthStore } from '../store';
 import { LockedFeatureBanner } from '../components/LockedFeatureBanner';
 import type {
   Abonnement,
@@ -102,7 +101,7 @@ const joursRestantsEssai = (dateFin: string): number =>
   Math.max(0, Math.ceil((new Date(dateFin).getTime() - Date.now()) / 86_400_000));
 
 export const ClientDashboard: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // Retour d'un paiement par carte bancaire : Flocash redirige vers
   // /dashboard?carte=recharge|abonnement&ref=<id>[&annule=1]. On rouvre un
   // écran de suivi qui interroge le backend jusqu'au statut définitif.
@@ -147,7 +146,6 @@ export const ClientDashboard: React.FC = () => {
   const [isObjectifModalOpen, setIsObjectifModalOpen] = useState(false);
   const [detteOperation, setDetteOperation] = useState<Dette | null>(null);
   const [objectifOperation, setObjectifOperation] = useState<{ objectif: ObjectifEpargne; operation: 'alimenter' | 'retirer' | 'abandonner' } | null>(null);
-  const client = useAuthStore((state) => state.client);
 
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -454,38 +452,31 @@ export const ClientDashboard: React.FC = () => {
           la Vue d'ensemble — les autres sections (Comptes, Paramètres...)
           affichent directement leur propre contenu, sans ce récapitulatif. */}
       {activeTab === 'overview' && (
-      <div className="relative overflow-hidden rounded-2xl bg-linear-to-r from-primary via-forest-600 to-secondary p-6 sm:p-8 text-white shadow-xl">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-black tracking-tight">
-              {t('overview.greeting', { nom: client?.first_name ?? '' })}
+      <section className="rounded-2xl border border-border bg-card p-6 sm:p-8">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-1">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-foreground first-letter:uppercase">
+              {new Date().toLocaleDateString(i18n.language, { month: 'long', year: 'numeric' })}
             </h2>
-            <p className="text-sm text-white/80 max-w-xl leading-relaxed">
-              {t('overview.summary_prefix')}{' '}
-              <strong className="text-violet-300 font-black text-base">
-                {comptePrincipal ? formatMontant(Number(comptePrincipal.solde_total)) : '—'}
-              </strong>{' '}
-              {t('overview.summary_suffix', { count: comptesActifs.length })}
+            <p className="text-sm text-muted-foreground">
+              {t('overview.balance_accounts', { count: comptesActifs.length })}
             </p>
           </div>
 
           {/* La transaction (barre du haut) et l'upgrade (barre latérale) ont
               chacun un emplacement unique ailleurs dans le dashboard — seule
-              l'action propre à cette bannière (JARVIS) reste ici, pour
-              éviter les boutons redondants à plusieurs endroits de l'écran. */}
+              l'action propre à cette bannière (JARVIS) reste ici. */}
           {abonnement?.plan.acces_jarvis && (
-            <div className="flex flex-wrap gap-3">
-              <button
-                onClick={() => setActiveTab('jarvis')}
-                className="bg-white/15 hover:bg-white/25 text-white font-bold text-xs py-3 px-5 rounded-xl border border-white/25 backdrop-blur-md transition-all flex items-center gap-2"
-              >
-                <Bot className="h-4 w-4" />
-                <span>{t('overview.ask_jarvis')}</span>
-              </button>
-            </div>
+            <button
+              onClick={() => setActiveTab('jarvis')}
+              className="self-start md:self-auto inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-medium text-foreground hover:bg-muted transition-colors"
+            >
+              <Bot className="h-4 w-4 text-muted-foreground" />
+              <span>{t('overview.ask_jarvis')}</span>
+            </button>
           )}
         </div>
-      </div>
+      </section>
       )}
 
       {/* Bandeau d'annonce de l'essai Premium 7 jours — l'accès est déjà
@@ -518,7 +509,7 @@ export const ClientDashboard: React.FC = () => {
                 }
                 setIsUpgradeModalOpen(true);
               }}
-              className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-5 rounded-xl shadow-md transition-all whitespace-nowrap"
+              className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-5 rounded-xl shadow-md transition whitespace-nowrap"
             >
               {t('overview.enjoy_premium')}
             </button>
@@ -545,7 +536,7 @@ export const ClientDashboard: React.FC = () => {
           </div>
           <button
             onClick={() => setIsAvisModalOpen(true)}
-            className="bg-card hover:bg-accent border border-border text-foreground font-bold text-xs py-2.5 px-5 rounded-xl shadow-xs transition-all whitespace-nowrap shrink-0"
+            className="bg-card hover:bg-accent border border-border text-foreground font-bold text-xs py-2.5 px-5 rounded-xl shadow-xs transition whitespace-nowrap shrink-0"
           >
             {t('overview.avis_cta')}
           </button>
@@ -574,11 +565,11 @@ export const ClientDashboard: React.FC = () => {
             <div className="bg-card p-5 rounded-2xl border border-border shadow-xs hover:shadow-md transition-shadow relative overflow-hidden">
               <div className="flex justify-between items-start mb-3">
                 <span className="text-xs font-bold text-muted-foreground uppercase tracking-wider">{t('overview.total_balance')}</span>
-                <div className="p-2 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400">
+                <div className="p-2 rounded-xl bg-muted text-muted-foreground">
                   <Wallet className="h-5 w-5" />
                 </div>
               </div>
-              <p className="text-2xl sm:text-3xl font-black tracking-tight text-violet-600 dark:text-violet-400 tabular-nums">
+              <p className="text-2xl sm:text-3xl font-black tracking-tight text-foreground tabular-nums">
                 {comptePrincipal ? Number(comptePrincipal.solde_total).toLocaleString('fr-FR') : '—'}{' '}
                 <span className="text-xs font-bold text-muted-foreground">XAF</span>
               </p>
@@ -797,7 +788,7 @@ export const ClientDashboard: React.FC = () => {
                     {comptesActifs.map((acc) => (
                       <div
                         key={acc.id_compte}
-                        className="p-4 rounded-2xl border bg-card shadow-xs hover:shadow-md transition-all space-y-3"
+                        className="p-4 rounded-2xl border bg-card shadow-xs hover:shadow-md transition space-y-3"
                       >
                         <div className="flex items-center justify-between">
                           <div className="flex items-center gap-2.5">
@@ -903,7 +894,7 @@ export const ClientDashboard: React.FC = () => {
                           </div>
 
                           <div className="w-full bg-muted h-2.5 rounded-full overflow-hidden">
-                            <div className={`h-full rounded-full transition-all duration-300 ${color}`} style={{ width: `${Math.min(percent, 100)}%` }} />
+                            <div className={`h-full rounded-full transition duration-300 ${color}`} style={{ width: `${Math.min(percent, 100)}%` }} />
                           </div>
 
                           {b.est_depasse && (
@@ -946,7 +937,7 @@ export const ClientDashboard: React.FC = () => {
                           <span className="font-black text-forest-600 dark:text-forest-400">{Math.round(g.pourcentage_atteint)}%</span>
                         </div>
                         <div className="w-full bg-muted h-2 rounded-full overflow-hidden">
-                          <div className="bg-forest-500 h-full rounded-full transition-all" style={{ width: `${Math.min(g.pourcentage_atteint, 100)}%` }} />
+                          <div className="bg-forest-500 h-full rounded-full transition" style={{ width: `${Math.min(g.pourcentage_atteint, 100)}%` }} />
                         </div>
                         <div className="flex justify-between text-[11px] text-muted-foreground">
                           <span>{t('savings.current_amount')} : {formatMontant(Number(g.montant_actuel))}</span>
@@ -1222,7 +1213,7 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
           {comptesActifs.length >= 2 && (
             <button
               onClick={onOpenTransfertModal}
-              className="bg-muted hover:bg-accent text-foreground font-bold text-xs py-2.5 px-4 rounded-xl border border-border transition-all flex items-center gap-2"
+              className="bg-muted hover:bg-accent text-foreground font-bold text-xs py-2.5 px-4 rounded-xl border border-border transition flex items-center gap-2"
             >
               <ArrowRightLeft className="h-4 w-4" />
               <span>{t('accounts.transfer_between')}</span>
@@ -1230,7 +1221,7 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
           )}
           <button
             onClick={onOpenCompteModal}
-            className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all flex items-center gap-2"
+            className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
           >
             <Plus className="h-4 w-4" />
             <span>{t('accounts.create')}</span>
@@ -1249,7 +1240,7 @@ const ComptesSection: React.FC<ComptesSectionProps> = ({
           {comptes.map((acc) => (
             <div
               key={acc.id_compte}
-              className={`p-4 rounded-2xl border bg-card shadow-xs hover:shadow-md transition-all space-y-3 ${!acc.est_actif ? 'opacity-60' : ''}`}
+              className={`p-4 rounded-2xl border bg-card shadow-xs hover:shadow-md transition space-y-3 ${!acc.est_actif ? 'opacity-60' : ''}`}
             >
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -1394,7 +1385,7 @@ const BudgetsSection: React.FC<BudgetsSectionProps> = ({
           </h3>
           <button
             onClick={onOpenCategorieModal}
-            className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all flex items-center gap-2"
+            className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
           >
             <Plus className="h-4 w-4" />
             <span>{t('categories.create')}</span>
@@ -1445,7 +1436,7 @@ const BudgetsSection: React.FC<BudgetsSectionProps> = ({
           </h3>
           <button
             onClick={onOpenBudgetModal}
-            className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2 px-3.5 rounded-xl shadow-md transition-all flex items-center gap-2"
+            className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2 px-3.5 rounded-xl shadow-md transition flex items-center gap-2"
           >
             <Plus className="h-3.5 w-3.5" />
             <span>{t('budgets.define')}</span>
@@ -1484,7 +1475,7 @@ const BudgetsSection: React.FC<BudgetsSectionProps> = ({
                     </div>
                   </div>
                   <div className="w-full bg-muted h-2.5 rounded-full overflow-hidden">
-                    <div className={`h-full rounded-full transition-all duration-300 ${color}`} style={{ width: `${Math.min(percent, 100)}%` }} />
+                    <div className={`h-full rounded-full transition duration-300 ${color}`} style={{ width: `${Math.min(percent, 100)}%` }} />
                   </div>
                   {b.est_actif && b.est_depasse && (
                     <p className="text-[11px] font-bold text-destructive flex items-center gap-1 pt-0.5">
@@ -1567,7 +1558,7 @@ const TransactionsSection: React.FC<TransactionsSectionProps> = ({ transactions,
         <div className="flex items-center gap-3 text-xs">
           <button
             onClick={onOpenTransactionModal}
-            className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all flex items-center gap-2"
+            className="bg-primary hover:bg-primary/95 text-primary-foreground font-semibold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
           >
             <Plus className="h-4 w-4" />
             <span>{t('transactions.make')}</span>
@@ -1773,7 +1764,7 @@ const DettesSection: React.FC<DettesSectionProps> = ({ dettes, onOpenDetteModal,
         </h3>
         <button
           onClick={onOpenDetteModal}
-          className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all flex items-center gap-2"
+          className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
         >
           <Plus className="h-4 w-4" />
           <span>{t('debts.declare')}</span>
@@ -1813,7 +1804,7 @@ const EpargneSection: React.FC<EpargneSectionProps> = ({ objectifs, onOpenObject
         </h3>
         <button
           onClick={onOpenObjectifModal}
-          className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all flex items-center gap-2"
+          className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2"
         >
           <Plus className="h-4 w-4" />
           <span>{t('savings.create')}</span>
@@ -1835,7 +1826,7 @@ const EpargneSection: React.FC<EpargneSectionProps> = ({ objectifs, onOpenObject
                   <span className="font-black text-forest-600 dark:text-forest-400 text-sm">{Math.round(o.pourcentage_atteint)}%</span>
                 </div>
                 <div className="w-full bg-muted h-2.5 rounded-full overflow-hidden">
-                  <div className="bg-forest-500 h-full rounded-full transition-all" style={{ width: `${Math.min(o.pourcentage_atteint, 100)}%` }} />
+                  <div className="bg-forest-500 h-full rounded-full transition" style={{ width: `${Math.min(o.pourcentage_atteint, 100)}%` }} />
                 </div>
                 <div className="flex justify-between text-xs text-muted-foreground">
                   <span>{t('savings.current_amount')} : <strong className="text-foreground">{Number(o.montant_actuel).toLocaleString('fr-FR')}</strong> XAF</span>
@@ -1996,7 +1987,7 @@ const RapportsSection: React.FC<RapportsSectionProps> = ({ rapports, plan, onGen
           <button
             onClick={handleGenerer}
             disabled={isSubmitting}
-            className="w-full sm:w-auto bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-sm py-2.5 px-5 rounded-xl shadow-md transition-all flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full sm:w-auto bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-sm py-2.5 px-5 rounded-xl shadow-md transition flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             <span>{t('reports.generate_button')}</span>
@@ -2039,7 +2030,7 @@ const RapportsSection: React.FC<RapportsSectionProps> = ({ rapports, plan, onGen
                       title={t('reports.refresh_status')}
                       className="text-xs font-bold text-muted-foreground hover:text-foreground flex items-center gap-1.5 disabled:opacity-50"
                     >
-                      {idEnActualisation === r.id_rapport ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Clock className="h-3.5 w-3.5 animate-pulse" />}
+                      {idEnActualisation === r.id_rapport ? <RefreshCw className="h-3.5 w-3.5 animate-spin" /> : <Clock className="h-3.5 w-3.5" />}
                       <span>{t('reports.in_progress')}</span>
                     </button>
                   )}

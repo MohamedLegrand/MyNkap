@@ -143,7 +143,7 @@ export const AutomatisationsSection: React.FC<AutomatisationsSectionProps> = ({
               <button
                 onClick={() => setIsRecurrenceModalOpen(true)}
                 disabled={comptesActifs.length === 0}
-                className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition-all flex items-center gap-2 disabled:opacity-50"
+                className="bg-primary hover:bg-primary/95 text-primary-foreground font-bold text-xs py-2.5 px-4 rounded-xl shadow-md transition flex items-center gap-2 disabled:opacity-50"
               >
                 <Plus className="h-4 w-4" />
                 <span>{t('modals.transaction_recurrente.submit')}</span>

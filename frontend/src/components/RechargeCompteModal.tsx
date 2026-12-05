@@ -207,7 +207,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
                   <button
                     type="button"
                     onClick={() => setMethode('MOBILE_MONEY')}
-                    className={`py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                    className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                       methode === 'MOBILE_MONEY' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -217,7 +217,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
                   <button
                     type="button"
                     onClick={() => setMethode('CARTE')}
-                    className={`py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                    className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                       methode === 'CARTE' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                     }`}
                   >
@@ -269,7 +269,7 @@ export const RechargeCompteModal: React.FC<RechargeCompteModalProps> = ({ isOpen
                       key={op}
                       type="button"
                       onClick={() => setOperator(op)}
-                      className={`py-2.5 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5 ${
+                      className={`py-2.5 rounded-lg text-xs font-bold transition flex items-center justify-center gap-1.5 ${
                         operator === op ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'
                       }`}
                     >

@@ -143,10 +143,10 @@ export const TransactionRecurrenteModal: React.FC<TransactionRecurrenteModalProp
           <form onSubmit={handleSubmit} className="p-6 space-y-4">
             {!modeEdition && (
               <div className="grid grid-cols-2 gap-3 p-1 bg-muted rounded-xl">
-                <button type="button" onClick={() => setType('DEPENSE')} className={`py-2.5 rounded-lg text-xs font-bold transition-all ${type === 'DEPENSE' ? 'bg-destructive text-destructive-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
+                <button type="button" onClick={() => setType('DEPENSE')} className={`py-2.5 rounded-lg text-xs font-bold transition ${type === 'DEPENSE' ? 'bg-destructive text-destructive-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
                   {t('categories.expense')}
                 </button>
-                <button type="button" onClick={() => setType('REVENU')} className={`py-2.5 rounded-lg text-xs font-bold transition-all ${type === 'REVENU' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
+                <button type="button" onClick={() => setType('REVENU')} className={`py-2.5 rounded-lg text-xs font-bold transition ${type === 'REVENU' ? 'bg-primary text-primary-foreground shadow-xs' : 'text-muted-foreground hover:text-foreground'}`}>
                   {t('categories.income')}
                 </button>
               </div>

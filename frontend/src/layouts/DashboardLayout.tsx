@@ -192,9 +192,9 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
                 onClick={() => {
                   onTabChange?.(item.id);
                 }}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition-all ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${
                   isActive
-                    ? 'bg-primary text-primary-foreground shadow-md shadow-primary/20'
+                    ? 'bg-primary text-primary-foreground'
                     : verrouille
                     ? 'text-muted-foreground/60 hover:text-muted-foreground hover:bg-muted/60'
                     : 'text-muted-foreground hover:text-foreground hover:bg-muted/80'

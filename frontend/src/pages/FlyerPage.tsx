@@ -27,7 +27,7 @@ export const FlyerPage: React.FC = () => {
             href="/flyer.html" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold flex items-center gap-2 transition-all"
+            className="px-4 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-slate-200 text-xs font-semibold flex items-center gap-2 transition"
           >
             <ExternalLink className="w-3.5 h-3.5 text-emerald-400" />
             <span>Plein Écran HTML</span>
@@ -42,7 +42,7 @@ export const FlyerPage: React.FC = () => {
                 window.print();
               }
             }}
-            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 transition-all shadow-lg shadow-emerald-900/30"
+            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-2 transition"
           >
             <Printer className="w-4 h-4" />
             <span>Imprimer / Télécharger PDF</span>

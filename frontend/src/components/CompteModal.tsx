@@ -260,7 +260,7 @@ export const CompteModal: React.FC<CompteModalProps> = ({ isOpen, onClose, onSuc
                     type="button"
                     title={logo.label}
                     onClick={() => choisirLogoPredefini(logo.src)}
-                    className={`rounded-lg overflow-hidden border-2 transition-all ${
+                    className={`rounded-lg overflow-hidden border-2 transition ${
                       logoPredefini === logo.src ? 'border-primary ring-2 ring-primary/30' : 'border-transparent hover:border-border'
                     }`}
                   >

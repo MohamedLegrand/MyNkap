@@ -389,7 +389,7 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
               onClick={basculerAstuces}
               className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${astucesActives ? 'bg-primary' : 'bg-muted-foreground/30'}`}
             >
-              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition-all ${astucesActives ? 'left-[22px]' : 'left-0.5'}`} />
+              <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white shadow transition ${astucesActives ? 'left-[22px]' : 'left-0.5'}`} />
             </button>
           </div>
         )}
