@@ -342,8 +342,8 @@
       "password_updated": "Password changed successfully.",
       "password_mismatch": "The two passwords do not match.",
       "subscription_title": "Subscription",
-      "tips_label": "“Did you know?” tips",
-      "tips_help": "One tip a week to discover MyNkap's features."
+      "tips_label": "Tips and encouragement",
+      "tips_help": "One tip a week about MyNkap features, and a word of encouragement on Sunday when you record your transactions regularly."
     },
     "nav_short": {
       "overview": "Home",

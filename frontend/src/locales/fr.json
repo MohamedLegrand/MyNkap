@@ -341,8 +341,8 @@
       "password_updated": "Mot de passe modifié avec succès.",
       "password_mismatch": "Les deux mots de passe ne correspondent pas.",
       "subscription_title": "Abonnement",
-      "tips_label": "Astuces « Le saviez-vous ? »",
-      "tips_help": "Une astuce par semaine pour découvrir les fonctionnalités de MyNkap."
+      "tips_label": "Astuces et encouragements",
+      "tips_help": "Une astuce par semaine sur les fonctionnalités de MyNkap, et un mot d'encouragement le dimanche quand vous notez vos opérations régulièrement."
     },
     "nav_short": {
       "overview": "Accueil",

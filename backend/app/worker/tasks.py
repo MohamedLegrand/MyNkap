@@ -140,3 +140,19 @@ def envoyer_astuces_hebdomadaires_tache() -> int:
         return envoyer_astuces_hebdomadaires(db)
     finally:
         db.close()
+
+
+@celery_app.task(name="app.worker.tasks.envoyer_encouragements_hebdomadaires")
+def envoyer_encouragements_hebdomadaires_tache() -> int:
+    """
+    Tâche planifiée chaque dimanche soir (voir celery_app.beat_schedule) :
+    un encouragement aux clients qui ont saisi leurs opérations au moins
+    4 jours sur les 7 derniers — voir astuces.encouragements.
+    """
+    from app.modules.astuces.encouragements import envoyer_encouragements_hebdomadaires
+
+    db = SessionLocal()
+    try:
+        return envoyer_encouragements_hebdomadaires(db)
+    finally:
+        db.close()

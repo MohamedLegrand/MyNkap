@@ -64,5 +64,11 @@ celery_app.conf.beat_schedule = {
         # relances du jour : un client relancé n'a pas d'astuce en plus.
         "schedule": crontab(day_of_week=2, hour=9, minute=30),
     },
+    "envoyer-encouragements-hebdomadaires": {
+        "task": "app.worker.tasks.envoyer_encouragements_hebdomadaires",
+        # Dimanche 18h UTC = 19h à Douala : le bilan de la semaine écoulée,
+        # quand la semaine se termine.
+        "schedule": crontab(day_of_week=0, hour=18, minute=0),
+    },
 }
 celery_app.conf.timezone = "UTC"
