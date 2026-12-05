@@ -1,10 +1,13 @@
 import React from 'react';
 import { Printer, ArrowLeft, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { NoIndex } from '../components/NoIndex';
 
 export const FlyerPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex flex-col items-center py-8 px-4 font-sans">
+      {/* Flyer à imprimer : rien à faire dans les résultats de recherche. */}
+      <NoIndex />
       
       {/* Top Header Navigation & Controls */}
       <div className="w-full max-w-4xl bg-slate-800/90 backdrop-blur-md border border-slate-700/80 rounded-2xl p-4 mb-8 shadow-xl flex flex-wrap items-center justify-between gap-4">

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
+import { OG_IMAGE, OG_IMAGE_HAUTEUR, OG_IMAGE_LARGEUR, SITE_URL } from '../config/seo';
 
 interface SeoProps {
   title: string;
@@ -14,17 +15,16 @@ interface SeoProps {
   // en tiennent encore compte. Sans coût, réservé aux pages où avoir une
   // liste de termes a du sens (la landing, pas les pages de connexion...).
   keywords?: string;
+  // Page utile aux visiteurs mais à garder hors des résultats de recherche
+  // (mot de passe oublié, questionnaire de retour...).
+  noindex?: boolean;
 }
 
-const SITE_URL = 'https://my-nkap.com';
-// Image de partage par défaut (Open Graph/Twitter Card) : nouveau logo
-// officiel centré sur fond clair, au format 1200x630.
-const OG_IMAGE = `${SITE_URL}/og-image.png`;
 
 // Titre + description + Open Graph/Twitter Card par page (SEO) — remplace le
 // <title>/<meta description> statiques et identiques sur toutes les routes
 // qui vivaient dans index.html.
-export const Seo: React.FC<SeoProps> = ({ title, description, path, keywords }) => {
+export const Seo: React.FC<SeoProps> = ({ title, description, path, keywords, noindex }) => {
   const { i18n } = useTranslation();
   const url = `${SITE_URL}${path}`;
   const locale = i18n.language === 'en' ? 'en_US' : 'fr_FR';
@@ -36,6 +36,7 @@ export const Seo: React.FC<SeoProps> = ({ title, description, path, keywords }) 
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
       <link rel="canonical" href={url} />
+      {noindex && <meta name="robots" content="noindex, follow" />}
 
       <meta property="og:type" content="website" />
       <meta property="og:site_name" content="MyNkap" />
@@ -43,12 +44,14 @@ export const Seo: React.FC<SeoProps> = ({ title, description, path, keywords }) 
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
       <meta property="og:image" content={OG_IMAGE} />
+      <meta property="og:image:width" content={String(OG_IMAGE_LARGEUR)} />
+      <meta property="og:image:height" content={String(OG_IMAGE_HAUTEUR)} />
+      <meta property="og:image:alt" content="MyNkap" />
       <meta property="og:locale" content={locale} />
       <meta property="og:locale:alternate" content={localeAlternate} />
 
-      {/* "summary" plutôt que "summary_large_image" : le logo actuel (450x360)
-          n'a pas le ratio ~1.91:1 attendu pour une image pleine largeur. */}
-      <meta name="twitter:card" content="summary" />
+      {/* og-image.png fait 1200x630 : le format grande image convient. */}
+      <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={OG_IMAGE} />

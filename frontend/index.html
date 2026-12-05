@@ -18,13 +18,9 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="MyNkap" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <!-- Titre par défaut uniquement : la description est gérée exclusivement
-         par react-helmet-async (voir src/components/Seo.tsx), une par page.
-         Une balise meta description statique ici en plus de celle injectée
-         par Helmet créait deux balises meta[name=description] en même temps
-         — les navigateurs/robots ne lisent que la première (l'ancienne,
-         statique), rendant la personnalisation par page invisible pour
-         Google. -->
+    <!-- Titre par défaut, remplacé au build par les balises SEO de chaque
+         page publique (voir vite.config.ts, pagesPreRemplies). Ne pas
+         ajouter de meta description ici : elle ferait doublon. -->
     <title>MyNkap : budget et Mobile Money en FCFA</title>
   </head>
   <body>

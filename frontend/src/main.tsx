@@ -14,6 +14,11 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   });
 }
 
+// Balises SEO écrites au build pour les robots sans JavaScript (voir
+// vite.config.ts) : react-helmet-async pose celles de la page affichée,
+// on retire les premières pour éviter les doublons.
+document.querySelectorAll('[data-prerender]').forEach((el) => el.remove());
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HelmetProvider>

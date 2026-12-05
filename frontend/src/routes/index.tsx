@@ -1732,7 +1732,7 @@ const ForgotPasswordPage = () => {
 
   return (
     <>
-      <Seo title={t('seo.forgot_password_title')} description={t('seo.forgot_password_description')} path="/forgot-password" />
+      <Seo title={t('seo.forgot_password_title')} description={t('seo.forgot_password_description')} path="/forgot-password" noindex />
       <AuthLayout
         title={t('auth.forgot_password_title')}
         subtitle={t('auth.forgot_password_subtitle')}
@@ -1824,7 +1824,7 @@ const ResetPasswordPage = () => {
 
   return (
     <>
-      <Seo title={t('seo.reset_password_title')} description={t('seo.reset_password_description')} path="/reset-password" />
+      <Seo title={t('seo.reset_password_title')} description={t('seo.reset_password_description')} path="/reset-password" noindex />
       <AuthLayout title={t('auth.reset_password_title')} subtitle={t('auth.reset_password_subtitle')}>
       {!token ? (
         <p className="text-sm text-destructive text-center">
@@ -2098,7 +2098,7 @@ const RetourInactivitePage = () => {
 
   return (
     <>
-      <Seo title={t('retour.seo_title')} description={t('retour.seo_description')} path="/retour" />
+      <Seo title={t('retour.seo_title')} description={t('retour.seo_description')} path="/retour" noindex />
       <AuthLayout
         title={modeStop ? t('retour.stop_title') : t('retour.title')}
         subtitle={sousTitre()}
