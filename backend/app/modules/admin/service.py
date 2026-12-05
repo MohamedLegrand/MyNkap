@@ -1,3 +1,4 @@
+import re
 import secrets
 import string
 from app.core.telephone import telephone_valide
@@ -84,16 +85,24 @@ def lister_clients_admin(
     query = db.query(Client)
 
     # Filtre par recherche textuelle (email, prénom, nom, téléphone)
-    if q:
-        search_pattern = f"%{q.strip()}%"
-        query = query.filter(
-            or_(
-                Client.email.ilike(search_pattern),
-                Client.first_name.ilike(search_pattern),
-                Client.last_name.ilike(search_pattern),
-                Client.phone.ilike(search_pattern),
-            )
-        )
+    terme = (q or "").strip()
+    if terme:
+        motif = f"%{terme}%"
+        conditions = [
+            Client.email.ilike(motif),
+            Client.first_name.ilike(motif),
+            Client.last_name.ilike(motif),
+            # « Awa Biyick » comme « Biyick Awa »
+            (Client.first_name + " " + Client.last_name).ilike(motif),
+            (Client.last_name + " " + Client.first_name).ilike(motif),
+            Client.phone.ilike(motif),
+        ]
+        # Téléphone tapé avec espaces, tirets ou 0 initial (« 0655 50 03 93 ») :
+        # les numéros sont enregistrés sans séparateur (« +237655500393 »).
+        chiffres = re.sub(r"\D", "", terme).lstrip("0")
+        if len(chiffres) >= 3:
+            conditions.append(Client.phone.like(f"%{chiffres}%"))
+        query = query.filter(or_(*conditions))
 
     # Filtre par statut d'activité
     if est_actif is not None:

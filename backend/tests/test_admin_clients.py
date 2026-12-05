@@ -90,6 +90,28 @@ def test_admin_lister_et_filtrer_clients(client, db_session):
     assert search_data["total"] == 1
     assert search_data["items"][0]["email"] == "alice@mynkap.cm"
 
+def test_admin_recherche_clients_nom_complet_et_telephone(client, db_session):
+    _, admin_headers = _create_admin(db_session)
+    _register_client(client, "awa@mynkap.cm", first_name="Awa", last_name="Biyick", phone="+237655500393")
+    _register_client(client, "eric@mynkap.cm", first_name="Eric", last_name="Tchana", phone="+237670000002")
+
+    def emails(q):
+        res = client.get("/api/v1/admin/clients", params={"q": q}, headers=admin_headers)
+        assert res.status_code == 200
+        return sorted(c["email"] for c in res.json()["items"])
+
+    # Nom complet, dans les deux ordres, casse ignorée
+    assert emails("awa biyick") == ["awa@mynkap.cm"]
+    assert emails("Biyick Awa") == ["awa@mynkap.cm"]
+    # Téléphone tapé avec espaces et 0 initial
+    assert emails("0655 50 03 93") == ["awa@mynkap.cm"]
+    assert emails("655-500") == ["awa@mynkap.cm"]
+    # Aucun résultat
+    assert emails("inconnu") == []
+
+    res = client.get("/api/v1/admin/clients", params={"page": 1, "page_size": 1}, headers=admin_headers)
+    assert res.json()["total"] == 2 and len(res.json()["items"]) == 1
+
 def test_admin_obtenir_detail_client(client, db_session):
     _, admin_headers = _create_admin(db_session)
     client_data = _register_client(client, "detail.test@mynkap.cm")

@@ -1218,7 +1218,11 @@
         "confirm_deactivate": "Deactivate this account? The client will no longer be able to sign in (their data is kept) and you can reactivate it at any time.",
         "phone_to_check": "to check",
         "phone_to_check_help": "Number saved before format checks: confirm it with the client.",
-        "th_created": "Signed up"
+        "th_created": "Signed up",
+        "count_one": "{{count}} client",
+        "count_other": "{{count}} clients",
+        "no_result": "No client matches this search.",
+        "load_more": "Show more ({{shown}} of {{total}})"
       },
       "admins": {
         "title": "Admin Team (Module 2)",

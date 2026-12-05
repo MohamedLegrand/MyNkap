@@ -1217,7 +1217,11 @@
         "confirm_deactivate": "Désactiver ce compte ? Le client ne pourra plus se connecter (ses données sont conservées) et vous pourrez le réactiver à tout moment.",
         "phone_to_check": "à vérifier",
         "phone_to_check_help": "Numéro enregistré avant le contrôle du format : à confirmer avec le client.",
-        "th_created": "Inscrit le"
+        "th_created": "Inscrit le",
+        "count_one": "{{count}} client",
+        "count_other": "{{count}} clients",
+        "no_result": "Aucun client ne correspond à cette recherche.",
+        "load_more": "Voir plus ({{shown}} sur {{total}})"
       },
       "admins": {
         "title": "Équipe administrateur (Module 2)",

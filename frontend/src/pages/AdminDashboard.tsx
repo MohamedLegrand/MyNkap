@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useRef, useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   Users,
@@ -91,6 +91,10 @@ export const AdminDashboard: React.FC = () => {
   // États de données consommant l'API backend
   const [kpis, setKpis] = useState<AdminGlobalKPIs | null>(null);
   const [clients, setClients] = useState<AdminClientListItem[]>([]);
+  const [totalClients, setTotalClients] = useState(0);
+  const [pageClients, setPageClients] = useState(1);
+  const [rechercheClients, setRechercheClients] = useState('');
+  const rechercheClientsRef = useRef('');
   const [admins, setAdmins] = useState<AdminListItem[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogListItem[]>([]);
   const [auditStats, setAuditStats] = useState<AuditStatsResponse | null>(null);
@@ -115,14 +119,30 @@ export const AdminDashboard: React.FC = () => {
     }
   }, [t]);
 
-  const fetchClients = useCallback(async () => {
+  // Recherche côté serveur (nom, prénom, nom complet, e-mail, téléphone),
+  // par pages de 50 ; `page > 1` ajoute les clients à la liste affichée.
+  const fetchClients = useCallback(async (page = 1) => {
+    const params = new URLSearchParams({ page: String(page), page_size: '50' });
+    const terme = rechercheClientsRef.current.trim();
+    if (terme) params.set('q', terme);
     try {
-      const res = await api.request<Paginated<AdminClientListItem>>('/admin/clients');
-      setClients(res.items);
+      const res = await api.request<Paginated<AdminClientListItem>>(`/admin/clients?${params}`);
+      setClients((avant) => (page > 1 ? [...avant, ...res.items] : res.items));
+      setTotalClients(res.total);
+      setPageClients(page);
     } catch (err) {
       setError(err instanceof Error ? err.message : t('admin.dashboard.errors.clients'));
     }
   }, [t]);
+
+  // Nouvelle recherche 300 ms après la dernière frappe.
+  useEffect(() => {
+    rechercheClientsRef.current = rechercheClients;
+    if (activeTab !== 'clients') return;
+    const minuteur = setTimeout(() => { fetchClients(1); }, 300);
+    return () => clearTimeout(minuteur);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [rechercheClients]);
 
   const fetchAdmins = useCallback(async () => {
     try {
@@ -282,7 +302,7 @@ export const AdminDashboard: React.FC = () => {
   useEffect(() => {
     const fetchersParOnglet: Record<string, () => Promise<void>> = {
       kpis: fetchAdminKPIs,
-      clients: fetchClients,
+      clients: () => fetchClients(1),
       admins: fetchAdmins,
       audit: fetchAuditLogs,
       config: fetchConfigs,
@@ -510,11 +530,16 @@ export const AdminDashboard: React.FC = () => {
               <div className="relative flex-1 max-w-md">
                 <Search className="h-4 w-4 absolute left-3 top-3 text-muted-foreground" />
                 <input
-                  type="text"
+                  type="search"
+                  value={rechercheClients}
+                  onChange={(e) => setRechercheClients(e.target.value)}
                   placeholder={t('admin.dashboard.clients.search_placeholder')}
                   className="w-full bg-background border border-border rounded-xl pl-9 pr-4 py-2 text-xs focus:outline-hidden focus:ring-2 focus:ring-primary"
                 />
               </div>
+              <span className="text-xs text-muted-foreground whitespace-nowrap">
+                {t('admin.dashboard.clients.count', { count: totalClients })}
+              </span>
             </div>
 
             <div className="overflow-x-auto">
@@ -623,7 +648,22 @@ export const AdminDashboard: React.FC = () => {
               </tbody>
             </table>
             </div>
-            {clients.length === 0 && <p className="p-6 text-center text-xs text-muted-foreground">{t('admin.dashboard.clients.none')}</p>}
+            {clients.length < totalClients && (
+              <div className="p-4 border-t border-border text-center">
+                <button
+                  type="button"
+                  onClick={() => fetchClients(pageClients + 1)}
+                  className="text-xs font-medium text-primary hover:underline"
+                >
+                  {t('admin.dashboard.clients.load_more', { shown: clients.length, total: totalClients })}
+                </button>
+              </div>
+            )}
+            {clients.length === 0 && (
+              <p className="p-6 text-center text-xs text-muted-foreground">
+                {t(rechercheClients.trim() ? 'admin.dashboard.clients.no_result' : 'admin.dashboard.clients.none')}
+              </p>
+            )}
           </div>
         </div>
       )}
