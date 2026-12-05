@@ -95,6 +95,8 @@ export const AdminDashboard: React.FC = () => {
   const [pageClients, setPageClients] = useState(1);
   const [rechercheClients, setRechercheClients] = useState('');
   const rechercheClientsRef = useRef('');
+  const chargementClientsRef = useRef(false);
+  const finListeClientsRef = useRef<HTMLDivElement>(null);
   const [admins, setAdmins] = useState<AdminListItem[]>([]);
   const [auditLogs, setAuditLogs] = useState<AuditLogListItem[]>([]);
   const [auditStats, setAuditStats] = useState<AuditStatsResponse | null>(null);
@@ -125,6 +127,10 @@ export const AdminDashboard: React.FC = () => {
     const params = new URLSearchParams({ page: String(page), page_size: '50' });
     const terme = rechercheClientsRef.current.trim();
     if (terme) params.set('q', terme);
+    if (page > 1) {
+      if (chargementClientsRef.current) return;
+      chargementClientsRef.current = true;
+    }
     try {
       const res = await api.request<Paginated<AdminClientListItem>>(`/admin/clients?${params}`);
       setClients((avant) => (page > 1 ? [...avant, ...res.items] : res.items));
@@ -132,8 +138,26 @@ export const AdminDashboard: React.FC = () => {
       setPageClients(page);
     } catch (err) {
       setError(err instanceof Error ? err.message : t('admin.dashboard.errors.clients'));
+    } finally {
+      if (page > 1) chargementClientsRef.current = false;
     }
   }, [t]);
+
+  // Défilement infini : quand le bas de la liste devient visible (200 px
+  // d'avance), on charge les 50 clients suivants, jusqu'au dernier.
+  const resteDesClients = activeTab === 'clients' && clients.length < totalClients;
+  useEffect(() => {
+    const cible = finListeClientsRef.current;
+    if (!resteDesClients || !cible) return;
+    const observateur = new IntersectionObserver(
+      (entrees) => {
+        if (entrees[0]?.isIntersecting) fetchClients(pageClients + 1);
+      },
+      { rootMargin: '200px' },
+    );
+    observateur.observe(cible);
+    return () => observateur.disconnect();
+  }, [resteDesClients, pageClients, fetchClients]);
 
   // Nouvelle recherche 300 ms après la dernière frappe.
   useEffect(() => {
@@ -649,7 +673,7 @@ export const AdminDashboard: React.FC = () => {
             </table>
             </div>
             {clients.length < totalClients && (
-              <div className="p-4 border-t border-border text-center">
+              <div ref={finListeClientsRef} className="p-4 border-t border-border text-center">
                 <button
                   type="button"
                   onClick={() => fetchClients(pageClients + 1)}
