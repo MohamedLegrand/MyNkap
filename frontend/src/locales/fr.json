@@ -81,7 +81,8 @@
     "about": "À propos",
     "contact": "Contact",
     "login": "Connexion",
-    "register": "S'inscrire"
+    "register": "S'inscrire",
+    "guides": "Guides"
   },
   "footer": {
     "description": "Suivi des dépenses et des budgets pour l'Afrique centrale. Orange Money, MTN MoMo, carte bancaire et espèces dans un même compte principal, en FCFA.",
@@ -1415,5 +1416,16 @@
         "label": "Arrêté après usage"
       }
     }
+  },
+  "guides": {
+    "home_title": "Bien gérer son argent : nos guides",
+    "home_subtitle": "Des réponses concrètes aux questions que l'on se pose sur son budget, son épargne et ses dettes, en FCFA.",
+    "breadcrumb": "Fil d'Ariane",
+    "french_only": "These guides are written in French.",
+    "faq_title": "Questions fréquentes",
+    "cta_title": "Mettre la méthode en pratique",
+    "cta_text": "MyNkap réunit vos comptes Mobile Money, bancaires et vos espèces, et calcule vos budgets à votre place. La formule gratuite suffit pour commencer.",
+    "cta_button": "Créer mon compte gratuit",
+    "read_also": "À lire aussi"
   }
 }

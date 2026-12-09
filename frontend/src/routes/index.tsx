@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useNavigate, useSearchParams, useLocation, Link } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate, useParams, useSearchParams, useLocation, Link } from 'react-router-dom';
 import {
   Sun, Moon, Check,
   MessageSquare, TrendingUp, Shield, Database, Lock, Menu, X, Users, Globe,
@@ -20,6 +20,15 @@ import { PasswordInput } from '../components/PasswordInput';
 import { TelephoneInput } from '../components/TelephoneInput';
 import { Avatar } from '../components/Avatar';
 import { FlyerPage } from '../pages/FlyerPage';
+import { Helmet } from 'react-helmet-async';
+import {
+  DESCRIPTION_INDEX_GUIDES,
+  GUIDES,
+  TITRE_INDEX_GUIDES,
+  donneesStructureesGuide,
+  guideParSlug,
+} from '../content/guides';
+import { SITE_URL } from '../config/seo';
 
 // Décode la charge utile d'un jeton d'identité Google (JWT) côté client,
 // uniquement pour connaître l'e-mail (et, à l'inscription, le prénom/nom) à
@@ -90,6 +99,7 @@ const SiteHeader = () => {
           <a href="/#features" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t('nav.features')}</a>
           <a href="/#budgets" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t('nav.budgets')}</a>
           <a href="/#pricing" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t('nav.pricing')}</a>
+          <Link to="/guides" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t('nav.guides')}</Link>
           <Link to="/a-propos" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t('nav.about')}</Link>
           <Link to="/contact" className="text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">{t('nav.contact')}</Link>
         </nav>
@@ -131,6 +141,7 @@ const SiteHeader = () => {
           <a href="/#features" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-medium text-muted-foreground hover:text-foreground">{t('nav.features')}</a>
           <a href="/#budgets" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-medium text-muted-foreground hover:text-foreground">{t('nav.budgets')}</a>
           <a href="/#pricing" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-medium text-muted-foreground hover:text-foreground">{t('nav.pricing')}</a>
+          <Link to="/guides" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-medium text-muted-foreground hover:text-foreground">{t('nav.guides')}</Link>
           <Link to="/a-propos" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-medium text-muted-foreground hover:text-foreground">{t('nav.about')}</Link>
           <Link to="/contact" onClick={() => setMobileMenuOpen(false)} className="block py-2 text-base font-medium text-muted-foreground hover:text-foreground">{t('nav.contact')}</Link>
           <div className="pt-4 border-t border-border flex flex-col gap-3">
@@ -222,7 +233,7 @@ const SiteFooter = () => {
             <li><Link to="/a-propos" className="hover:text-foreground transition-colors">{t('nav.about')}</Link></li>
             <li><Link to="/contact" className="hover:text-foreground transition-colors">{t('nav.contact')}</Link></li>
             <li><a href="/#about" className="hover:text-foreground transition-colors">{t('footer.accounting_principles')}</a></li>
-            <li><a href="#" className="hover:text-foreground transition-colors">{t('footer.help_center')}</a></li>
+            <li><Link to="/guides" className="hover:text-foreground transition-colors">{t('nav.guides')}</Link></li>
           </ul>
         </div>
 
@@ -783,7 +794,26 @@ const LandingPage = () => {
         </div>
       </section>
 
-      {/* 9. Footer */}
+      {/* 9. Guides : liens internes vers les articles (référencement). */}
+      <section className="py-16 md:py-20 border-t border-border">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <div className="space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight">{t('guides.home_title')}</h2>
+            <p className="text-sm text-muted-foreground max-w-2xl">{t('guides.home_subtitle')}</p>
+          </div>
+          <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
+            {GUIDES.map((guide) => (
+              <li key={guide.slug}>
+                <Link to={`/guide/${guide.slug}`} className="text-sm font-medium text-primary hover:underline">
+                  {guide.titre}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 10. Footer */}
       <SiteFooter />
     </div>
   );
@@ -1057,6 +1087,115 @@ const ContactPage = () => {
         </div>
       </section>
 
+      <SiteFooter />
+    </div>
+  );
+};
+
+// --- Guides (référencement) ---
+// Articles publics lus depuis content/guides.ts, en français. Le build écrit
+// aussi leur texte en HTML statique (voir vite.config.ts).
+
+const ArticleGuide = ({ slug }: { slug: string }) => {
+  const { t, i18n } = useTranslation();
+  const guide = guideParSlug(slug);
+  if (!guide) return <Navigate to="/guides" replace />;
+  const liees = guide.liees.map(guideParSlug).filter((g) => g !== undefined);
+  return (
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-200 font-sans">
+      <Seo title={guide.titreSeo} description={guide.description} path={`/guide/${guide.slug}`} />
+      <Helmet>
+        <script type="application/ld+json">{JSON.stringify(donneesStructureesGuide(guide, SITE_URL))}</script>
+      </Helmet>
+      <SiteHeader />
+      <article className="py-12 md:py-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <nav className="text-xs text-muted-foreground" aria-label={t('guides.breadcrumb')}>
+            <Link to="/" className="hover:text-foreground">MyNkap</Link> / <Link to="/guides" className="hover:text-foreground">{t('nav.guides')}</Link>
+          </nav>
+          {i18n.language === 'en' && <p className="text-xs text-muted-foreground">{t('guides.french_only')}</p>}
+          <header className="space-y-4">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight leading-tight">{guide.titre}</h1>
+            <p className="text-base text-muted-foreground leading-relaxed">{guide.intro}</p>
+          </header>
+          {guide.sections.map((section) => (
+            <section key={section.titre} className="space-y-3">
+              <h2 className="text-xl font-semibold">{section.titre}</h2>
+              {section.paragraphes.map((p) => (
+                <p key={p} className="text-[15px] leading-relaxed text-foreground/90">{p}</p>
+              ))}
+              {section.liste && (
+                <ul className="list-disc pl-5 space-y-1.5 text-[15px] leading-relaxed text-foreground/90">
+                  {section.liste.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+              )}
+            </section>
+          ))}
+          <section className="space-y-4 border-t border-border pt-8">
+            <h2 className="text-xl font-semibold">{t('guides.faq_title')}</h2>
+            {guide.faq.map((q) => (
+              <div key={q.question} className="space-y-1">
+                <h3 className="text-[15px] font-semibold">{q.question}</h3>
+                <p className="text-[15px] leading-relaxed text-muted-foreground">{q.reponse}</p>
+              </div>
+            ))}
+          </section>
+          <section className="rounded-2xl border border-border bg-muted px-6 py-6 space-y-3">
+            <p className="text-sm font-semibold">{t('guides.cta_title')}</p>
+            <p className="text-sm text-muted-foreground">{t('guides.cta_text')}</p>
+            <Link to="/register" className="inline-block bg-primary text-primary-foreground text-sm font-semibold py-2.5 px-5 rounded-xl hover:bg-primary/95">
+              {t('guides.cta_button')}
+            </Link>
+          </section>
+          {liees.length > 0 && (
+            <section className="space-y-3">
+              <h2 className="text-lg font-semibold">{t('guides.read_also')}</h2>
+              <ul className="space-y-2">
+                {liees.map((g) => (
+                  <li key={g.slug}>
+                    <Link to={`/guide/${g.slug}`} className="text-sm font-medium text-primary hover:underline">{g.titre}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+      </article>
+      <SiteFooter />
+    </div>
+  );
+};
+
+const GuidePage = () => {
+  const { slug = '' } = useParams();
+  return <ArticleGuide key={slug} slug={slug} />;
+};
+
+const GuidesIndexPage = () => {
+  const { t, i18n } = useTranslation();
+  return (
+    <div className="min-h-screen bg-background text-foreground transition-colors duration-200 font-sans">
+      <Seo title={`${TITRE_INDEX_GUIDES} | MyNkap`} description={DESCRIPTION_INDEX_GUIDES} path="/guides" />
+      <SiteHeader />
+      <section className="py-12 md:py-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+          <header className="space-y-3">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight">{TITRE_INDEX_GUIDES}</h1>
+            <p className="text-base text-muted-foreground leading-relaxed">{DESCRIPTION_INDEX_GUIDES}</p>
+            {i18n.language === 'en' && <p className="text-xs text-muted-foreground">{t('guides.french_only')}</p>}
+          </header>
+          <ul className="divide-y divide-border border-y border-border">
+            {GUIDES.map((guide) => (
+              <li key={guide.slug} className="py-5 space-y-1.5">
+                <h2 className="text-lg font-semibold">
+                  <Link to={`/guide/${guide.slug}`} className="hover:text-primary">{guide.titre}</Link>
+                </h2>
+                <p className="text-sm text-muted-foreground leading-relaxed">{guide.description}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <SiteFooter />
     </div>
   );
@@ -1440,6 +1579,8 @@ export const AppRoutes: React.FC = () => {
       <Routes>
         <Route path="/" element={<LandingPage />} />
         <Route path="/a-propos" element={<AboutPage />} />
+        <Route path="/guides" element={<GuidesIndexPage />} />
+        <Route path="/guide/:slug" element={<GuidePage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/confidentialite" element={<PrivacyPolicyPage />} />
         <Route path="/conditions-utilisation" element={<TermsOfServicePage />} />

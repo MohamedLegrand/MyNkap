@@ -82,7 +82,8 @@
     "about": "About",
     "contact": "Contact",
     "login": "Log in",
-    "register": "Sign up"
+    "register": "Sign up",
+    "guides": "Guides"
   },
   "footer": {
     "description": "Expense and budget tracking for Central Africa. Orange Money, MTN MoMo, bank card and cash in one main account, in FCFA.",
@@ -1416,5 +1417,16 @@
         "label": "Stopped after using it"
       }
     }
+  },
+  "guides": {
+    "home_title": "Managing your money: our guides",
+    "home_subtitle": "Practical answers to common questions about budgeting, saving and debt, in FCFA (written in French).",
+    "breadcrumb": "Breadcrumb",
+    "french_only": "These guides are written in French.",
+    "faq_title": "Frequently asked questions",
+    "cta_title": "Put the method into practice",
+    "cta_text": "MyNkap brings your Mobile Money, bank and cash accounts together and works out your budgets for you. The free plan is enough to start.",
+    "cta_button": "Create my free account",
+    "read_also": "Read next"
   }
 }
