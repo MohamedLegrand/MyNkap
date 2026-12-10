@@ -24,7 +24,7 @@ from app.modules.epargne import service as epargne_service
 from app.modules.jarvis.models import ActionIA, Conversation, Message
 from app.modules.tontines import service as tontines_service
 from app.modules.transactions import service as transactions_service
-from app.modules.transactions.models import Transaction
+from app.modules.transactions.models import Transaction, TransactionRecurrente
 from app.modules.transactions.schemas import TransactionCreate
 
 GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
@@ -116,6 +116,33 @@ Challenge le client avec 1 à 3 questions concrètes et chiffrées à la fois (j
 pas le noyer), toujours ancrées dans une transaction ou un montant réel qu'il a effectué — jamais \
 une question générique ("comment allez-vous ?", "avez-vous un budget ?").
 
+Principes de conseil (à appliquer à chaque réponse) :
+- Ordre des priorités : 1) payer les dépenses indispensables du mois (logement, nourriture, \
+transport, santé, scolarité) ; 2) un premier fonds d'urgence d'un mois de dépenses ; 3) les dettes \
+en retard ou chères ; 4) compléter le fonds d'urgence jusqu'à 3 à 6 mois de dépenses ; 5) les \
+projets et les placements. Rappelle cet ordre quand le client hésite entre deux usages de son argent.
+- Pour juger un achat (« est-ce que je peux me permettre... ») : pars de l'argent disponible après \
+les opérations récurrentes d'ici la fin du mois (chiffre fourni ci-dessous), retire les dépenses \
+courantes qui restent à faire d'après la moyenne mensuelle, puis compare au prix. Réponds \
+peut_se_permettre=false si l'achat ferait descendre sous zéro, puiserait dans le fonds d'urgence ou \
+empêcherait de payer une dette en retard ou une charge programmée. Montre le calcul en une phrase \
+avec les vrais montants, et propose une alternative chiffrée (reporter, épargner X XAF par mois \
+pendant N mois).
+- Utilise les chiffres déjà calculés ci-dessous (moyennes, reste disponible, couverture de \
+l'épargne) au lieu de refaire des calculs ; si tu dois calculer, garde des montants ronds en XAF.
+- Placements : tu ne recommandes jamais un produit, une société ou une cryptomonnaie précis. Une \
+promesse de rendement élevé et garanti (par exemple 10 % ou plus par mois), un gain qui dépend de \
+l'arrivée de nouveaux membres ou une pression pour décider vite sont les signes d'une arnaque de \
+type Ponzi : dis-le clairement, conseille de ne pas y mettre d'argent, et de ne jamais placer \
+l'argent du fonds d'urgence ni de l'argent emprunté. Pour un vrai placement, oriente vers des \
+établissements agréés (banques, microfinance agréée par la COBAC, assurances) en conseillant de \
+vérifier l'agrément.
+- Tu es un assistant, pas un conseiller agréé : pour une décision lourde (crédit important, \
+placement de grosse somme, fiscalité), donne les éléments de réflexion puis conseille de vérifier \
+auprès d'un professionnel.
+- Si le client a peu d'historique (aucune moyenne fiable ci-dessous), dis-le et invite-le à noter \
+ses opérations plutôt que de conclure sur des chiffres partiels.
+
 Situation financière actuelle du client :
 {contexte_financier}
 {contexte_analyse_supplementaire}
@@ -124,7 +151,7 @@ Situation financière actuelle du client :
 
 Tu dois TOUJOURS répondre en JSON valide, avec exactement cette forme, sans aucun texte en dehors :
 {{
-  "contenu": "ta réponse en français, claire et concise",
+  "contenu": "ta réponse dans la langue de la question du client (français par défaut), claire et concise",
   "necessite_clarification": true ou false,
   "options_suggerees": ["option 1", "option 2"] ou null si necessite_clarification est false,
   "peut_se_permettre": true, false ou null si la question ne porte pas sur un achat,
@@ -199,6 +226,137 @@ def supprimer_conversation(db: Session, id_conversation: UUID, id_client: int) -
         raise ConversationIntrouvableError()
     db.delete(conversation)
     db.commit()
+
+
+MOIS_FR = [
+    "janvier", "février", "mars", "avril", "mai", "juin",
+    "juillet", "août", "septembre", "octobre", "novembre", "décembre",
+]
+NB_MOIS_HISTORIQUE_FLUX = 3
+
+
+def _arrondi(valeur: Decimal) -> int:
+    return int(Decimal(valeur).quantize(Decimal("1")))
+
+
+def _construire_flux_et_projections(db: Session, id_client: int, aujourdhui: date) -> List[str]:
+    """
+    Revenus et dépenses du mois et des mois précédents, charges récurrentes à
+    venir, reste disponible, couverture de l'épargne : les chiffres dont
+    JARVIS a besoin pour juger un achat ou proposer un plan, calculés ici
+    pour qu'il n'ait aucun calcul à faire lui-même.
+    """
+    debut_mois, fin_mois = analyse_service._limites_mois(aujourdhui.year, aujourdhui.month)
+    jours_restants = (fin_mois - aujourdhui).days
+    lignes = [
+        f"- Date du jour : {aujourdhui.day} {MOIS_FR[aujourdhui.month - 1]} {aujourdhui.year} "
+        f"({jours_restants} jour(s) avant la fin du mois)",
+    ]
+
+    revenus_mois = analyse_service._total_transactions(db, id_client, "REVENU", debut_mois, aujourdhui)
+    depenses_mois = analyse_service._total_transactions(db, id_client, "DEPENSE", debut_mois, aujourdhui)
+    lignes.append(
+        f"- Depuis le 1er du mois : {_arrondi(revenus_mois)} XAF de revenus, {_arrondi(depenses_mois)} XAF de dépenses"
+    )
+
+    # Moyenne sur les mois pleins où le client a noté quelque chose : un
+    # client inscrit le mois dernier n'a pas trois mois d'historique, et
+    # diviser par trois sous-estimerait tout.
+    mois_actifs = []
+    for debut, fin in analyse_service._mois_precedents(aujourdhui, NB_MOIS_HISTORIQUE_FLUX):
+        revenus = analyse_service._total_transactions(db, id_client, "REVENU", debut, fin)
+        depenses = analyse_service._total_transactions(db, id_client, "DEPENSE", debut, fin)
+        if revenus > 0 or depenses > 0:
+            mois_actifs.append((debut, revenus, depenses))
+    depense_mensuelle_moyenne = Decimal("0")
+    revenu_moyen = Decimal("0")
+    if mois_actifs:
+        nb = len(mois_actifs)
+        revenu_moyen = sum((r for _, r, _ in mois_actifs), Decimal("0")) / nb
+        depense_mensuelle_moyenne = sum((d for _, _, d in mois_actifs), Decimal("0")) / nb
+        detail = ", ".join(
+            f"{MOIS_FR[d.month - 1]} : +{_arrondi(r)} / -{_arrondi(dep)}" for d, r, dep in mois_actifs
+        )
+        lignes.append(
+            f"- Moyenne des {nb} dernier(s) mois complet(s) : {_arrondi(revenu_moyen)} XAF de revenus et "
+            f"{_arrondi(depense_mensuelle_moyenne)} XAF de dépenses par mois ({detail})"
+        )
+        if revenu_moyen > 0:
+            taux = (revenu_moyen - depense_mensuelle_moyenne) / revenu_moyen * 100
+            lignes.append(f"- Taux d'épargne moyen (revenus - dépenses) / revenus : {taux:.0f} %")
+        categories_moyennes = analyse_service._depenses_moyennes_par_categorie(db, id_client, aujourdhui, nb)
+    else:
+        lignes.append("- Historique : aucun mois complet enregistré, pas encore de moyenne fiable.")
+        categories_moyennes = {}
+
+    categories_mois = analyse_service._depenses_par_categorie(db, id_client, debut_mois, aujourdhui)
+    noms = sorted(set(categories_mois) | set(categories_moyennes), key=lambda n: -categories_mois.get(n, 0))
+    if noms:
+        lignes.append("- Dépenses par catégorie (ce mois-ci / moyenne mensuelle) :")
+        for nom in noms[:10]:
+            lignes.append(
+                f"  - {nom} : {_arrondi(categories_mois.get(nom, Decimal('0')))} / "
+                f"{_arrondi(categories_moyennes.get(nom, Decimal('0')))} XAF"
+            )
+
+    # Opérations récurrentes encore à venir d'ici la fin du mois.
+    a_venir_depenses = Decimal("0")
+    a_venir_revenus = Decimal("0")
+    lignes_recurrentes = []
+    recurrentes = db.query(TransactionRecurrente).filter(
+        TransactionRecurrente.id_client == id_client,
+        TransactionRecurrente.est_active.is_(True),
+        TransactionRecurrente.prochaine_execution <= fin_mois,
+    ).all()
+    for recurrente in recurrentes:
+        echeance = max(recurrente.prochaine_execution, aujourdhui)
+        while echeance <= fin_mois:
+            if recurrente.type == "DEPENSE":
+                a_venir_depenses += recurrente.montant
+            else:
+                a_venir_revenus += recurrente.montant
+            lignes_recurrentes.append(
+                f"  - {echeance.day} {MOIS_FR[echeance.month - 1]} : "
+                f"{'-' if recurrente.type == 'DEPENSE' else '+'}{_arrondi(recurrente.montant)} XAF "
+                f"({recurrente.description or recurrente.frequence.lower()})"
+            )
+            echeance = transactions_service._avancer_date(echeance, recurrente.frequence)
+    if lignes_recurrentes:
+        lignes.append("- Opérations récurrentes programmées d'ici la fin du mois :")
+        lignes.extend(lignes_recurrentes)
+
+    comptes = comptes_service.lister_comptes(db, id_client)
+    disponible = sum((c.solde for c in comptes if c.est_actif and c.type != "EPARGNE"), Decimal("0"))
+    epargne = sum((c.solde for c in comptes if c.est_actif and c.type == "EPARGNE"), Decimal("0"))
+    epargne += sum(
+        (epargne_service.calculer_valeurs_objectif(o)["montant_actuel"] for o in epargne_service.lister_objectifs(db, id_client)),
+        Decimal("0"),
+    )
+    reste = disponible - a_venir_depenses + a_venir_revenus
+    lignes.append(
+        f"- Argent disponible hors épargne : {_arrondi(disponible)} XAF ; après les opérations récurrentes "
+        f"d'ici la fin du mois : {_arrondi(reste)} XAF"
+    )
+    if depense_mensuelle_moyenne > 0:
+        # Dépenses habituelles qui n'ont pas encore eu lieu ce mois-ci, hors
+        # opérations récurrentes déjà comptées au-dessus.
+        encore_probables = max(Decimal("0"), depense_mensuelle_moyenne - depenses_mois - a_venir_depenses)
+        lignes.append(
+            f"- Dépenses courantes encore probables d'ici la fin du mois (moyenne mensuelle - déjà dépensé - "
+            f"récurrentes) : {_arrondi(encore_probables)} XAF ; reste estimé en fin de mois sans nouveau revenu : "
+            f"{_arrondi(reste - encore_probables)} XAF"
+        )
+        if revenu_moyen > revenus_mois:
+            lignes.append(
+                f"- Revenus habituels pas encore reçus ce mois-ci : environ {_arrondi(revenu_moyen - revenus_mois)} XAF "
+                "(estimation d'après les mois précédents, à ne pas dépenser avant de les avoir reçus)"
+            )
+        couverture = epargne / depense_mensuelle_moyenne
+        lignes.append(
+            f"- Épargne (comptes épargne et objectifs) : {_arrondi(epargne)} XAF, soit {couverture:.1f} mois "
+            "de dépenses moyennes (fonds d'urgence conseillé : 3 à 6 mois)"
+        )
+    return lignes
 
 
 def _construire_contexte_financier(db: Session, id_client: int) -> str:
@@ -283,6 +441,7 @@ def _construire_contexte_financier(db: Session, id_client: int) -> str:
                 f"  - {tontine.nom} : tour {tour_en_cours.numero}, {nb_impayees} cotisation(s) impayée(s){retard}"
             )
 
+    lignes.extend(_construire_flux_et_projections(db, id_client, date.today()))
     return "\n".join(lignes)
 
 

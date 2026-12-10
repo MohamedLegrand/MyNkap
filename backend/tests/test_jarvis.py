@@ -845,3 +845,45 @@ def test_appel_groq_reessaie_une_fois_avant_dechouer(client, monkeypatch):
     )
     assert reponse.status_code == 201
     assert appels["nombre"] == 2
+
+
+def test_contexte_contient_flux_charges_a_venir_et_reste_estime(db_session):
+    """JARVIS reçoit les chiffres calculés pour juger un achat : moyennes,
+    charges récurrentes à venir, reste estimé en fin de mois."""
+    from datetime import date, timedelta
+    from decimal import Decimal
+
+    from app.core.security import get_password_hash
+    from app.modules.auth.models import Client
+    from app.modules.budgets.models import Categorie
+    from app.modules.comptes.models import CompteFinancier
+    from app.modules.transactions.models import Transaction, TransactionRecurrente
+
+    aujourdhui = date(2026, 12, 10)
+    client = Client(email="flux@test.cm", mot_de_passe=get_password_hash("x12345678"), first_name="A",
+                    last_name="B", phone="+237690000000", est_actif=True, email_verifie=True)
+    db_session.add(client)
+    db_session.commit()
+    compte = CompteFinancier(id_client=client.id_client, nom="MoMo", type="MOBILE_MONEY", solde=Decimal("85000"))
+    loyer = Categorie(id_client=client.id_client, nom="Loyer", type="DEPENSE")
+    salaire = Categorie(id_client=client.id_client, nom="Salaire", type="REVENU")
+    db_session.add_all([compte, loyer, salaire])
+    db_session.commit()
+    for mois in (9, 10, 11):
+        db_session.add(Transaction(id_client=client.id_client, id_compte=compte.id_compte, id_categorie=salaire.id_categorie,
+                                   montant=Decimal("150000"), type="REVENU", date=date(2026, mois, 28)))
+        db_session.add(Transaction(id_client=client.id_client, id_compte=compte.id_compte, id_categorie=loyer.id_categorie,
+                                   montant=Decimal("100000"), type="DEPENSE", date=date(2026, mois, 15)))
+    db_session.add(TransactionRecurrente(id_client=client.id_client, id_compte=compte.id_compte,
+                                         id_categorie=loyer.id_categorie, montant=Decimal("40000"), type="DEPENSE",
+                                         frequence="HEBDOMADAIRE", prochaine_execution=date(2026, 12, 15), est_active=True))
+    db_session.commit()
+
+    texte = "\n".join(jarvis_service._construire_flux_et_projections(db_session, client.id_client, aujourdhui))
+    assert "10 décembre 2026 (21 jour(s) avant la fin du mois)" in texte
+    assert "150000 XAF de revenus et 100000 XAF de dépenses par mois" in texte
+    assert "Taux d'épargne moyen (revenus - dépenses) / revenus : 33 %" in texte
+    # Hebdomadaire : 15, 22 et 29 décembre.
+    assert texte.count("-40000 XAF") == 3
+    assert "après les opérations récurrentes d'ici la fin du mois : -35000 XAF" in texte
+    assert "Revenus habituels pas encore reçus ce mois-ci : environ 150000 XAF" in texte
