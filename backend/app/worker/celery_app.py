@@ -70,6 +70,16 @@ celery_app.conf.beat_schedule = {
         # quand la semaine se termine.
         "schedule": crontab(day_of_week=0, hour=18, minute=0),
     },
+    "envoyer-voeux-noel": {
+        "task": "app.worker.tasks.envoyer_voeux_noel",
+        # 25 décembre, 8h UTC = 9h à Douala.
+        "schedule": crontab(month_of_year=12, day_of_month=25, hour=8, minute=0),
+    },
+    "envoyer-voeux-nouvel-an": {
+        "task": "app.worker.tasks.envoyer_voeux_nouvel_an",
+        # 1er janvier, 9h UTC = 10h à Douala : après la nuit du réveillon.
+        "schedule": crontab(month_of_year=1, day_of_month=1, hour=9, minute=0),
+    },
     "envoyer-alertes-depenses": {
         "task": "app.worker.tasks.envoyer_alertes_depenses",
         # 7h UTC = 8h à Douala : l'alerte arrive avant les dépenses de la

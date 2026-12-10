@@ -176,3 +176,27 @@ def envoyer_alertes_depenses_tache() -> int:
         return envoyer_alertes_depenses(db)
     finally:
         db.close()
+
+
+@celery_app.task(name="app.worker.tasks.envoyer_voeux_noel")
+def envoyer_voeux_noel_tache() -> int:
+    """Le 25 décembre : vœux de Noël et conseils pour les dépenses des fêtes (voir astuces.fetes)."""
+    from app.modules.astuces.fetes import envoyer_voeux_noel
+
+    db = SessionLocal()
+    try:
+        return envoyer_voeux_noel(db)
+    finally:
+        db.close()
+
+
+@celery_app.task(name="app.worker.tasks.envoyer_voeux_nouvel_an")
+def envoyer_voeux_nouvel_an_tache() -> int:
+    """Le 1er janvier : vœux de bonne année et trois résolutions financières (voir astuces.fetes)."""
+    from app.modules.astuces.fetes import envoyer_voeux_nouvel_an
+
+    db = SessionLocal()
+    try:
+        return envoyer_voeux_nouvel_an(db)
+    finally:
+        db.close()
