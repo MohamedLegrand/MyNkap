@@ -1,3 +1,7 @@
+# Toutes les tables et relations, comme dans app.main : sans cet import, une
+# tâche qui ne touche que quelques modules plante sur une relation vers un
+# modèle jamais chargé dans le worker (ex. Client -> RelanceInactivite).
+from app.core import models_registry  # noqa: F401
 from app.core.database import SessionLocal
 from app.modules.analyse.service import generer_snapshots_mensuels_tous_clients, notifier_ruptures_solde_proches
 from app.modules.plans.service import notifier_renouvellements_proches, verifier_paiements_en_attente
