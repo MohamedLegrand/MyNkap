@@ -48,18 +48,36 @@ def _base() -> str:
     return settings.FRONTEND_URL.rstrip("/")
 
 
+def _url_image(nom: str) -> str:
+    """Images hébergées par le site public (frontend/public/emails), comme
+    le logo : une messagerie ne charge que des adresses publiques."""
+    return f"{settings.EMAIL_LOGO_URL.rsplit('/', 1)[0]}/emails/{nom}"
+
+
+# L'image du Nouvel An porte l'année écrite dessus : elle n'est utilisée que
+# cette année-là (ajouter nouvel-an.jpg de l'année suivante le moment venu).
+ANNEE_IMAGE_NOUVEL_AN = 2027
+
+
+def _image(url: str, alt: str) -> str:
+    return (
+        f'<tr><td style="padding:0;line-height:0;font-size:0;">'
+        f'<img src="{url}" width="600" alt="{e(alt)}" '
+        'style="display:block;width:100%;max-width:600px;height:auto;border:0;"></td></tr>'
+    )
+
+
 def _bandeau(fond: str, surtitre: str, titre: str, sous_titre: str, couleur_titre: str, decor: str) -> str:
     """Bandeau de fête en haut de la carte : tableaux et styles en ligne
     seulement, aucune image (rendu identique dans Gmail et Outlook)."""
     return (
-        f'<tr><td bgcolor="{fond}" style="background-color:{fond};padding:34px 24px 30px;text-align:center;'
+        f'<tr><td bgcolor="{fond}" style="background-color:{fond};padding:24px 24px 22px;text-align:center;'
         f'font-family:{POLICE};">'
-        f'<div style="font-size:18px;letter-spacing:10px;color:{OR};">{decor}</div>'
-        f'<div style="margin-top:14px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:{OR_CLAIR};">'
+        f'<div style="font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:{OR_CLAIR};">'
         f"{e(surtitre)}</div>"
-        f'<div style="margin-top:6px;font-size:42px;line-height:1.1;font-weight:800;color:{couleur_titre};">{e(titre)}</div>'
+        f'<div style="margin-top:6px;font-size:36px;line-height:1.15;font-weight:800;color:{couleur_titre};">{e(titre)}</div>'
         f'<div style="margin-top:10px;font-size:15px;color:#FFFFFF;opacity:.9;">{e(sous_titre)}</div>'
-        f'<div style="margin-top:16px;font-size:18px;letter-spacing:10px;color:{OR};">{decor}</div>'
+        f'<div style="margin-top:12px;font-size:16px;letter-spacing:10px;color:{OR};">{decor}</div>'
         "</td></tr>"
     )
 
@@ -126,8 +144,9 @@ def message_noel(prenom: str, annee: int, depenses_decembre: Decimal) -> Message
         "souvent le mois le plus serré de l'année.",
     ]
     sections = (
-        _bandeau(ROUGE_NOEL, f"25 décembre {annee}", "Joyeux Noël", "Paix et joie à vous et à vos proches",
-                 "#FFFFFF", "&#10022; &#9733; &#10022;")
+        _image(_url_image("noel.jpg"), "Le Père Noël et son sac de cadeaux devant le sapin")
+        + _bandeau(ROUGE_NOEL, f"25 décembre {annee}", "Joyeux Noël", "Paix et joie à vous et à vos proches",
+                   "#FFFFFF", "&#10022; &#9733; &#10022;")
         + section(
             _paragraphe(
                 f"{appel} l'équipe MyNkap vous souhaite un joyeux Noël. Que la fête de la naissance de Jésus "
@@ -189,8 +208,9 @@ def message_nouvel_an(prenom: str, annee: int, operations_annee_passee: int) -> 
         f'plus votre intelligence financière. <a href="{guide}/intelligence-financiere" target="_blank" {lien}>Les 7 habitudes</a>',
     ]
     sections = (
-        _bandeau(VERT_NUIT, "Bonne année", str(annee), "Santé, paix et réussite pour vous et votre famille",
-                 OR, "&#10022; &#10022; &#10022;")
+        (_image(_url_image("nouvel-an.jpg"), f"Bonne année {annee}") if annee == ANNEE_IMAGE_NOUVEL_AN else "")
+        + _bandeau(VERT_NUIT, "Meilleurs vœux", f"Bonne année {annee}",
+                   "Santé, paix et réussite pour vous et votre famille", OR, "&#10022; &#10022; &#10022;")
         + section(
             _paragraphe(
                 f"{appel} l'équipe MyNkap vous présente ses meilleurs vœux pour {annee}. Que cette année vous "
