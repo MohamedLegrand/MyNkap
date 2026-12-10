@@ -72,13 +72,13 @@ celery_app.conf.beat_schedule = {
     },
     "envoyer-voeux-noel": {
         "task": "app.worker.tasks.envoyer_voeux_noel",
-        # 25 décembre, 8h UTC = 9h à Douala.
-        "schedule": crontab(month_of_year=12, day_of_month=25, hour=8, minute=0),
+        # Minuit pile à Douala le 25 décembre = 24 décembre à 23h UTC.
+        "schedule": crontab(month_of_year=12, day_of_month=24, hour=23, minute=0),
     },
     "envoyer-voeux-nouvel-an": {
         "task": "app.worker.tasks.envoyer_voeux_nouvel_an",
-        # 1er janvier, 9h UTC = 10h à Douala : après la nuit du réveillon.
-        "schedule": crontab(month_of_year=1, day_of_month=1, hour=9, minute=0),
+        # Minuit pile à Douala le 1er janvier = 31 décembre à 23h UTC.
+        "schedule": crontab(month_of_year=12, day_of_month=31, hour=23, minute=0),
     },
     "envoyer-alertes-depenses": {
         "task": "app.worker.tasks.envoyer_alertes_depenses",

@@ -8,7 +8,8 @@ avec le code NOEL-<année> / NOUVEL-AN-<année> : jamais deux fois le même
 message au même client, même si la tâche est relancée.
 """
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from decimal import Decimal
 from typing import Callable, Optional
 
@@ -300,8 +301,15 @@ def _envoyer_a_tous(db: Session, construire: Callable[[Client], MessageFete]) ->
     return envoyes
 
 
+def aujourdhui_douala() -> date:
+    """Date du jour à Douala : les vœux partent à minuit heure locale, soit
+    23h UTC la veille. date.today() sur un serveur en UTC donnerait encore
+    le 31 décembre, donc « Bonne année » avec la mauvaise année."""
+    return datetime.now(ZoneInfo("Africa/Douala")).date()
+
+
 def envoyer_voeux_noel(db: Session, aujourdhui: Optional[date] = None) -> int:
-    aujourdhui = aujourdhui or date.today()
+    aujourdhui = aujourdhui or aujourdhui_douala()
     debut_decembre = date(aujourdhui.year, 12, 1)
     return _envoyer_a_tous(db, lambda c: message_noel(
         c.first_name or "", aujourdhui.year,
@@ -310,7 +318,7 @@ def envoyer_voeux_noel(db: Session, aujourdhui: Optional[date] = None) -> int:
 
 
 def envoyer_voeux_nouvel_an(db: Session, aujourdhui: Optional[date] = None) -> int:
-    aujourdhui = aujourdhui or date.today()
+    aujourdhui = aujourdhui or aujourdhui_douala()
     return _envoyer_a_tous(db, lambda c: message_nouvel_an(
         c.first_name or "", aujourdhui.year, _operations_annee(db, c.id_client, aujourdhui.year - 1),
     ))

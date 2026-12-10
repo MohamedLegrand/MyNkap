@@ -73,3 +73,16 @@ def test_sans_historique_pas_de_chiffre_vide():
     assert "Vos dépenses notées" not in html and "Joyeux Noël de la part de MyNkap" in html
     html = fetes.message_nouvel_an("", 2027, 0).html
     assert "Vos opérations notées" not in html
+
+
+def test_minuit_a_douala_est_deja_le_nouveau_jour(monkeypatch):
+    """La tâche tourne le 31 décembre à 23h UTC : à Douala, c'est le 1er janvier."""
+    from datetime import datetime, timezone
+
+    class Horloge(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return datetime(2026, 12, 31, 23, 0, tzinfo=timezone.utc).astimezone(tz)
+
+    monkeypatch.setattr(fetes, "datetime", Horloge)
+    assert fetes.aujourdhui_douala() == date(2027, 1, 1)
