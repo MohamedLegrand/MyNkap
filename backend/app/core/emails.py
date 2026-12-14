@@ -211,3 +211,51 @@ def email_reinitialisation(lien: str, prenom: Optional[str], validite_minutes: i
         f"Lien valable {validite_minutes} minutes pour choisir un nouveau mot de passe.",
         sections,
     )
+
+
+# --- Nouvelle connexion ---
+
+def email_nouvelle_connexion(prenom: Optional[str], quand: str, appareil: str, adresse_ip: Optional[str],
+                             lien_mot_de_passe: str) -> str:
+    """Alerte envoyée à chaque connexion réussie, comme le font les banques :
+    le client reconnaît sa connexion, ou réagit tout de suite."""
+    salutation = f"Bonjour {e(prenom)}," if prenom else "Bonjour,"
+    lignes = [("Date et heure", quand), ("Appareil", appareil), ("Adresse IP", adresse_ip or "inconnue")]
+    details = "".join(
+        f'<tr><td style="padding:11px 16px;font-family:{POLICE};font-size:13px;color:{TEXTE_DOUX};'
+        f'border-bottom:1px solid #FFFFFF;width:38%;">{e(libelle)}</td>'
+        f'<td style="padding:11px 16px;font-family:{POLICE};font-size:14px;font-weight:700;color:{TEXTE};'
+        f'border-bottom:1px solid #FFFFFF;">{e(valeur)}</td></tr>'
+        for libelle, valeur in lignes
+    )
+    sections = (
+        entete(
+            "Sécurité du compte",
+            "Nouvelle connexion détectée",
+            f"{salutation} quelqu'un vient de se connecter à votre compte MyNkap. Si c'est vous, "
+            "vous n'avez rien à faire.",
+        )
+        + section(
+            f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" '
+            f'bgcolor="{VERT_CLAIR}" style="background-color:{VERT_CLAIR};border-radius:12px;">{details}</table>',
+            haut=22,
+            bas=4,
+        )
+        + section(
+            encadre(
+                "<strong>Ce n'est pas vous ?</strong> Changez votre mot de passe tout de suite : la personne "
+                "connectée ne pourra plus utiliser l'ancien. Ne communiquez jamais votre mot de passe, même à "
+                "quelqu'un qui se présente comme MyNkap.",
+                couleur="#B54708",
+                fond="#FEF6EE",
+            ),
+            haut=22,
+        )
+        + section(bouton(lien_mot_de_passe, "Ce n'est pas moi : changer mon mot de passe"), haut=24, bas=34, centre=True)
+    )
+    return mise_en_page(
+        "Nouvelle connexion à votre compte MyNkap",
+        f"Connexion le {quand} depuis {appareil}.",
+        sections,
+        "Vous recevez cet e-mail à chaque connexion à votre compte MyNkap, pour votre sécurité.",
+    )

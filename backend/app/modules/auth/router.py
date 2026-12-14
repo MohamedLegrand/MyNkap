@@ -1,11 +1,13 @@
 import os
 import uuid
 from datetime import timedelta
-from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Request, UploadFile, status
 from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.database import get_db
+from app.core.ip_client import obtenir_ip_reelle
+from app.core.time import maintenant_utc
 from app.core.limiter import limiter
 from app.core.security import create_access_token
 from app.modules.auth.dependencies import get_current_active_client
@@ -101,9 +103,24 @@ def register(request: Request, client_in: UserRegister, db: Session = Depends(ge
         "expires_in": int(services.DUREE_VALIDITE_OTP_INSCRIPTION.total_seconds()),
     }
 
+def _programmer_email_connexion(background_tasks: BackgroundTasks, request: Request, utilisateur) -> None:
+    """E-mail « Nouvelle connexion détectée » aux clients, envoyé après la
+    réponse (BackgroundTasks) pour ne pas ralentir la connexion."""
+    if utilisateur.type != "client":
+        return
+    background_tasks.add_task(
+        services.envoyer_email_nouvelle_connexion,
+        utilisateur.email,
+        getattr(utilisateur, "first_name", None),
+        request.headers.get("user-agent"),
+        obtenir_ip_reelle(request),
+        maintenant_utc(),
+    )
+
+
 @router.post("/login", response_model=TokenResponse)
 @limiter.limit("10/minute")
-def login(request: Request, login_in: UserLogin, db: Session = Depends(get_db)):
+def login(request: Request, login_in: UserLogin, background_tasks: BackgroundTasks, db: Session = Depends(get_db)):
     """
     Connexion par e-mail et mot de passe : émet directement les jetons de
     session. La double authentification par OTP ne s'applique plus qu'à
@@ -132,6 +149,7 @@ def login(request: Request, login_in: UserLogin, db: Session = Depends(get_db)):
         )
 
     session = services.emettre_session(db, utilisateur)
+    _programmer_email_connexion(background_tasks, request, utilisateur)
 
     enregistrer_action(
         db,
@@ -146,7 +164,8 @@ def login(request: Request, login_in: UserLogin, db: Session = Depends(get_db)):
 
 @router.post("/google", response_model=TokenResponse)
 @limiter.limit("10/minute")
-def login_google(request: Request, payload: GoogleLoginRequest, db: Session = Depends(get_db)):
+def login_google(request: Request, payload: GoogleLoginRequest, background_tasks: BackgroundTasks,
+                 db: Session = Depends(get_db)):
     """
     Connexion via Google (alternative au mot de passe) : vérifie le jeton
     d'identité Google et émet directement les jetons de session, comme
@@ -168,6 +187,7 @@ def login_google(request: Request, payload: GoogleLoginRequest, db: Session = De
         )
 
     session = services.emettre_session(db, utilisateur)
+    _programmer_email_connexion(background_tasks, request, utilisateur)
 
     enregistrer_action(
         db,

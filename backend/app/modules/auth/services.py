@@ -257,6 +257,51 @@ def _reinitialiser_tentatives_echouees(utilisateur: Utilisateur) -> None:
     utilisateur.verrouille_jusqua = None
 
 
+JOURS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
+MOIS_FR = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
+           "septembre", "octobre", "novembre", "décembre"]
+
+
+def heure_douala(moment_utc) -> str:
+    """« lundi 14 décembre 2026 à 21:05 », heure de Douala (UTC+1)."""
+    from datetime import timezone
+    from zoneinfo import ZoneInfo
+
+    local = moment_utc.replace(tzinfo=timezone.utc).astimezone(ZoneInfo("Africa/Douala"))
+    return f"{JOURS_FR[local.weekday()]} {local.day} {MOIS_FR[local.month - 1]} {local.year} à {local:%H:%M}"
+
+
+def decrire_appareil(user_agent: Optional[str]) -> str:
+    """Description lisible de l'appareil à partir du User-Agent (« Chrome sur
+    Android »), sans bibliothèque : seuls les cas courants comptent ici."""
+    ua = user_agent or ""
+    if not ua:
+        return "Appareil inconnu"
+    if "Dart/" in ua or "okhttp" in ua.lower():
+        return "Application MyNkap"
+    systemes = [("Android", "Android"), ("iPhone", "iPhone"), ("iPad", "iPad"), ("Windows", "Windows"),
+                ("Mac OS X", "Mac"), ("CrOS", "Chromebook"), ("Linux", "Linux")]
+    systeme = next((nom for cle, nom in systemes if cle in ua), "un appareil inconnu")
+    # L'ordre compte : Edge et Opera annoncent aussi « Chrome », Chrome annonce aussi « Safari ».
+    navigateurs = [("Edg/", "Edge"), ("OPR/", "Opera"), ("SamsungBrowser", "Samsung Internet"),
+                   ("Firefox/", "Firefox"), ("Chrome/", "Chrome"), ("Safari/", "Safari")]
+    navigateur = next((nom for cle, nom in navigateurs if cle in ua), "Navigateur")
+    return f"{navigateur} sur {systeme}"
+
+
+def envoyer_email_nouvelle_connexion(email: str, prenom: Optional[str], user_agent: Optional[str],
+                                     adresse_ip: Optional[str], moment_utc) -> None:
+    """Appelée en tâche de fond après la connexion (voir router.login) : la
+    réponse au client n'attend pas Brevo."""
+    from app.core.emails import email_nouvelle_connexion
+
+    html = email_nouvelle_connexion(
+        prenom, heure_douala(moment_utc), decrire_appareil(user_agent), adresse_ip,
+        f"{settings.FRONTEND_URL.rstrip('/')}/forgot-password",
+    )
+    _envoyer_email_brevo(email, "Nouvelle connexion à votre compte MyNkap", html)
+
+
 def _notifier_connexion_reussie(db: Session, utilisateur: Utilisateur) -> None:
     """Notifie le client (jamais les administrateurs, canal individuel
     uniquement) d'une connexion réussie — appelée après authentifier_utilisateur
@@ -265,7 +310,7 @@ def _notifier_connexion_reussie(db: Session, utilisateur: Utilisateur) -> None:
         notifications_service.creer_notification_client(
             db, utilisateur.id_utilisateur, "CONNEXION_REUSSIE",
             "Nouvelle connexion à votre compte",
-            f"Connexion réussie le {maintenant_utc().strftime('%d/%m/%Y à %H:%M')} UTC. "
+            f"Connexion réussie le {heure_douala(maintenant_utc())}. "
             "Si ce n'est pas vous, changez votre mot de passe immédiatement.",
         )
 
