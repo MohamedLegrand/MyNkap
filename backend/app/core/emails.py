@@ -114,7 +114,10 @@ def mise_en_page(sujet: str, preheader: str, sections_html: str, pied_html: Opti
 # --- Code de vérification (OTP) ---
 
 def email_code_verification(code: str, prenom: Optional[str], validite_minutes: int,
-                            url_minuteur: Optional[str] = None) -> str:
+                            url_minuteur: Optional[str] = None,
+                            titre: str = "Votre code de vérification",
+                            consigne: str = "saisissez ce code dans MyNkap pour confirmer votre adresse e-mail.",
+                            sujet: str = "Votre code de vérification MyNkap") -> str:
     salutation = f"Bonjour {e(prenom)}," if prenom else "Bonjour,"
     chiffres = "".join(
         f'<td align="center" style="width:46px;height:58px;background-color:#ffffff;border:2px solid {VERT};'
@@ -125,8 +128,8 @@ def email_code_verification(code: str, prenom: Optional[str], validite_minutes: 
     sections = (
         entete(
             "Vérification",
-            "Votre code de vérification",
-            f"{salutation} saisissez ce code dans MyNkap pour confirmer votre adresse e-mail.",
+            titre,
+            f"{salutation} {e(consigne)}",
         )
         + section(
             f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" bgcolor="{VERT_CLAIR}" '
@@ -170,7 +173,7 @@ def email_code_verification(code: str, prenom: Optional[str], validite_minutes: 
         )
     )
     return mise_en_page(
-        "Votre code de vérification MyNkap",
+        sujet,
         f"Votre code : {code}, valable {validite_minutes} minutes.",
         sections,
         "Vous n'êtes pas à l'origine de cette demande ? Ignorez simplement cet e-mail.",

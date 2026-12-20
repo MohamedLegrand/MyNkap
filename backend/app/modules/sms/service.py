@@ -55,6 +55,12 @@ DEJA_TRAITE = "DEJA_TRAITE"
 SOLDE_INSUFFISANT = "SOLDE_INSUFFISANT"
 AUCUN_COMPTE = "AUCUN_COMPTE"
 IA_INDISPONIBLE = "IA_INDISPONIBLE"
+LIMITE_ATTEINTE = "LIMITE_ATTEINTE"
+
+# Chaque SMS nouveau coûte un appel à l'IA : plafond par client et par jour,
+# pour qu'un compte ne puisse pas faire tourner l'IA sans fin en envoyant
+# de faux SMS. Largement au-dessus d'un usage réel (quelques opérations par jour).
+MAX_SMS_ANALYSES_PAR_JOUR = 150
 
 # Codes de confirmation, mots de passe : jamais envoyés à l'IA.
 _MOTIF_CODE_SECRET = re.compile(
@@ -305,6 +311,13 @@ def importer_un_sms(db: Session, client: Client, expediteur: str, corps: str, da
     if datetime.now(timezone.utc) - _en_utc(date_reception) > AGE_MAXIMUM or _MOTIF_CODE_SECRET.search(corps):
         _enregistrer_trace(db, id_client, empreinte, IGNOREE)
         return {"statut": IGNOREE}
+
+    depuis = datetime.now(timezone.utc).replace(tzinfo=None) - timedelta(days=1)
+    deja_analyses = db.query(SmsImporte).filter(
+        SmsImporte.id_client == id_client, SmsImporte.date_import >= depuis,
+    ).count()
+    if deja_analyses >= MAX_SMS_ANALYSES_PAR_JOUR:
+        return {"statut": LIMITE_ATTEINTE}
 
     categories = (
         db.query(Categorie)

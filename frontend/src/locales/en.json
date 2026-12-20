@@ -152,7 +152,12 @@
     "resetting": "Updating...",
     "reset_password_button": "Reset password",
     "phone_country": "Country",
-    "phone_length": "A {{pays}} number (+{{indicatif}}) has {{attendu}} digits."
+    "phone_length": "A {{pays}} number (+{{indicatif}}) has {{attendu}} digits.",
+    "admin_code_title": "Sign-in code",
+    "admin_code_subtitle": "Administrator account: enter the 6-digit code sent to {{email}}. It is valid for 10 minutes.",
+    "admin_code_label": "Code received by email",
+    "admin_code_button": "Open the dashboard",
+    "admin_code_back": "Back to sign in"
   },
   "overview": {
     "ask_jarvis": "Ask JARVIS",

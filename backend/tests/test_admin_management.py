@@ -2,7 +2,7 @@ import pytest
 from app.core.security import create_access_token, get_password_hash
 from app.modules.audit.models import AuditLog
 from app.modules.auth.models import Administrateur
-from tests.conftest import se_connecter
+from tests.conftest import se_connecter, valider_code_admin
 
 def _create_admin(db_session, username="superadmin", email="superadmin@mynkap.cm", password="adminpassword123", niveau_acces=3):
     admin = Administrateur(
@@ -75,7 +75,8 @@ def test_superadmin_creer_nouvel_admin(client, db_session):
         "/api/v1/auth/login",
         json={"email": "moderateur@mynkap.cm", "mot_de_passe": "modpassword123"},
     )
-    assert connexion.status_code == 200
+    assert connexion.status_code == 202  # code e-mail demandé (double authentification)
+    assert valider_code_admin(client, "moderateur@mynkap.cm").status_code == 200
 
 def test_admin_creer_admin_doublon_email_ou_username(client, db_session):
     _, superadmin_headers = _create_admin(db_session, username="super2", email="super2@mynkap.cm")
@@ -85,7 +86,7 @@ def test_admin_creer_admin_doublon_email_ou_username(client, db_session):
         json={
             "email": "unique@mynkap.cm",
             "username": "uniqueuser",
-            "mot_de_passe": "password123",
+            "mot_de_passe": "password1234",
             "niveau_acces": 1,
         },
         headers=superadmin_headers,
@@ -97,7 +98,7 @@ def test_admin_creer_admin_doublon_email_ou_username(client, db_session):
         json={
             "email": "unique@mynkap.cm",
             "username": "otheruser",
-            "mot_de_passe": "password123",
+            "mot_de_passe": "password1234",
             "niveau_acces": 1,
         },
         headers=superadmin_headers,
@@ -110,7 +111,7 @@ def test_admin_creer_admin_doublon_email_ou_username(client, db_session):
         json={
             "email": "other@mynkap.cm",
             "username": "uniqueuser",
-            "mot_de_passe": "password123",
+            "mot_de_passe": "password1234",
             "niveau_acces": 1,
         },
         headers=superadmin_headers,
@@ -127,7 +128,7 @@ def test_restrictions_creation_par_niveau_acces(client, db_session):
     # 1. Niveau 1 essaie de créer un admin -> 403 Forbidden
     res_l1 = client.post(
         "/api/v1/admin/admins",
-        json={"email": "new1@mynkap.cm", "username": "new1", "mot_de_passe": "password123", "niveau_acces": 1},
+        json={"email": "new1@mynkap.cm", "username": "new1", "mot_de_passe": "password1234", "niveau_acces": 1},
         headers=level1_headers,
     )
     assert res_l1.status_code == 403
@@ -135,7 +136,7 @@ def test_restrictions_creation_par_niveau_acces(client, db_session):
     # 2. Niveau 2 essaie de créer un Superadmin (niveau 3) -> 403 Forbidden
     res_l2_super = client.post(
         "/api/v1/admin/admins",
-        json={"email": "newsuper@mynkap.cm", "username": "newsuper", "mot_de_passe": "password123", "niveau_acces": 3},
+        json={"email": "newsuper@mynkap.cm", "username": "newsuper", "mot_de_passe": "password1234", "niveau_acces": 3},
         headers=level2_headers,
     )
     assert res_l2_super.status_code == 403
@@ -143,7 +144,7 @@ def test_restrictions_creation_par_niveau_acces(client, db_session):
     # 3. Niveau 2 crée un Niveau 1 -> 201 Created
     res_l2_ok = client.post(
         "/api/v1/admin/admins",
-        json={"email": "newagent@mynkap.cm", "username": "newagent", "mot_de_passe": "password123", "niveau_acces": 1},
+        json={"email": "newagent@mynkap.cm", "username": "newagent", "mot_de_passe": "password1234", "niveau_acces": 1},
         headers=level2_headers,
     )
     assert res_l2_ok.status_code == 201
@@ -154,7 +155,7 @@ def test_superadmin_modifier_niveau_acces_et_protection_dernier_superadmin(clien
     # 1. Création d'un admin niveau 1
     agent = client.post(
         "/api/v1/admin/admins",
-        json={"email": "agent.promo@mynkap.cm", "username": "agentpromo", "mot_de_passe": "password123", "niveau_acces": 1},
+        json={"email": "agent.promo@mynkap.cm", "username": "agentpromo", "mot_de_passe": "password1234", "niveau_acces": 1},
         headers=superadmin_headers,
     ).json()
 
@@ -191,7 +192,7 @@ def test_interdiction_auto_suspension_et_protection_dernier_superadmin_statut(cl
     # 2. Création d'un 2ème Superadmin
     superadmin2_data = client.post(
         "/api/v1/admin/admins",
-        json={"email": "supertwo@mynkap.cm", "username": "supertwo", "mot_de_passe": "password123", "niveau_acces": 3},
+        json={"email": "supertwo@mynkap.cm", "username": "supertwo", "mot_de_passe": "password1234", "niveau_acces": 3},
         headers=headers1,
     ).json()
 

@@ -1454,6 +1454,10 @@ const LoginPage = () => {
   const [motDePasse, setMotDePasse] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Double authentification des administrateurs : après le mot de passe,
+  // le backend envoie un code par e-mail (réponse 202) à saisir ici.
+  const [codeAdminDemande, setCodeAdminDemande] = useState(false);
+  const [codeAdmin, setCodeAdmin] = useState('');
   // Affichée une seule fois après une inscription tout juste vérifiée
   // (voir RegisterPage.handleVerifyCode) — plus de double authentification
   // par OTP à la connexion, la vérification n'a lieu qu'à l'inscription.
@@ -1471,10 +1475,15 @@ const LoginPage = () => {
     setIsSubmitting(true);
 
     try {
-      const tokens = await api.request<TokenResponse>('/auth/login', {
+      const reponse = await api.request<TokenResponse | { double_authentification: true }>('/auth/login', {
         method: 'POST',
         body: JSON.stringify({ email, mot_de_passe: motDePasse }),
       });
+      if ('double_authentification' in reponse) {
+        setCodeAdminDemande(true);
+        return;
+      }
+      const tokens = reponse;
       const isAdminUser = ouvrirLaSession(tokens);
 
       if (!isAdminUser) {
@@ -1484,6 +1493,24 @@ const LoginPage = () => {
       }
 
       navigate(isAdminUser ? '/admin' : '/dashboard');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('auth.login_error_generic'));
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleSubmitCodeAdmin = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setError(null);
+    setIsSubmitting(true);
+    try {
+      const tokens = await api.request<TokenResponse>('/auth/admin/verifier-code', {
+        method: 'POST',
+        body: JSON.stringify({ email, code: codeAdmin.trim() }),
+      });
+      ouvrirLaSession(tokens);
+      navigate('/admin');
     } catch (err) {
       setError(err instanceof Error ? err.message : t('auth.login_error_generic'));
     } finally {
@@ -1517,6 +1544,44 @@ const LoginPage = () => {
   return (
     <>
       <Seo title={t('seo.login_title')} description={t('seo.login_description')} path="/login" />
+      {codeAdminDemande ? (
+      <AuthLayout title={t('auth.admin_code_title')} subtitle={t('auth.admin_code_subtitle', { email })}>
+        <form onSubmit={handleSubmitCodeAdmin} className="space-y-4">
+          <div className="space-y-1.5">
+            <label htmlFor="code_admin" className="text-sm font-medium">{t('auth.admin_code_label')}</label>
+            <input
+              id="code_admin"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              pattern="[0-9]{6}"
+              maxLength={6}
+              required
+              autoFocus
+              value={codeAdmin}
+              onChange={(e) => setCodeAdmin(e.target.value.replace(/\D/g, ''))}
+              className="w-full rounded-xl border border-border bg-background px-4 py-3 text-center text-2xl tracking-[0.5em] font-semibold"
+              placeholder="000000"
+            />
+          </div>
+          {error && <p className="text-sm text-destructive text-center">{error}</p>}
+          <button
+            type="submit"
+            disabled={isSubmitting || codeAdmin.length !== 6}
+            className="w-full bg-primary hover:bg-primary/90 disabled:opacity-60 disabled:cursor-not-allowed text-primary-foreground font-semibold py-3 rounded-xl transition shadow-md flex items-center justify-center gap-2"
+          >
+            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
+            {t('auth.admin_code_button')}
+          </button>
+          <button
+            type="button"
+            onClick={() => { setCodeAdminDemande(false); setCodeAdmin(''); setError(null); }}
+            className="w-full text-sm text-secondary hover:underline font-medium"
+          >
+            {t('auth.admin_code_back')}
+          </button>
+        </form>
+      </AuthLayout>
+      ) : (
       <AuthLayout title={t('auth.login_title')} subtitle={t('auth.login_subtitle')}>
         <form onSubmit={handleSubmit} className="space-y-4">
           {compteVientDetreVerifie && (
@@ -1581,6 +1646,7 @@ const LoginPage = () => {
           <GoogleSignInButton onCredential={handleGoogleCredential} />
         </form>
       </AuthLayout>
+      )}
     </>
   );
 };

@@ -6,7 +6,7 @@ import { useAuthStore } from '../store';
 // rafraîchissement automatique dessus (un 401 y a un sens propre — ex.
 // mauvais mot de passe — et retenter via /auth/refresh boucherait sans fin
 // si le refresh token est lui aussi invalide).
-const ROUTES_AUTH_SANS_RETRY = ['/auth/login', '/auth/google', '/auth/verify-otp', '/auth/refresh', '/auth/register'];
+const ROUTES_AUTH_SANS_RETRY = ['/auth/login', '/auth/google', '/auth/verify-otp', '/auth/admin/verifier-code', '/auth/refresh', '/auth/register'];
 
 // Une seule requête de rafraîchissement à la fois, partagée par tous les
 // appels qui essuient un 401 en même temps (évite une tempête d'appels

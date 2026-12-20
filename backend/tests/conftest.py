@@ -147,6 +147,23 @@ def se_connecter(client, email: str, mot_de_passe: str):
     finally:
         session.close()
 
-    return client.post(
+    reponse = client.post(
         "/api/v1/auth/login", json={"email": email, "mot_de_passe": mot_de_passe}
     )
+    if reponse.status_code == 202:
+        # Administrateur : double authentification par code e-mail. Le code
+        # n'est stocké qu'en empreinte ; on en fixe un connu pour le test.
+        return valider_code_admin(client, email)
+    return reponse
+
+
+def valider_code_admin(client, email: str, code: str = "424242"):
+    from app.modules.auth import services as auth_services
+
+    # Même session que l'API (voir la fixture client) : une session à part
+    # laisserait l'ancienne empreinte en cache côté API.
+    session = next(app.dependency_overrides[get_db]())
+    admin = session.query(Utilisateur).filter(Utilisateur.email == email).first()
+    admin.otp_code = auth_services._empreinte_code(code)
+    session.commit()
+    return client.post("/api/v1/auth/admin/verifier-code", json={"email": email, "code": code})

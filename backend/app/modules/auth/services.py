@@ -1,4 +1,5 @@
 import hashlib
+import hmac
 import os
 import secrets
 from datetime import datetime, timedelta
@@ -326,7 +327,8 @@ def emettre_session(db: Session, utilisateur: Utilisateur) -> dict:
     access_token = create_access_token(
         subject=utilisateur.id_utilisateur, expires_delta=access_token_expires
     )
-    _, refresh_token_str = creer_refresh_token(db, utilisateur.id_utilisateur)
+    duree = DUREE_SESSION_ADMIN if utilisateur.type == "administrateur" else DUREE_SESSION_CLIENT
+    _, refresh_token_str = creer_refresh_token(db, utilisateur.id_utilisateur, duree)
     return {
         "access_token": access_token,
         "refresh_token": refresh_token_str,
@@ -496,6 +498,64 @@ def verifier_otp(db: Session, email: str, code: str) -> Optional[Utilisateur]:
     return None
 
 
+# --- Double authentification des administrateurs ---
+#
+# Un mot de passe admin seul ouvre toutes les données des clients : après
+# le mot de passe, un code à usage unique est envoyé par e-mail et doit
+# être saisi pour obtenir la session (voir router.login et
+# router.verifier_code_admin). Le code n'est stocké qu'en empreinte HMAC.
+
+DUREE_CODE_ADMIN = timedelta(minutes=10)
+
+
+def _empreinte_code(code: str) -> str:
+    return hmac.new(settings.SECRET_KEY.encode(), code.encode(), hashlib.sha256).hexdigest()
+
+
+def envoyer_code_connexion_admin(db: Session, admin: Utilisateur) -> None:
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    admin.otp_code = _empreinte_code(code)
+    admin.otp_expiration = maintenant_utc() + DUREE_CODE_ADMIN
+    db.commit()
+    _envoyer_email_brevo(
+        admin.email,
+        "Code de connexion administrateur MyNkap",
+        email_code_verification(
+            code, getattr(admin, "username", None), int(DUREE_CODE_ADMIN.total_seconds() // 60),
+            titre="Code de connexion administrateur",
+            consigne="saisissez ce code pour ouvrir le tableau de bord administrateur. "
+                     "Si vous n'êtes pas à l'origine de cette connexion, changez votre mot de passe immédiatement.",
+            sujet="Code de connexion administrateur MyNkap",
+        ),
+    )
+
+
+def verifier_code_connexion_admin(db: Session, email: str, code: str) -> Optional[Utilisateur]:
+    """Administrateur si le code est correct et non expiré (usage unique),
+    sinon None. Chaque échec compte dans le verrouillage du compte (voir
+    _signaler_tentative_echouee) : 8 essais au plus avant 15 minutes de
+    blocage, pour un code à un million de combinaisons."""
+    admin = db.query(Utilisateur).filter(Utilisateur.email == email).first()
+    if admin is None or admin.type != "administrateur" or not admin.est_actif:
+        return None
+    if admin.verrouille_jusqua is not None and admin.verrouille_jusqua > maintenant_utc():
+        raise CompteVerrouilleError()
+    if not admin.otp_code or not admin.otp_expiration or admin.otp_expiration < maintenant_utc():
+        return None
+    if not hmac.compare_digest(admin.otp_code, _empreinte_code(code)):
+        _signaler_tentative_echouee(db, admin)
+        if admin.verrouille_jusqua is not None and admin.verrouille_jusqua > maintenant_utc():
+            admin.otp_code = None
+            admin.otp_expiration = None
+            db.commit()
+        return None
+    admin.otp_code = None
+    admin.otp_expiration = None
+    _reinitialiser_tentatives_echouees(admin)
+    db.commit()
+    return admin
+
+
 # --- Connexion via Google (Google Identity Services) ---
 
 def _verifier_id_token_google(id_token_str: str) -> dict:
@@ -542,6 +602,11 @@ def authentifier_avec_google(db: Session, id_token_str: str) -> Utilisateur:
     utilisateur = db.query(Utilisateur).filter(Utilisateur.email == email).first()
     if utilisateur is not None and not utilisateur.est_actif:
         raise CompteInexistantPourGoogleError()
+    # Jamais de connexion Google sur un compte administrateur : elle
+    # contournerait le mot de passe, le verrouillage et le code e-mail (voir
+    # envoyer_code_connexion_admin). Même réponse qu'un compte inconnu.
+    if utilisateur is not None and utilisateur.type != "client":
+        raise CompteInexistantPourGoogleError()
 
     if utilisateur is None:
         pending = db.query(PendingInscription).filter(PendingInscription.email == email).first()
@@ -576,7 +641,14 @@ def _hasher_token(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()
 
 
-def creer_refresh_token(db: Session, client_id: int) -> Tuple[RefreshToken, str]:
+DUREE_SESSION_CLIENT = timedelta(days=8)
+# Session admin courte : un poste admin oublié ouvert ou un jeton volé
+# donne accès à toutes les données des clients, la fenêtre doit rester
+# étroite (reconnexion avec code e-mail au moins une fois par jour).
+DUREE_SESSION_ADMIN = timedelta(hours=12)
+
+
+def creer_refresh_token(db: Session, client_id: int, duree: timedelta = DUREE_SESSION_CLIENT) -> Tuple[RefreshToken, str]:
     """
     Génère un jeton de rafraîchissement, l'enregistre en base (empreinte
     uniquement) et retourne à la fois l'enregistrement et le jeton en
@@ -584,8 +656,7 @@ def creer_refresh_token(db: Session, client_id: int) -> Tuple[RefreshToken, str]
     doit être transmis qu'une fois au client.
     """
     token_string = secrets.token_hex(32)
-    # Le jeton expire dans 8 jours
-    expiration = maintenant_utc() + timedelta(days=8)
+    expiration = maintenant_utc() + duree
 
     db_refresh = RefreshToken(
         id_client=client_id,
@@ -671,8 +742,22 @@ def faire_tourner_refresh_token(db: Session, ancien: RefreshToken) -> str:
     ancien.est_revoque = True
     ancien.date_revocation = maintenant_utc()
     db.commit()
-    _, nouveau_token = creer_refresh_token(db, ancien.id_client)
+    utilisateur = db.query(Utilisateur).filter(Utilisateur.id_utilisateur == ancien.id_client).first()
+    duree = DUREE_SESSION_ADMIN if utilisateur is not None and utilisateur.type == "administrateur" else DUREE_SESSION_CLIENT
+    _, nouveau_token = creer_refresh_token(db, ancien.id_client, duree)
     return nouveau_token
+
+
+def revoquer_toutes_les_sessions(db: Session, id_utilisateur: int) -> int:
+    """Déconnecte tous les appareils (après un changement ou une
+    réinitialisation de mot de passe : une session volée ne doit pas
+    survivre au nouveau mot de passe)."""
+    nb = db.query(RefreshToken).filter(
+        RefreshToken.id_client == id_utilisateur,
+        RefreshToken.est_revoque == False,  # noqa: E712
+    ).update({"est_revoque": True, "date_revocation": maintenant_utc()})
+    db.commit()
+    return nb
 
 # --- Photo de profil (voir router.py, POST/DELETE /auth/profile/photo) ---
 
@@ -793,6 +878,8 @@ def reinitialiser_mot_de_passe(db: Session, reset_in: ResetPasswordRequest) -> O
     # Nettoyage du token
     client.reset_password_token = None
     client.reset_password_expires = None
+    db.commit()
+    revoquer_toutes_les_sessions(db, client.id_client)
 
     db.commit()
     return client

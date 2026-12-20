@@ -85,7 +85,7 @@ export const CreateAdminModal: React.FC<CreateAdminModalProps> = ({ isOpen, onCl
             </div>
             <PasswordInput
               required
-              minLength={6}
+              minLength={12}
               placeholder="••••••••"
               value={motDePasse}
               onChange={(e) => setMotDePasse(e.target.value)}

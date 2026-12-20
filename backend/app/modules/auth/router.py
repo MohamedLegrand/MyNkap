@@ -1,6 +1,7 @@
 import os
 import uuid
 from datetime import timedelta
+from fastapi.responses import JSONResponse
 from fastapi import APIRouter, BackgroundTasks, Depends, File, HTTPException, Request, UploadFile, status
 from sqlalchemy.orm import Session
 
@@ -148,6 +149,28 @@ def login(request: Request, login_in: UserLogin, background_tasks: BackgroundTas
             detail="Adresse e-mail ou mot de passe incorrect."
         )
 
+    if utilisateur.type == "administrateur":
+        # Double authentification : le mot de passe seul n'ouvre jamais le
+        # tableau de bord admin. Un code est envoyé par e-mail, à saisir sur
+        # POST /auth/admin/verifier-code (202 : la connexion n'est pas finie).
+        services.envoyer_code_connexion_admin(db, utilisateur)
+        enregistrer_action(
+            db,
+            id_utilisateur=utilisateur.id_utilisateur,
+            action="CONNEXION_ADMIN_CODE_ENVOYE",
+            ressource="Utilisateur",
+            id_ressource=utilisateur.id_utilisateur,
+            request=request,
+        )
+        return JSONResponse(
+            status_code=status.HTTP_202_ACCEPTED,
+            content={
+                "double_authentification": True,
+                "email": utilisateur.email,
+                "message": "Un code de connexion vient d'être envoyé à votre adresse e-mail.",
+            },
+        )
+
     session = services.emettre_session(db, utilisateur)
     _programmer_email_connexion(background_tasks, request, utilisateur)
 
@@ -160,6 +183,36 @@ def login(request: Request, login_in: UserLogin, background_tasks: BackgroundTas
         request=request,
     )
 
+    return session
+
+
+@router.post("/admin/verifier-code", response_model=TokenResponse)
+@limiter.limit("10/minute")
+def verifier_code_admin(request: Request, payload: VerifyOtpRequest, db: Session = Depends(get_db)):
+    """Deuxième étape de la connexion administrateur : le code reçu par
+    e-mail après le mot de passe (voir /auth/login)."""
+    try:
+        admin = services.verifier_code_connexion_admin(db, payload.email, payload.code)
+    except services.CompteVerrouilleError:
+        raise HTTPException(
+            status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+            detail="Trop de tentatives échouées. Réessayez dans quelques minutes.",
+        )
+    if admin is None:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Code incorrect ou expiré. Reconnectez-vous pour recevoir un nouveau code.",
+        )
+
+    session = services.emettre_session(db, admin)
+    enregistrer_action(
+        db,
+        id_utilisateur=admin.id_utilisateur,
+        action="CONNEXION",
+        ressource="Utilisateur",
+        id_ressource=admin.id_utilisateur,
+        request=request,
+    )
     return session
 
 @router.post("/google", response_model=TokenResponse)
@@ -255,6 +308,14 @@ def refresh_token(request: Request, refresh_in: TokenRefreshRequest, db: Session
         )
 
     utilisateur = db.query(Utilisateur).filter(Utilisateur.id_utilisateur == db_token.id_client).first()
+    if utilisateur is None or not utilisateur.est_actif:
+        # Compte supprimé ou désactivé (client suspendu, admin retiré) :
+        # plus aucune session ne doit pouvoir être prolongée.
+        services.revoquer_refresh_token(db, refresh_in.refresh_token)
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Jeton de rafraîchissement invalide, expiré ou révoqué."
+        )
 
     # Nouveau token d'accès
     access_token_expires = timedelta(minutes=settings.ACCESS_TOKEN_EXPIRE_MINUTES)
@@ -438,7 +499,11 @@ def changer_mon_mot_de_passe(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Mot de passe actuel incorrect.",
         )
-    return {"message": "Mot de passe modifié avec succès."}
+    # Toutes les sessions sont fermées (un appareil volé ou une session
+    # piratée ne survit pas au nouveau mot de passe) ; celle-ci est
+    # aussitôt remplacée par une nouvelle, renvoyée ici.
+    services.revoquer_toutes_les_sessions(db, current_client.id_utilisateur)
+    return {"message": "Mot de passe modifié avec succès.", **services.emettre_session(db, current_client)}
 
 @router.post("/forgot-password", status_code=status.HTTP_200_OK)
 @limiter.limit("5/minute")

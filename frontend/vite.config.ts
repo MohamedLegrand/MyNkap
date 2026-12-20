@@ -1,6 +1,6 @@
 /// <reference types="vitest/config" />
 import { readFileSync } from 'node:fs'
-import { defineConfig, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import {
   OG_IMAGE,
@@ -211,9 +211,53 @@ function pagesPreRemplies(): Plugin {
   }
 }
 
+// Politique de sécurité du contenu (CSP), ajoutée au build seulement (le
+// serveur de développement de Vite injecte des scripts en ligne). Même si
+// une faille XSS apparaissait, le navigateur refuserait tout script qui ne
+// vient pas de MyNkap ou de Google Sign-In, et tout envoi de données vers
+// un autre domaine que l'API : c'est ce qui protège les jetons de session,
+// y compris ceux du tableau de bord admin.
+function politiqueDeSecurite(): Plugin {
+  let origineApi = ''
+  return {
+    name: 'politique-de-securite',
+    apply: 'build',
+    configResolved(config) {
+      try {
+        const env = loadEnv(config.mode, config.envDir || process.cwd(), 'VITE_')
+        // Même valeur par défaut que src/config/index.ts (API_URL).
+        origineApi = new URL(env.VITE_API_URL || process.env.VITE_API_URL || 'http://localhost:8000/api/v1').origin
+      } catch {
+        origineApi = ''
+      }
+    },
+    transformIndexHtml(html) {
+      const google = 'https://accounts.google.com/gsi/'
+      const directives = [
+        "default-src 'self'",
+        `script-src 'self' ${google}client`,
+        `style-src 'self' 'unsafe-inline' ${google}style`,
+        "img-src 'self' data: blob: https:",
+        "font-src 'self' data:",
+        `connect-src 'self' ${origineApi} ${google}`.replace(/\s+/g, ' '),
+        `frame-src 'self' ${google}`,
+        "media-src 'self' data: blob:",
+        "worker-src 'self'",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+      ]
+      return html.replace(
+        '<meta charset="UTF-8" />',
+        `<meta charset="UTF-8" />\n    <meta http-equiv="Content-Security-Policy" content="${directives.join('; ')}" />`,
+      )
+    },
+  }
+}
+
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), pagesPreRemplies()],
+  plugins: [react(), politiqueDeSecurite(), pagesPreRemplies()],
   server: {
     // Port dédié et fixe pour MyNkap : évite le repli automatique de Vite
     // vers un port voisin (5174, 5175...) quand un autre projet occupe déjà

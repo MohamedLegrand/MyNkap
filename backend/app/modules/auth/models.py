@@ -25,7 +25,7 @@ class Utilisateur(Base):
     # Double authentification par code à 6 chiffres envoyé par e-mail
     # (Brevo) à chaque connexion — sur Utilisateur (pas Client) pour
     # s'appliquer uniformément aux clients ET aux administrateurs.
-    otp_code = Column(String(6), nullable=True)
+    otp_code = Column(String(64), nullable=True)  # code clair (legacy) ou empreinte HMAC (code admin)
     otp_expiration = Column(DateTime, nullable=True)
 
     # Passe à True dès la toute première vérification OTP réussie (que ce

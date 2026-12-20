@@ -151,7 +151,12 @@
     "resetting": "Modification en cours...",
     "reset_password_button": "Réinitialiser le mot de passe",
     "phone_country": "Pays",
-    "phone_length": "Un numéro {{pays}} (+{{indicatif}}) compte {{attendu}} chiffres."
+    "phone_length": "Un numéro {{pays}} (+{{indicatif}}) compte {{attendu}} chiffres.",
+    "admin_code_title": "Code de connexion",
+    "admin_code_subtitle": "Compte administrateur : saisissez le code à 6 chiffres envoyé à {{email}}. Il est valable 10 minutes.",
+    "admin_code_label": "Code reçu par e-mail",
+    "admin_code_button": "Ouvrir le tableau de bord",
+    "admin_code_back": "Revenir à la connexion"
   },
   "overview": {
     "ask_jarvis": "Demander à JARVIS",

@@ -5,6 +5,15 @@ from pydantic import BaseModel, EmailStr, Field, field_validator
 from app.core.telephone import normaliser_telephone
 
 
+def limiter_mot_de_passe(valeur: str) -> str:
+    """bcrypt n'utilise que les 72 premiers octets : au-delà, deux mots de
+    passe différents seraient acceptés l'un pour l'autre. On refuse donc
+    un nouveau mot de passe plus long plutôt que de le tronquer en silence."""
+    if len(valeur.encode("utf-8")) > 72:
+        raise ValueError("Le mot de passe ne doit pas dépasser 72 octets (environ 70 caractères).")
+    return valeur
+
+
 def _normaliser_email(valeur: str) -> str:
     """
     RFC 5321/5322 autorise en théorie une casse significative sur la partie
@@ -59,6 +68,8 @@ class ChangePasswordRequest(BaseModel):
     mot_de_passe_actuel: str
     nouveau_mot_de_passe: str = Field(..., min_length=8)
 
+    _limiter = field_validator("nouveau_mot_de_passe")(limiter_mot_de_passe)
+
 # --- Schéma pour la modification des informations d'identité ---
 class ClientInfoUpdate(BaseModel):
     """Mise à jour sélective : seuls les champs fournis sont modifiés (voir
@@ -78,8 +89,8 @@ class ClientInfoUpdate(BaseModel):
 class UserRegister(BaseModel):
     email: EmailStr
     mot_de_passe: str = Field(..., min_length=8)
-    first_name: str
-    last_name: str
+    first_name: str = Field(..., min_length=1, max_length=100)
+    last_name: str = Field(..., min_length=1, max_length=100)
     phone: str = Field(..., max_length=30)
 
     _normaliser = field_validator("email")(_normaliser_email)
@@ -91,7 +102,10 @@ class UserRegister(BaseModel):
         # en base, « +237655500393 » — voir app.core.telephone.
         return normaliser_telephone(valeur)
 
+    _limiter_mdp = field_validator("mot_de_passe")(limiter_mot_de_passe)
+
 # --- Schémas pour la connexion ---
+
 class UserLogin(BaseModel):
     email: EmailStr
     mot_de_passe: str
@@ -169,3 +183,5 @@ class ForgotPasswordRequest(BaseModel):
 class ResetPasswordRequest(BaseModel):
     token: str
     nouveau_mot_de_passe: str = Field(..., min_length=8)
+
+    _limiter = field_validator("nouveau_mot_de_passe")(limiter_mot_de_passe)

@@ -239,10 +239,18 @@ export const SettingsSection: React.FC<SettingsSectionProps> = ({ plan, abonneme
     }
     setIsPasswordSaving(true);
     try {
-      await api.request('/auth/change-password', {
+      const reponse = await api.request<{ access_token?: string; refresh_token?: string }>('/auth/change-password', {
         method: 'PUT',
         body: JSON.stringify({ mot_de_passe_actuel: motDePasseActuel, nouveau_mot_de_passe: nouveauMotDePasse }),
       });
+      // Le serveur déconnecte tous les appareils et renvoie une nouvelle
+      // session pour celui-ci : la garder, sinon il serait déconnecté aussi.
+      if (reponse.access_token && reponse.refresh_token) {
+        useAuthStore.getState().setSession(
+          { accessToken: reponse.access_token, refreshToken: reponse.refresh_token },
+          false,
+        );
+      }
       setPasswordSuccess(true);
       setMotDePasseActuel('');
       setNouveauMotDePasse('');

@@ -1,7 +1,9 @@
 from datetime import datetime
 from decimal import Decimal
 from typing import Any, List, Literal, Optional
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
+
+from app.modules.auth.schemas import limiter_mot_de_passe
 
 # --- Paramètres de filtre et pagination ---
 class AdminClientFilterParams(BaseModel):
@@ -76,8 +78,11 @@ class AdminResetPasswordResponse(BaseModel):
 class AdminCreate(BaseModel):
     email: EmailStr
     username: str = Field(..., min_length=3, max_length=50)
-    mot_de_passe: str = Field(..., min_length=6)
+    # Un compte admin ouvre les données de tous les clients : 12 caractères minimum.
+    mot_de_passe: str = Field(..., min_length=12)
     niveau_acces: int = Field(1, ge=1, le=3, description="1: Support, 2: Modérateur, 3: Superadmin")
+
+    _limiter = field_validator("mot_de_passe")(limiter_mot_de_passe)
 
 class AdminListItem(BaseModel):
     id_administrateur: int
