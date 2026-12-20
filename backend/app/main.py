@@ -32,6 +32,7 @@ from app.modules.emails.router import router as emails_router
 from app.modules.push.router import router as push_router
 from app.modules.astuces.router import router as astuces_router
 from app.modules.alertes.router import router as alertes_router
+from app.modules.sms.router import router as sms_router
 
 logger = logging.getLogger(__name__)
 
@@ -119,6 +120,7 @@ app.include_router(emails_router, prefix=settings.API_V1_STR)
 app.include_router(push_router, prefix=settings.API_V1_STR)
 app.include_router(astuces_router, prefix=settings.API_V1_STR)
 app.include_router(alertes_router, prefix=settings.API_V1_STR)
+app.include_router(sms_router, prefix=settings.API_V1_STR)
 
 
 @app.get("/")

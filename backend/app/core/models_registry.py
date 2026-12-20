@@ -26,3 +26,4 @@ from app.modules.relances import models as _relances_models  # noqa: F401
 from app.modules.push import models as _push_models  # noqa: F401
 from app.modules.astuces import models as _astuces_models  # noqa: F401
 from app.modules.alertes import models as _alertes_models  # noqa: F401
+from app.modules.sms import models as _sms_models  # noqa: F401
