@@ -646,6 +646,22 @@
       "title": "Start with your next expense",
       "subtitle": "The Free plan covers accounts, transactions, budgets and categories, with no time limit.",
       "button": "Create my free account"
+    },
+    "plateformes": {
+      "title": "On the web today, and soon on Android",
+      "description": "MyNkap runs in the browser of your computer or phone. The Android app, coming soon, goes further: it records your transactions for you from the SMS sent by your operator, Wave or your bank.",
+      "web_title": "Web version",
+      "web_desc": "Available now on my-nkap.com, nothing to install. Record expenses and income, follow your accounts and budgets, from a computer or a phone.",
+      "mobile_title": "Android app (coming soon)",
+      "mobile_desc": "Easier day to day: your Mobile Money and bank transactions are added automatically as soon as you open the app.",
+      "how_title": "How automatic entry from SMS works",
+      "step1": "You buy a 500 FCFA data bundle with MTN MoMo. MTN sends you a confirmation SMS.",
+      "step2": "When you open MyNkap, the AI reads that SMS: 500 FCFA left your MTN MoMo account, for internet.",
+      "step3": "The expense is taken from the MTN MoMo account in MyNkap and filed under « Internet ». If that category does not exist yet, MyNkap creates it.",
+      "step4": "A withdrawal at an agent becomes a transfer to your Cash account: the money changes pockets, it is not spent. Fees are recorded separately.",
+      "sources": "Works with Orange Money, MTN MoMo, Wave, card payments and bank transfers.",
+      "privacy": "Only SMS from services that announce an amount are sent to MyNkap. Your personal messages and confirmation codes stay on your phone, and the SMS text is not stored.",
+      "guide_link": "Learn more about automatic entry"
     }
   },
   "analyse": {

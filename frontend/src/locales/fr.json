@@ -645,6 +645,22 @@
       "title": "Commencez par votre prochaine dépense",
       "subtitle": "Le plan Gratuit couvre les comptes, les transactions, les budgets et les catégories, sans limite de durée.",
       "button": "Créer mon compte gratuitement"
+    },
+    "plateformes": {
+      "title": "Sur le web aujourd'hui, et bientôt sur Android",
+      "description": "MyNkap fonctionne dans le navigateur de votre ordinateur ou de votre téléphone. L'application Android, bientôt disponible, va plus loin : elle note vos opérations à votre place à partir des SMS que vous envoient votre opérateur, Wave ou votre banque.",
+      "web_title": "Version web",
+      "web_desc": "Disponible dès maintenant sur my-nkap.com, sans rien installer. Vous notez vos dépenses et revenus, suivez vos comptes et vos budgets, depuis un ordinateur ou un téléphone.",
+      "mobile_title": "Application Android (bientôt disponible)",
+      "mobile_desc": "Plus pratique au quotidien : vos opérations Mobile Money et bancaires s'ajoutent toutes seules, dès que vous ouvrez l'application.",
+      "how_title": "Comment fonctionne l'ajout automatique par SMS",
+      "step1": "Vous payez un forfait internet de 500 FCFA avec MTN MoMo. MTN vous envoie un SMS de confirmation.",
+      "step2": "À l'ouverture de MyNkap, l'IA lit ce SMS : 500 FCFA sortis de votre compte MTN MoMo, pour de l'internet.",
+      "step3": "La dépense est retirée du compte MTN MoMo dans MyNkap et rangée dans « Connexion internet ». Si cette catégorie n'existe pas encore, MyNkap la crée.",
+      "step4": "Un retrait chez un agent devient un virement vers votre compte Espèces : l'argent change de poche, il n'est pas dépensé. Les frais sont notés à part.",
+      "sources": "Fonctionne avec Orange Money, MTN MoMo, Wave, les paiements par carte et les virements bancaires.",
+      "privacy": "Seuls les SMS de services qui annoncent un montant sont envoyés à MyNkap. Vos messages personnels et vos codes de confirmation restent sur votre téléphone, et le texte des SMS n'est pas conservé.",
+      "guide_link": "En savoir plus sur l'ajout automatique"
     }
   },
   "analyse": {

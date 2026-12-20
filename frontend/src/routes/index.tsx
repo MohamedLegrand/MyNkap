@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route, Navigate, useNavigate, useParams, useSear
 import {
   Sun, Moon, Check,
   MessageSquare, TrendingUp, Shield, Database, Lock, Menu, X, Users, Globe,
-  HelpCircle, Mail, Loader2, User, Wallet, Star,
+  HelpCircle, Mail, Loader2, User, Wallet, Star, Smartphone,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
@@ -594,6 +594,55 @@ const LandingPage = () => {
                 <p className="text-xs text-muted-foreground">{t('landing.features.savings_desc')}</p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5ter. Web et mobile : l'application Android ajoute les opérations depuis les SMS. */}
+      <section id="mobile" className="py-20 md:py-28 bg-background transition-colors duration-200 border-t border-border scroll-mt-16">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="text-center max-w-3xl mx-auto space-y-4">
+            <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight">{t('landing.plateformes.title')}</h2>
+            <p className="text-base text-muted-foreground leading-relaxed">{t('landing.plateformes.description')}</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div className="p-6 bg-card rounded-2xl border border-border shadow-xs space-y-2">
+              <div className="flex items-center gap-2 text-primary font-semibold text-lg">
+                <Globe className="w-5 h-5" />
+                {t('landing.plateformes.web_title')}
+              </div>
+              <p className="text-sm text-muted-foreground">{t('landing.plateformes.web_desc')}</p>
+            </div>
+            <div className="p-6 bg-card rounded-2xl border border-primary/40 shadow-xs space-y-2">
+              <div className="flex items-center gap-2 text-primary font-semibold text-lg">
+                <Smartphone className="w-5 h-5" />
+                {t('landing.plateformes.mobile_title')}
+              </div>
+              <p className="text-sm text-muted-foreground">{t('landing.plateformes.mobile_desc')}</p>
+            </div>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-muted p-6 md:p-8 space-y-5">
+            <h3 className="text-xl font-semibold">{t('landing.plateformes.how_title')}</h3>
+            <ol className="space-y-3">
+              {['step1', 'step2', 'step3', 'step4'].map((cle, idx) => (
+                <li key={cle} className="flex items-start gap-3 text-sm">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                    {idx + 1}
+                  </span>
+                  <span className="pt-0.5">{t(`landing.plateformes.${cle}`)}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="text-sm">{t('landing.plateformes.sources')}</p>
+            <p className="flex items-start gap-2 text-xs text-muted-foreground">
+              <Lock className="w-4 h-4 shrink-0 mt-0.5" />
+              <span>{t('landing.plateformes.privacy')}</span>
+            </p>
+            <Link to="/guide/ajout-automatique-depenses-sms" className="inline-block text-sm font-medium text-primary hover:underline">
+              {t('landing.plateformes.guide_link')}
+            </Link>
           </div>
         </div>
       </section>

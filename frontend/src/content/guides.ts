@@ -312,6 +312,7 @@ export const GUIDES: Guide[] = [
         titre: 'Avec MyNkap',
         paragraphes: [
           "Vous créez un compte par support (Orange Money, MTN MoMo, banque, espèces), vous notez chaque dépense sur le bon compte, et MyNkap tient le solde de chacun et le total. Les transferts entre vos comptes sont enregistrés comme tels et ne faussent pas vos dépenses.",
+          "Avec l'application Android, bientôt disponible, vous n'aurez même plus à noter : MyNkap lit les SMS de confirmation de vos opérations et les ajoute lui-même, dans la bonne catégorie.",
         ],
       },
     ],
@@ -326,8 +327,82 @@ export const GUIDES: Guide[] = [
         reponse: "Oui, dans une catégorie « frais », pour voir ce qu'ils coûtent sur le mois et les réduire.",
       },
     ],
-    liees: ['faire-un-budget-mensuel', 'comment-gerer-ses-finances-personnelles', 'application-pour-gerer-son-budget'],
+    liees: ['ajout-automatique-depenses-sms', 'faire-un-budget-mensuel', 'application-pour-gerer-son-budget'],
     publie: DATE_GUIDES,
+  },
+  {
+    slug: 'ajout-automatique-depenses-sms',
+    titre: 'Noter ses dépenses Mobile Money automatiquement grâce aux SMS',
+    titreSeo: 'Dépenses Mobile Money notées automatiquement par SMS',
+    description:
+      "Chaque opération Orange Money, MTN MoMo, Wave ou bancaire vous envoie un SMS. L'application Android MyNkap s'en sert pour noter la dépense, choisir la catégorie et mettre le solde à jour, sans saisie.",
+    intro:
+      "La principale raison pour laquelle on abandonne le suivi de son budget, c'est la saisie : noter chaque forfait, chaque transfert, chaque retrait finit par lasser. Pourtant, toutes ces opérations laissent déjà une trace, le SMS de confirmation de votre opérateur ou de votre banque. L'application Android MyNkap, bientôt disponible, lit ces SMS et fait la saisie à votre place.",
+    sections: [
+      {
+        titre: 'Le principe, avec un exemple',
+        paragraphes: [
+          "Vous achetez un forfait internet de 500 FCFA avec MTN MoMo, et MTN vous envoie un SMS de confirmation. Quand vous ouvrez MyNkap, voici ce qui se passe :",
+        ],
+        liste: [
+          "l'IA de MyNkap lit le SMS et comprend qu'il s'agit d'une dépense de 500 FCFA, payée depuis MTN MoMo, pour de l'internet ;",
+          "les 500 FCFA sont retirés de votre compte MTN MoMo dans MyNkap ;",
+          "la dépense est rangée dans la catégorie « Connexion internet » ; si vous n'avez pas encore cette catégorie, MyNkap la crée ;",
+          "vous recevez une notification qui résume l'opération, pour vérifier d'un coup d'œil.",
+        ],
+      },
+      {
+        titre: 'Quelles opérations sont reconnues',
+        paragraphes: [
+          "Tout ce qui fait sortir ou entrer de l'argent et donne lieu à un SMS : forfaits internet et appels, achat de crédit, paiement chez un marchand, facture, transfert envoyé ou reçu, salaire, paiement par carte bancaire. Les sources sont Orange Money, MTN MoMo, Wave et les autres services Mobile Money, ainsi que les banques qui envoient des SMS.",
+          "MyNkap choisit le compte d'après le service qui a envoyé le SMS : un paiement Wave va sur votre compte Wave, un paiement par carte sur votre compte bancaire. Si aucun de vos comptes ne correspond, rien n'est ajouté et MyNkap vous demande de créer le compte.",
+        ],
+      },
+      {
+        titre: 'Les retraits et les frais',
+        paragraphes: [
+          "Un retrait chez un agent n'est pas une dépense : votre argent passe du téléphone à votre poche. MyNkap l'enregistre donc comme un virement de votre compte Mobile Money vers votre compte Espèces, et crée ce compte si vous ne l'avez pas. Vos dépenses du mois restent justes, et quand vous dépensez ce liquide, vous le notez depuis le compte Espèces.",
+          "Quand le SMS indique des frais, ils sont notés à part dans « Frais de transaction ». Sur un mois, vous voyez ce que vous coûtent vos retraits et transferts.",
+        ],
+      },
+      {
+        titre: 'Ce que MyNkap ne lit pas',
+        paragraphes: [
+          "Seuls les SMS envoyés par un service (sous un nom comme « OrangeMoney » ou un numéro court) et qui annoncent un montant sont transmis. Les messages de vos proches, envoyés depuis un numéro de téléphone, restent sur votre téléphone, comme les codes de confirmation. Le texte des SMS n'est pas conservé par MyNkap : seule l'opération qui en est tirée est enregistrée.",
+          "Les publicités, les offres et les opérations échouées ou en attente sont ignorées. Un même SMS n'est jamais compté deux fois, et seuls les SMS reçus après l'activation sont pris en compte, pour ne pas doubler ce que vous aviez déjà noté.",
+        ],
+      },
+      {
+        titre: 'Web ou mobile ?',
+        paragraphes: [
+          "La version web de MyNkap est disponible dès maintenant sur my-nkap.com, depuis un ordinateur ou le navigateur d'un téléphone : vous y notez vos opérations vous-même. L'application Android, bientôt disponible, ajoute la lecture des SMS, ce qui en fait la version la plus pratique au quotidien. Sur iPhone, Apple ne permet à aucune application de lire les SMS : la saisie reste manuelle.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: 'Existe-t-il une application qui note automatiquement les dépenses Mobile Money ?',
+        reponse:
+          "Oui. L'application Android MyNkap, bientôt disponible, lit les SMS de confirmation d'Orange Money, MTN MoMo, Wave et des banques, et ajoute chaque opération sur le bon compte et dans la bonne catégorie.",
+      },
+      {
+        question: 'MyNkap lit-il tous mes SMS ?',
+        reponse:
+          "Non. Seuls les SMS de services qui annoncent un montant sont envoyés à MyNkap. Vos messages personnels et vos codes de confirmation ne quittent pas votre téléphone.",
+      },
+      {
+        question: 'Que se passe-t-il pour un retrait chez un agent Mobile Money ?',
+        reponse:
+          "Le montant passe de votre compte Mobile Money à votre compte Espèces, sans être compté comme une dépense. Les frais de retrait sont notés à part.",
+      },
+      {
+        question: "Est-ce que ça marche sur iPhone ?",
+        reponse:
+          "Non : iOS interdit aux applications de lire les SMS. Sur iPhone, vous utilisez MyNkap dans le navigateur et notez vos opérations vous-même.",
+      },
+    ],
+    liees: ['suivre-ses-depenses-mobile-money', 'application-pour-gerer-son-budget', 'faire-un-budget-mensuel'],
+    publie: '2026-12-20',
   },
   {
     slug: 'gerer-une-tontine',
@@ -508,7 +583,7 @@ export const GUIDES: Guide[] = [
         titre: 'Ce que propose MyNkap',
         paragraphes: [
           "MyNkap a été conçu au Cameroun pour ces besoins. La formule gratuite couvre les comptes, les dépenses, les revenus et les budgets par catégorie. La formule Essentiel (2 500 FCFA par mois) ajoute l'épargne par objectifs, les dettes, les tontines et les opérations récurrentes. La formule Premium (5 000 FCFA par mois) ajoute l'analyse détaillée de vos dépenses et l'assistant qui répond à partir de vos chiffres. Le paiement se fait en Mobile Money.",
-          "L'application fonctionne sur le web et s'installe sur le téléphone, en français et en anglais.",
+          "MyNkap existe en version web, disponible dès maintenant sur my-nkap.com, en français et en anglais. L'application Android, bientôt disponible, ajoute la saisie automatique : elle lit les SMS de confirmation d'Orange Money, MTN MoMo, Wave ou de votre banque et enregistre chaque opération à votre place.",
         ],
       },
       {
@@ -529,7 +604,7 @@ export const GUIDES: Guide[] = [
         reponse: 'Oui, dans MyNkap chaque support est un compte, et le total est calculé automatiquement.',
       },
     ],
-    liees: ['suivre-ses-depenses-mobile-money', 'comment-gerer-ses-finances-personnelles', 'gerer-une-tontine'],
+    liees: ['ajout-automatique-depenses-sms', 'suivre-ses-depenses-mobile-money', 'gerer-une-tontine'],
     publie: DATE_GUIDES,
   },
 ];
