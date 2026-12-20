@@ -82,6 +82,11 @@ class Settings(BaseSettings):
     MAIL_FROM_EMAIL: str = "no-reply@mynkap.com"
     MAIL_FROM_NAME: str = "MyNkap"
 
+    # Double authentification des administrateurs (code e-mail après le mot
+    # de passe, voir auth.router.login). Désactivée pour l'instant : passer à
+    # true dans .env pour l'activer.
+    ADMIN_DOUBLE_AUTH: bool = False
+
     # Base du frontend, utilisée pour construire les liens envoyés par e-mail
     # (ex: /reset-password?token=...).
     FRONTEND_URL: str = "http://localhost:5175"

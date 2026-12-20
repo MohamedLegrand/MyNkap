@@ -149,7 +149,7 @@ def login(request: Request, login_in: UserLogin, background_tasks: BackgroundTas
             detail="Adresse e-mail ou mot de passe incorrect."
         )
 
-    if utilisateur.type == "administrateur":
+    if utilisateur.type == "administrateur" and settings.ADMIN_DOUBLE_AUTH:
         # Double authentification : le mot de passe seul n'ouvre jamais le
         # tableau de bord admin. Un code est envoyé par e-mail, à saisir sur
         # POST /auth/admin/verifier-code (202 : la connexion n'est pas finie).

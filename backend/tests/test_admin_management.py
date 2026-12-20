@@ -2,7 +2,7 @@ import pytest
 from app.core.security import create_access_token, get_password_hash
 from app.modules.audit.models import AuditLog
 from app.modules.auth.models import Administrateur
-from tests.conftest import se_connecter, valider_code_admin
+from tests.conftest import se_connecter
 
 def _create_admin(db_session, username="superadmin", email="superadmin@mynkap.cm", password="adminpassword123", niveau_acces=3):
     admin = Administrateur(
@@ -75,8 +75,7 @@ def test_superadmin_creer_nouvel_admin(client, db_session):
         "/api/v1/auth/login",
         json={"email": "moderateur@mynkap.cm", "mot_de_passe": "modpassword123"},
     )
-    assert connexion.status_code == 202  # code e-mail demandé (double authentification)
-    assert valider_code_admin(client, "moderateur@mynkap.cm").status_code == 200
+    assert connexion.status_code == 200
 
 def test_admin_creer_admin_doublon_email_ou_username(client, db_session):
     _, superadmin_headers = _create_admin(db_session, username="super2", email="super2@mynkap.cm")
