@@ -1,12 +1,19 @@
 """
-Import automatique des SMS d'opérateur (Orange, MTN) envoyés par
-l'application mobile Android.
+Import automatique des SMS financiers envoyés par l'application mobile
+Android : opérateurs et Mobile Money (Orange, MTN, Wave…), banques (paiement
+par carte, virement), tout service qui annonce un mouvement d'argent.
 
-Pour chaque SMS : l'IA dit s'il s'agit d'une opération d'argent (forfait
-internet activé, transfert reçu, retrait, paiement…), en extrait le montant
-et choisit la catégorie parmi celles du client. Si aucune ne convient, la
-catégorie proposée par l'IA est créée. La transaction est ensuite ajoutée
-sur le compte Mobile Money de l'opérateur.
+Pour chaque SMS : l'IA dit s'il s'agit d'une opération réellement effectuée
+(forfait internet activé, paiement, transfert reçu, retrait…), en extrait le
+montant, les frais et la source (compte d'où sort l'argent), et choisit la
+catégorie parmi celles du client. Si aucune ne convient, la catégorie
+proposée par l'IA est créée. L'opération est ensuite enregistrée sur le
+compte du client qui correspond à la source :
+- dépense ou revenu : une transaction dans la catégorie ;
+- retrait d'espèces chez un agent ou au distributeur : un virement vers le
+  compte Espèces du client (l'argent change de poche, il n'est pas
+  dépensé) ; à défaut de compte Espèces, une dépense ;
+- frais annoncés dans le SMS : une dépense séparée « Frais de transaction ».
 
 Garde-fous :
 - le montant donné par l'IA doit figurer tel quel dans le SMS ;
@@ -34,7 +41,7 @@ from app.modules.comptes.models import CompteFinancier
 from app.modules.notifications.service import creer_notification_client
 from app.modules.sms.models import SmsImporte
 from app.modules.transactions import service as transactions_service
-from app.modules.transactions.schemas import TransactionCreate
+from app.modules.transactions.schemas import TransactionCreate, TransfertCreate
 
 logger = logging.getLogger(__name__)
 
@@ -55,33 +62,39 @@ _MOTIF_CODE_SECRET = re.compile(
     re.IGNORECASE,
 )
 
-SYSTEME_ANALYSE = f"""Tu lis un SMS reçu par un client camerounais de la part de son opérateur
-(Orange, MTN) ou de son service Mobile Money, et tu dis s'il décrit une opération
-d'argent RÉELLEMENT effectuée sur son compte.
+SYSTEME_ANALYSE = f"""Tu lis un SMS reçu par un client camerounais : opérateur ou Mobile Money
+(Orange Money, MTN MoMo, Wave, Moov, Airtel…), banque (paiement par carte, virement,
+retrait au distributeur) ou tout autre service. Tu dis s'il décrit une opération d'argent
+RÉELLEMENT effectuée sur un compte du client.
 
-Opérations à retenir : forfait internet ou appels activé, achat de crédit, transfert
-envoyé ou reçu, retrait, dépôt, paiement marchand, facture payée, frais.
+Opérations à retenir : forfait internet ou appels activé, achat de crédit, paiement
+marchand ou par carte, facture payée, transfert envoyé ou reçu, retrait d'espèces, dépôt,
+salaire ou virement reçu.
 À ignorer (est_operation = false) : publicité, promotion, offre à souscrire, rappel,
-opération échouée ou annulée, opération en attente de validation, consultation de
-solde, code de confirmation, message sans montant.
+opération échouée, refusée ou annulée, opération en attente de validation, consultation
+de solde, code de confirmation, message sans montant.
 
 Réponds UNIQUEMENT en JSON :
 {{
   "est_operation": true ou false,
-  "type": "DEPENSE" ou "REVENU",
-  "montant": nombre entier en FCFA, tel qu'il apparaît dans le SMS (le prix payé,
-             frais compris s'ils sont indiqués ; pour un forfait dont seul le nom
-             contient le prix, comme « Mobile Surf 500 », ce nombre),
+  "nature": "DEPENSE" (l'argent sort pour payer quelque chose ou quelqu'un),
+            "REVENU" (l'argent entre),
+            ou "RETRAIT_ESPECES" (le client retire du liquide chez un agent ou au distributeur),
+  "montant": nombre entier, tel qu'il apparaît dans le SMS, SANS les frais (pour un
+             forfait dont seul le nom contient le prix, comme « Mobile Surf 500 », ce nombre),
+  "frais": nombre entier des frais indiqués dans le SMS, 0 s'il n'y en a pas,
   "description": "libellé court en français, ex. « Forfait internet Mobile Surf 500 »",
   "categorie": "nom de la catégorie",
   "icone": "une icône parmi : {', '.join(ICONES_CATEGORIE)}",
-  "operateur": "ORANGE", "MTN" ou "AUTRE"
+  "source_type": "MOBILE_MONEY" (Orange Money, MTN MoMo, Wave, crédit téléphonique…)
+                 ou "BANCAIRE" (banque, carte bancaire),
+  "fournisseur": "nom du service, ex. « Orange Money », « MTN MoMo », « Wave », « Afriland First Bank »"
 }}
 
 Pour "categorie" : reprends EXACTEMENT le nom d'une des catégories existantes du
 client si l'une convient. Sinon, propose un nom court et clair (2 à 3 mots) pour une
-nouvelle catégorie, ex. « Connexion internet », « Crédit téléphone », « Frais Mobile
-Money ». N'invente jamais un montant absent du SMS."""
+nouvelle catégorie, ex. « Connexion internet », « Crédit téléphone », « Restaurant »,
+« Retrait d'espèces ». N'invente jamais un montant absent du SMS."""
 
 
 def empreinte_sms(expediteur: str, corps: str, date_reception: datetime) -> str:
@@ -111,46 +124,68 @@ def montants_du_texte(texte: str) -> set:
     return nombres
 
 
-def operateur_de(expediteur: str, propose_par_ia: Optional[str]) -> str:
-    nom = _sans_accents(expediteur)
-    if "orange" in nom:
-        return "ORANGE"
-    if "mtn" in nom or "momo" in nom or "mobile money" in nom:
-        return "MTN"
-    return propose_par_ia if propose_par_ia in ("ORANGE", "MTN") else "AUTRE"
+# Mots trop généraux pour reconnaître un compte (« Orange Money » et
+# « MTN Mobile Money » partagent « money »).
+_MOTS_GENERIQUES = {
+    "money", "mobile", "mobilemoney", "bank", "banque", "carte", "card", "compte", "cameroun",
+    "cameroon", "cm", "sa", "de", "du", "la", "le", "the", "pay", "jpg", "png", "webp", "svg", "avif",
+}
+# Services connus : un compte nommé d'après l'un d'eux n'est jamais choisi
+# pour un SMS d'un autre (un SMS MTN ne débite pas le compte Orange Money).
+_FOURNISSEURS_CONNUS = {"orange", "om", "mtn", "momo", "wave", "moov", "airtel", "yup", "eu", "ecobank", "afriland", "uba", "sgc"}
+# Surnoms courants d'un même service.
+_ALIAS = {"orange": {"om"}, "om": {"orange"}, "mtn": {"momo"}, "momo": {"mtn"}}
 
 
-def _mots_cles(operateur: str) -> tuple:
-    if operateur == "ORANGE":
-        return ("orange", "om")
-    if operateur == "MTN":
-        return ("mtn", "momo", "mobile money")
-    return ()
+def _mots(texte: str) -> set:
+    return {m for m in re.findall(r"[a-z0-9]+", _sans_accents(texte)) if len(m) >= 2} - _MOTS_GENERIQUES
 
 
-def choisir_compte(db: Session, id_client: int, operateur: str) -> Optional[CompteFinancier]:
-    """Compte Mobile Money de l'opérateur (d'après le nom ou le logo du
-    compte) ; à défaut, le seul compte Mobile Money du client."""
+def choisir_compte(
+    db: Session, id_client: int, source_type: Optional[str], fournisseur: str, expediteur: str
+) -> Optional[CompteFinancier]:
+    """Compte du client d'où sort (ou où entre) l'argent : celui dont le nom
+    ou le logo évoque le fournisseur ou l'expéditeur du SMS ; à défaut, le
+    seul compte du type annoncé (Mobile Money ou bancaire)."""
     comptes = (
         db.query(CompteFinancier)
         .filter(
             CompteFinancier.id_client == id_client,
             CompteFinancier.est_actif.is_(True),
-            CompteFinancier.type == "MOBILE_MONEY",
+            CompteFinancier.type.in_(("MOBILE_MONEY", "BANCAIRE", "ESPECES")),
         )
         .order_by(CompteFinancier.id_compte)
         .all()
     )
-    mots = _mots_cles(operateur)
-    correspondants = []
-    for compte in comptes:
-        texte = _sans_accents(f"{compte.nom} {compte.logo or ''}")
-        mots_du_compte = set(re.findall(r"[a-z0-9]+", texte))
-        if any((mot in mots_du_compte) if " " not in mot else (mot in texte) for mot in mots):
-            correspondants.append(compte)
+    cles = _mots(f"{fournisseur} {expediteur}")
+    for mot in list(cles):
+        cles |= _ALIAS.get(mot, set())
+
+    correspondants = [c for c in comptes if c.type != "ESPECES" and cles & _mots(f"{c.nom} {c.logo or ''}")]
+    if source_type in ("MOBILE_MONEY", "BANCAIRE"):
+        du_bon_type = [c for c in correspondants if c.type == source_type]
+        correspondants = du_bon_type or correspondants
     if correspondants:
         return correspondants[0]
-    return comptes[0] if len(comptes) == 1 else None
+
+    du_type = [c for c in comptes if c.type == source_type]
+    if len(du_type) != 1:
+        return None
+    autre_fournisseur = (_mots(f"{du_type[0].nom} {du_type[0].logo or ''}") & _FOURNISSEURS_CONNUS) - cles
+    return None if autre_fournisseur else du_type[0]
+
+
+def compte_especes(db: Session, id_client: int) -> Optional[CompteFinancier]:
+    return (
+        db.query(CompteFinancier)
+        .filter(
+            CompteFinancier.id_client == id_client,
+            CompteFinancier.est_actif.is_(True),
+            CompteFinancier.type == "ESPECES",
+        )
+        .order_by(CompteFinancier.id_compte)
+        .first()
+    )
 
 
 def _nom_valide(nom) -> Optional[str]:
@@ -224,6 +259,31 @@ def _enregistrer_trace(db: Session, id_client: int, empreinte: str, statut: str,
         db.rollback()
 
 
+def _entier(valeur) -> Optional[Decimal]:
+    try:
+        nombre = Decimal(str(valeur))
+    except (InvalidOperation, ValueError):
+        return None
+    if not nombre.is_finite() or nombre != nombre.to_integral_value():
+        return None
+    return nombre
+
+
+def _ajouter_frais(db: Session, id_client: int, compte: CompteFinancier, frais: Decimal, jour: date, fournisseur: str) -> bool:
+    """Frais annoncés par le SMS : dépense séparée, pour que le budget
+    montre ce que coûtent réellement les opérations Mobile Money."""
+    categorie = trouver_ou_creer_categorie(db, id_client, "Frais de transaction", "DEPENSE", "receipt")
+    try:
+        transactions_service.enregistrer_transaction(db, id_client, TransactionCreate(
+            id_compte=compte.id_compte, id_categorie=categorie.id_categorie, montant=frais,
+            type="DEPENSE", description=f"Frais {fournisseur}".strip()[:120], date=jour,
+        ))
+    except transactions_service.SoldeInsuffisantError:
+        db.rollback()
+        return False
+    return True
+
+
 def importer_un_sms(db: Session, client: Client, expediteur: str, corps: str, date_reception: datetime) -> dict:
     id_client = client.id_client
     empreinte = empreinte_sms(expediteur, corps, date_reception)
@@ -246,38 +306,67 @@ def importer_un_sms(db: Session, client: Client, expediteur: str, corps: str, da
         # Rien n'est tracé : le SMS sera retenté à la prochaine synchronisation.
         return {"statut": IA_INDISPONIBLE}
 
-    type_ = analyse.get("type")
-    try:
-        montant = Decimal(str(analyse.get("montant")))
-    except (InvalidOperation, ValueError):
-        montant = None
+    nature = analyse.get("nature")
+    montant = _entier(analyse.get("montant"))
+    frais = _entier(analyse.get("frais") or 0) or Decimal(0)
+    nombres_du_sms = montants_du_texte(corps)
     if (
         analyse.get("est_operation") is not True
-        or type_ not in ("DEPENSE", "REVENU")
+        or nature not in ("DEPENSE", "REVENU", "RETRAIT_ESPECES")
         or montant is None
         or montant <= 0
-        or montant != montant.to_integral_value()
-        or int(montant) not in montants_du_texte(corps)
+        or int(montant) not in nombres_du_sms
     ):
         _enregistrer_trace(db, id_client, empreinte, IGNOREE)
         return {"statut": IGNOREE}
+    if frais < 0 or (frais > 0 and int(frais) not in nombres_du_sms):
+        frais = Decimal(0)
 
-    operateur = operateur_de(expediteur, analyse.get("operateur"))
-    compte = choisir_compte(db, id_client, operateur)
+    fournisseur = analyse.get("fournisseur") if isinstance(analyse.get("fournisseur"), str) else ""
+    fournisseur = " ".join(fournisseur.split())[:40]
+    source_type = analyse.get("source_type")
+    compte = choisir_compte(db, id_client, source_type, fournisseur, expediteur)
+    resume = {"montant": int(montant), "frais": int(frais), "nature": nature, "fournisseur": fournisseur or expediteur}
     if compte is None:
         _enregistrer_trace(db, id_client, empreinte, AUCUN_COMPTE)
-        return {"statut": AUCUN_COMPTE, "montant": int(montant), "type": type_, "operateur": operateur}
-
-    nom_categorie = _nom_valide(analyse.get("categorie")) or (
-        "Autres dépenses" if type_ == "DEPENSE" else "Autres revenus"
-    )
-    categorie = trouver_ou_creer_categorie(db, id_client, nom_categorie, type_, analyse.get("icone"))
-    categorie_creee = categorie.id_categorie not in {c.id_categorie for c in categories}
+        return {"statut": AUCUN_COMPTE, **resume}
 
     description = analyse.get("description")
     if not isinstance(description, str) or not description.strip():
-        description = nom_categorie
+        description = "Retrait d'espèces" if nature == "RETRAIT_ESPECES" else (fournisseur or "Opération")
     description = " ".join(description.split())[:120]
+    jour = _en_utc(date_reception).astimezone(DOUALA).date()
+    resume.update(description=description, compte=compte.nom)
+
+    especes = compte_especes(db, id_client) if nature == "RETRAIT_ESPECES" else None
+    if especes is not None and especes.devise == compte.devise:
+        # Le liquide reste à soi : virement vers le compte Espèces, pas une dépense.
+        try:
+            transfert = transactions_service.executer_transfert(db, id_client, TransfertCreate(
+                id_compte_source=compte.id_compte, id_compte_destination=especes.id_compte,
+                montant=montant, description=description,
+            ))
+        except transactions_service.SoldeInsuffisantError:
+            db.rollback()
+            _enregistrer_trace(db, id_client, empreinte, SOLDE_INSUFFISANT)
+            return {"statut": SOLDE_INSUFFISANT, **resume}
+        transfert.date = jour
+        db.commit()
+        frais_ajoutes = frais > 0 and _ajouter_frais(db, id_client, compte, frais, jour, fournisseur)
+        _enregistrer_trace(db, id_client, empreinte, AJOUTEE)
+        return {
+            "statut": AJOUTEE, **resume, "frais": int(frais) if frais_ajoutes else 0,
+            "type": "VIREMENT", "vers": especes.nom, "categorie": None, "categorie_creee": False,
+        }
+
+    type_ = "REVENU" if nature == "REVENU" else "DEPENSE"
+    nom_categorie = _nom_valide(analyse.get("categorie")) or (
+        "Retrait d'espèces" if nature == "RETRAIT_ESPECES"
+        else "Autres dépenses" if type_ == "DEPENSE" else "Autres revenus"
+    )
+    categorie = trouver_ou_creer_categorie(db, id_client, nom_categorie, type_, analyse.get("icone"))
+    categorie_creee = categorie.id_categorie not in {c.id_categorie for c in categories}
+    resume.update(type=type_, categorie=categorie.nom, categorie_creee=categorie_creee)
 
     try:
         transaction = transactions_service.enregistrer_transaction(
@@ -289,28 +378,17 @@ def importer_un_sms(db: Session, client: Client, expediteur: str, corps: str, da
                 montant=montant,
                 type=type_,
                 description=description,
-                date=_en_utc(date_reception).astimezone(DOUALA).date(),
+                date=jour,
             ),
         )
     except transactions_service.SoldeInsuffisantError:
         db.rollback()
         _enregistrer_trace(db, id_client, empreinte, SOLDE_INSUFFISANT)
-        return {
-            "statut": SOLDE_INSUFFISANT, "montant": int(montant), "type": type_,
-            "compte": compte.nom, "categorie": categorie.nom,
-        }
+        return {"statut": SOLDE_INSUFFISANT, **resume}
 
+    frais_ajoutes = frais > 0 and _ajouter_frais(db, id_client, compte, frais, jour, fournisseur)
     _enregistrer_trace(db, id_client, empreinte, AJOUTEE, transaction.id_transaction)
-    return {
-        "statut": AJOUTEE,
-        "id_transaction": transaction.id_transaction,
-        "montant": int(montant),
-        "type": type_,
-        "description": description,
-        "compte": compte.nom,
-        "categorie": categorie.nom,
-        "categorie_creee": categorie_creee,
-    }
+    return {"statut": AJOUTEE, **resume, "frais": int(frais) if frais_ajoutes else 0, "id_transaction": transaction.id_transaction}
 
 
 def _fcfa(montant: int) -> str:
@@ -326,11 +404,17 @@ def notifier(db: Session, id_client: int, resultats: List[dict]) -> None:
 
     if len(ajoutees) == 1:
         r = ajoutees[0]
-        mot = "Dépense" if r["type"] == "DEPENSE" else "Revenu"
-        titre = f"{mot} ajouté{'e' if r['type'] == 'DEPENSE' else ''} depuis un SMS"
-        message = f"{r['description']} : {_fcfa(r['montant'])} en « {r['categorie']} » sur {r['compte']}."
-        if r["categorie_creee"]:
-            message += f" La catégorie « {r['categorie']} » a été créée."
+        if r["type"] == "VIREMENT":
+            titre = "Retrait d'espèces ajouté depuis un SMS"
+            message = f"{_fcfa(r['montant'])} retirés de {r['compte']} vers {r['vers']}."
+        else:
+            titre = "Dépense ajoutée depuis un SMS" if r["type"] == "DEPENSE" else "Revenu ajouté depuis un SMS"
+            sens = "retirés de" if r["type"] == "DEPENSE" else "ajoutés à"
+            message = f"{r['description']} : {_fcfa(r['montant'])} {sens} {r['compte']}, en « {r['categorie']} »."
+            if r["categorie_creee"]:
+                message += f" La catégorie « {r['categorie']} » a été créée."
+        if r["frais"]:
+            message += f" Frais : {_fcfa(r['frais'])}."
     elif ajoutees:
         titre = f"{len(ajoutees)} opérations ajoutées depuis vos SMS"
         message = "Vérifiez-les dans vos transactions."
@@ -343,7 +427,7 @@ def notifier(db: Session, id_client: int, resultats: List[dict]) -> None:
         if any(r["statut"] == SOLDE_INSUFFISANT for r in bloquees):
             raisons.append("le solde de votre compte dans MyNkap est trop bas")
         if any(r["statut"] == AUCUN_COMPTE for r in bloquees):
-            raisons.append("aucun compte Mobile Money ne correspond à l'opérateur")
+            raisons.append("aucun de vos comptes ne correspond (ajoutez le compte concerné dans MyNkap)")
         message = (message + " " if message else "") + (
             f"{len(bloquees)} opération(s) non ajoutée(s) : {' ; '.join(raisons)}."
         )

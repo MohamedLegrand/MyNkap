@@ -61,9 +61,9 @@ def _envoyer(client, session, corps=SMS_SURF, expediteur="OrangeCM", date=None):
 
 def _forfait(categorie="Connexion internet"):
     return {
-        "est_operation": True, "type": "DEPENSE", "montant": 500,
+        "est_operation": True, "nature": "DEPENSE", "montant": 500, "frais": 0,
         "description": "Forfait internet Mobile Surf 500", "categorie": categorie,
-        "icone": "wifi", "operateur": "ORANGE",
+        "icone": "wifi", "source_type": "MOBILE_MONEY", "fournisseur": "Orange Money",
     }
 
 
@@ -150,8 +150,9 @@ def test_transfert_recu_mtn_va_sur_le_compte_momo(client, db_session, session, i
     db_session.add(momo)
     db_session.commit()
     ia["reponse"] = {
-        "est_operation": True, "type": "REVENU", "montant": 15000, "description": "Transfert reçu de Paul",
-        "categorie": "Transferts reçus", "icone": "arrow-left-right", "operateur": "MTN",
+        "est_operation": True, "nature": "REVENU", "montant": 15000, "frais": 0,
+        "description": "Transfert reçu de Paul", "categorie": "Transferts reçus", "icone": "arrow-left-right",
+        "source_type": "MOBILE_MONEY", "fournisseur": "MTN Mobile Money",
     }
     (resultat,) = _envoyer(
         client, session, expediteur="MobileMoney", corps="Vous avez recu 15 000 FCFA de PAUL. Nouveau solde : 15 000 FCFA."
@@ -170,3 +171,108 @@ def test_sms_trop_ancien_ignore(client, session, ia):
     ia["reponse"] = _forfait()
     (resultat,) = _envoyer(client, session, date=datetime.now(timezone.utc) - timedelta(days=45)).json()
     assert resultat["statut"] == "IGNOREE" and ia["appels"] == 0
+
+
+def _compte(db_session, session, nom, type_, solde=0, logo=None):
+    compte = CompteFinancier(
+        id_client=session["client"].id_client, nom=nom, type=type_, solde=Decimal(solde), logo=logo,
+    )
+    db_session.add(compte)
+    db_session.commit()
+    return compte
+
+
+def test_paiement_par_carte_va_sur_le_compte_bancaire(client, db_session, session, ia):
+    banque = _compte(db_session, session, "Afriland", "BANCAIRE", 200000)
+    ia["reponse"] = {
+        "est_operation": True, "nature": "DEPENSE", "montant": 12500, "frais": 0,
+        "description": "Paiement carte Supermarché Mahima", "categorie": "Alimentation", "icone": "shopping-bag",
+        "source_type": "BANCAIRE", "fournisseur": "Afriland First Bank",
+    }
+    (resultat,) = _envoyer(
+        client, session, expediteur="AFRILAND", corps="Paiement CB 12 500 XAF chez MAHIMA le 20/12. Solde dispo 187 500 XAF",
+    ).json()
+    assert resultat["statut"] == "AJOUTEE" and resultat["compte"] == "Afriland"
+    assert resultat["categorie"] == "Alimentation" and resultat["categorie_creee"] is False
+    db_session.refresh(banque)
+    assert banque.solde == Decimal(187500)
+
+
+def test_wave_reconnu_par_le_logo_du_compte(client, db_session, session, ia):
+    wave = _compte(db_session, session, "Mon portefeuille", "MOBILE_MONEY", 5000, logo="/mobile-money/wave.jpg")
+    ia["reponse"] = {
+        "est_operation": True, "nature": "DEPENSE", "montant": 2000, "frais": 0,
+        "description": "Paiement Wave", "categorie": "Restaurant", "icone": "utensils",
+        "source_type": "MOBILE_MONEY", "fournisseur": "Wave",
+    }
+    (resultat,) = _envoyer(client, session, expediteur="Wave", corps="Vous avez paye 2000F a CHEZ TANTI.").json()
+    assert resultat["statut"] == "AJOUTEE" and resultat["compte"] == "Mon portefeuille"
+    assert resultat["categorie_creee"] is True
+    db_session.refresh(wave)
+    assert wave.solde == Decimal(3000)
+
+
+def test_retrait_chez_un_agent_devient_un_virement_vers_les_especes(client, db_session, session, ia):
+    especes = _compte(db_session, session, "Espèces", "ESPECES", 0)
+    ia["reponse"] = {
+        "est_operation": True, "nature": "RETRAIT_ESPECES", "montant": 5000, "frais": 100,
+        "description": "Retrait chez un agent", "categorie": "Retrait d'espèces", "icone": "wallet",
+        "source_type": "MOBILE_MONEY", "fournisseur": "Orange Money",
+    }
+    (resultat,) = _envoyer(
+        client, session, corps="Retrait de 5000 FCFA effectue. Frais: 100 FCFA. Nouveau solde: 4900 FCFA.",
+    ).json()
+    assert resultat["statut"] == "AJOUTEE" and resultat["type"] == "VIREMENT" and resultat["frais"] == 100
+    db_session.refresh(especes)
+    db_session.refresh(session["compte"])
+    assert especes.solde == Decimal(5000)
+    assert session["compte"].solde == Decimal(4900)
+    frais = db_session.query(Transaction).filter(Transaction.type == "DEPENSE").one()
+    assert frais.montant == Decimal(100) and frais.categorie.nom == "Frais de transaction"
+    # Pas une dépense : aucune catégorie « Retrait d'espèces » n'est créée.
+    assert db_session.query(Categorie).filter(Categorie.nom == "Retrait d'espèces").count() == 0
+
+
+def test_retrait_sans_compte_especes_devient_une_depense(client, db_session, session, ia):
+    ia["reponse"] = {
+        "est_operation": True, "nature": "RETRAIT_ESPECES", "montant": 5000, "frais": 0,
+        "description": "Retrait chez un agent", "categorie": "Retrait d'espèces", "icone": "wallet",
+        "source_type": "MOBILE_MONEY", "fournisseur": "Orange Money",
+    }
+    (resultat,) = _envoyer(client, session, corps="Retrait de 5000 FCFA effectue.").json()
+    assert resultat["statut"] == "AJOUTEE" and resultat["type"] == "DEPENSE"
+    assert resultat["categorie"] == "Retrait d'espèces" and resultat["categorie_creee"] is True
+
+
+def test_frais_absents_du_sms_ignores(client, db_session, session, ia):
+    ia["reponse"] = {**_forfait(), "frais": 75}
+    (resultat,) = _envoyer(client, session).json()
+    assert resultat["statut"] == "AJOUTEE" and resultat["frais"] == 0
+    assert db_session.query(Transaction).filter(Transaction.type == "DEPENSE").count() == 1
+
+
+def test_aucun_compte_correspondant(client, db_session, session, ia):
+    _compte(db_session, session, "MTN MoMo", "MOBILE_MONEY", 1000)
+    ia["reponse"] = {
+        "est_operation": True, "nature": "DEPENSE", "montant": 12500, "frais": 0,
+        "description": "Paiement carte", "categorie": "Alimentation", "icone": "shopping-bag",
+        "source_type": "BANCAIRE", "fournisseur": "Société Générale",
+    }
+    (resultat,) = _envoyer(client, session, expediteur="SGC", corps="Paiement carte 12 500 XAF.").json()
+    assert resultat["statut"] == "AUCUN_COMPTE"
+    notification = db_session.query(Notification).filter(Notification.type == "SMS_IMPORT").one()
+    assert "ajoutez le compte" in notification.message
+
+
+def test_sms_mtn_ne_debite_jamais_le_compte_orange(client, db_session, session, ia):
+    ia["reponse"] = {**_forfait(), "fournisseur": "MTN MoMo"}
+    (resultat,) = _envoyer(client, session, expediteur="MTN", corps="Forfait 500 Mo active. Prix 500 FCFA.").json()
+    assert resultat["statut"] == "AUCUN_COMPTE"
+
+
+def test_seul_compte_mobile_money_au_nom_neutre_utilise(client, db_session, session, ia):
+    session["compte"].nom = "Mon téléphone"
+    db_session.commit()
+    ia["reponse"] = {**_forfait(), "fournisseur": "MTN MoMo"}
+    (resultat,) = _envoyer(client, session, expediteur="MTN", corps="Forfait 500 Mo active. Prix 500 FCFA.").json()
+    assert resultat["statut"] == "AJOUTEE" and resultat["compte"] == "Mon téléphone"

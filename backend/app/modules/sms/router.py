@@ -11,7 +11,7 @@ from app.modules.auth.dependencies import get_current_active_client
 from app.modules.auth.models import Client
 from app.modules.sms import service
 
-router = APIRouter(prefix="/sms", tags=["Import des SMS d'opérateur"])
+router = APIRouter(prefix="/sms", tags=["Import des SMS financiers"])
 
 
 class SmsEntrant(BaseModel):
@@ -33,6 +33,10 @@ class ResultatSms(BaseModel):
     compte: Optional[str] = None
     categorie: Optional[str] = None
     categorie_creee: Optional[bool] = None
+    frais: Optional[int] = None
+    nature: Optional[str] = None
+    fournisseur: Optional[str] = None
+    vers: Optional[str] = None
 
 
 @router.post("/importer", response_model=List[ResultatSms])
@@ -44,8 +48,10 @@ def importer(
     client: Client = Depends(get_current_active_client),
 ):
     """
-    SMS d'opérateur lus sur le téléphone (Android) : chaque opération
-    d'argent détectée par l'IA devient une transaction, dans une catégorie
-    existante ou créée pour l'occasion. Un SMS déjà traité est ignoré.
+    SMS financiers lus sur le téléphone (Android) : opérateur, Mobile
+    Money, banque… Chaque opération d'argent détectée par l'IA devient une
+    transaction sur le bon compte, dans une catégorie existante ou créée
+    pour l'occasion (un retrait d'espèces devient un virement vers le
+    compte Espèces). Un SMS déjà traité est ignoré.
     """
     return service.importer_sms(db, client, [m.model_dump() for m in payload.messages])
