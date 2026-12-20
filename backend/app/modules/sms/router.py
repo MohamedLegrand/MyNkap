@@ -37,6 +37,7 @@ class ResultatSms(BaseModel):
     nature: Optional[str] = None
     fournisseur: Optional[str] = None
     vers: Optional[str] = None
+    compte_especes_cree: Optional[bool] = None
 
 
 @router.post("/importer", response_model=List[ResultatSms])

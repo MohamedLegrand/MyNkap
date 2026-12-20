@@ -233,15 +233,38 @@ def test_retrait_chez_un_agent_devient_un_virement_vers_les_especes(client, db_s
     assert db_session.query(Categorie).filter(Categorie.nom == "Retrait d'espèces").count() == 0
 
 
-def test_retrait_sans_compte_especes_devient_une_depense(client, db_session, session, ia):
+def test_retrait_sans_compte_especes_cree_le_compte(client, db_session, session, ia):
     ia["reponse"] = {
-        "est_operation": True, "nature": "RETRAIT_ESPECES", "montant": 5000, "frais": 0,
+        "est_operation": True, "nature": "RETRAIT_ESPECES", "montant": 500, "frais": 0,
         "description": "Retrait chez un agent", "categorie": "Retrait d'espèces", "icone": "wallet",
+        "source_type": "MOBILE_MONEY", "fournisseur": "MTN MoMo",
+    }
+    session["compte"].nom = "MTN MoMo"
+    db_session.commit()
+    (resultat,) = _envoyer(client, session, expediteur="MobileMoney", corps="Retrait de 500 FCFA effectue.").json()
+    assert resultat["statut"] == "AJOUTEE" and resultat["type"] == "VIREMENT"
+    assert resultat["vers"] == "Espèces" and resultat["compte_especes_cree"] is True
+
+    especes = db_session.query(CompteFinancier).filter(CompteFinancier.type == "ESPECES").one()
+    assert especes.solde == Decimal(500)
+    db_session.refresh(session["compte"])
+    assert session["compte"].solde == Decimal(9500)
+    assert db_session.query(Transaction).filter(Transaction.type == "DEPENSE").count() == 0
+    notification = db_session.query(Notification).filter(Notification.type == "SMS_IMPORT").one()
+    assert "a été créé" in notification.message
+
+
+def test_retrait_solde_insuffisant_ne_cree_pas_de_compte_especes(client, db_session, session, ia):
+    session["compte"].solde = Decimal(100)
+    db_session.commit()
+    ia["reponse"] = {
+        "est_operation": True, "nature": "RETRAIT_ESPECES", "montant": 500, "frais": 0,
+        "description": "Retrait", "categorie": "Retrait", "icone": "wallet",
         "source_type": "MOBILE_MONEY", "fournisseur": "Orange Money",
     }
-    (resultat,) = _envoyer(client, session, corps="Retrait de 5000 FCFA effectue.").json()
-    assert resultat["statut"] == "AJOUTEE" and resultat["type"] == "DEPENSE"
-    assert resultat["categorie"] == "Retrait d'espèces" and resultat["categorie_creee"] is True
+    (resultat,) = _envoyer(client, session, corps="Retrait de 500 FCFA effectue.").json()
+    assert resultat["statut"] == "SOLDE_INSUFFISANT"
+    assert db_session.query(CompteFinancier).filter(CompteFinancier.type == "ESPECES").count() == 0
 
 
 def test_frais_absents_du_sms_ignores(client, db_session, session, ia):

@@ -11,8 +11,8 @@ proposée par l'IA est créée. L'opération est ensuite enregistrée sur le
 compte du client qui correspond à la source :
 - dépense ou revenu : une transaction dans la catégorie ;
 - retrait d'espèces chez un agent ou au distributeur : un virement vers le
-  compte Espèces du client (l'argent change de poche, il n'est pas
-  dépensé) ; à défaut de compte Espèces, une dépense ;
+  compte Espèces du client, créé s'il n'existe pas (l'argent change de
+  poche, il n'est pas dépensé) ;
 - frais annoncés dans le SMS : une dépense séparée « Frais de transaction ».
 
 Garde-fous :
@@ -175,17 +175,28 @@ def choisir_compte(
     return None if autre_fournisseur else du_type[0]
 
 
-def compte_especes(db: Session, id_client: int) -> Optional[CompteFinancier]:
-    return (
+def compte_especes(db: Session, id_client: int, devise: str) -> tuple:
+    """Compte Espèces du client dans la devise du compte débité, créé s'il
+    n'existe pas (solde de départ 0 : il reçoit justement le retrait).
+    Renvoie (compte, créé)."""
+    compte = (
         db.query(CompteFinancier)
         .filter(
             CompteFinancier.id_client == id_client,
             CompteFinancier.est_actif.is_(True),
             CompteFinancier.type == "ESPECES",
+            CompteFinancier.devise == devise,
         )
         .order_by(CompteFinancier.id_compte)
         .first()
     )
+    if compte is not None:
+        return compte, False
+    compte = CompteFinancier(id_client=id_client, nom="Espèces", type="ESPECES", devise=devise, solde=0, est_actif=True)
+    db.add(compte)
+    db.commit()
+    db.refresh(compte)
+    return compte, True
 
 
 def _nom_valide(nom) -> Optional[str]:
@@ -338,9 +349,13 @@ def importer_un_sms(db: Session, client: Client, expediteur: str, corps: str, da
     jour = _en_utc(date_reception).astimezone(DOUALA).date()
     resume.update(description=description, compte=compte.nom)
 
-    especes = compte_especes(db, id_client) if nature == "RETRAIT_ESPECES" else None
-    if especes is not None and especes.devise == compte.devise:
-        # Le liquide reste à soi : virement vers le compte Espèces, pas une dépense.
+    if nature == "RETRAIT_ESPECES":
+        # Le liquide reste à soi : virement vers le compte Espèces (créé au
+        # besoin), jamais une dépense.
+        if not compte.est_suffisant(montant):
+            _enregistrer_trace(db, id_client, empreinte, SOLDE_INSUFFISANT)
+            return {"statut": SOLDE_INSUFFISANT, **resume}
+        especes, especes_cree = compte_especes(db, id_client, compte.devise)
         try:
             transfert = transactions_service.executer_transfert(db, id_client, TransfertCreate(
                 id_compte_source=compte.id_compte, id_compte_destination=especes.id_compte,
@@ -356,13 +371,13 @@ def importer_un_sms(db: Session, client: Client, expediteur: str, corps: str, da
         _enregistrer_trace(db, id_client, empreinte, AJOUTEE)
         return {
             "statut": AJOUTEE, **resume, "frais": int(frais) if frais_ajoutes else 0,
-            "type": "VIREMENT", "vers": especes.nom, "categorie": None, "categorie_creee": False,
+            "type": "VIREMENT", "vers": especes.nom, "compte_especes_cree": especes_cree,
+            "categorie": None, "categorie_creee": False,
         }
 
     type_ = "REVENU" if nature == "REVENU" else "DEPENSE"
     nom_categorie = _nom_valide(analyse.get("categorie")) or (
-        "Retrait d'espèces" if nature == "RETRAIT_ESPECES"
-        else "Autres dépenses" if type_ == "DEPENSE" else "Autres revenus"
+        "Autres dépenses" if type_ == "DEPENSE" else "Autres revenus"
     )
     categorie = trouver_ou_creer_categorie(db, id_client, nom_categorie, type_, analyse.get("icone"))
     categorie_creee = categorie.id_categorie not in {c.id_categorie for c in categories}
@@ -406,7 +421,9 @@ def notifier(db: Session, id_client: int, resultats: List[dict]) -> None:
         r = ajoutees[0]
         if r["type"] == "VIREMENT":
             titre = "Retrait d'espèces ajouté depuis un SMS"
-            message = f"{_fcfa(r['montant'])} retirés de {r['compte']} vers {r['vers']}."
+            message = f"{_fcfa(r['montant'])} passés de {r['compte']} à votre compte {r['vers']}."
+            if r.get("compte_especes_cree"):
+                message += f" Le compte « {r['vers']} » a été créé pour suivre votre liquide."
         else:
             titre = "Dépense ajoutée depuis un SMS" if r["type"] == "DEPENSE" else "Revenu ajouté depuis un SMS"
             sens = "retirés de" if r["type"] == "DEPENSE" else "ajoutés à"
